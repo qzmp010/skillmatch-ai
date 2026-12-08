@@ -1,0 +1,199 @@
+import Alert from '@mui/material/Alert';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Chip from '@mui/material/Chip';
+import Paper from '@mui/material/Paper';
+import Stack from '@mui/material/Stack';
+import TextField from '@mui/material/TextField';
+import Typography from '@mui/material/Typography';
+import { useQuery } from '@tanstack/react-query';
+import { useSearchParams } from 'react-router';
+import { ApiError, apiFetch, errorMessage, type PagedResult } from '../../api/client';
+import { useMatchOptions, useMatchRun, type MatchOptions } from '../../api/matches';
+import { useProject, type ProjectListItem } from '../../api/projects';
+import { StrategyResultsColumn } from '../../components/matching/StrategyResultsColumn';
+import { ErrorState, LoadingState } from '../../components/QueryState';
+
+const TOP_K_CHOICES = [5, 10, 20];
+
+/** All non-archived projects, any status (matching accepts Draft, Active and Completed; only archived is refused). */
+function useMatchableProjects() {
+  return useQuery({
+    queryKey: ['projects', 'matchable'],
+    queryFn: async ({ signal }) => {
+      const items: ProjectListItem[] = [];
+      for (let page = 1; ; page += 1) {
+        const result = await apiFetch<PagedResult<ProjectListItem>>(`/api/projects?page=${page}&pageSize=100`, { signal });
+        items.push(...result.items);
+        if (items.length >= result.total || result.items.length === 0) {
+          return items;
+        }
+      }
+    },
+  });
+}
+
+function RequirementsSummary({ projectId }: { projectId: string }) {
+  const query = useProject(projectId);
+  if (query.isPending) {
+    return <LoadingState label="Loading project requirements…" />;
+  }
+  if (query.isError) {
+    return <ErrorState title="Could not load the project requirements." error={query.error} onRetry={() => void query.refetch()} />;
+  }
+  const p = query.data;
+  const required = p.skills.filter((s) => s.kind === 'Required');
+  const preferred = p.skills.filter((s) => s.kind === 'Preferred');
+  return (
+    <Paper variant="outlined" sx={{ p: 2 }} component="section" aria-label="Project requirements">
+      <Typography variant="subtitle1" component="h2" gutterBottom>
+        Confirmed requirements · {p.status}
+      </Typography>
+      <Stack spacing={1}>
+        <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', alignItems: 'center' }}>
+          <Typography variant="body2" sx={{ minWidth: 80 }}>
+            Required:
+          </Typography>
+          {required.length === 0 ? <Typography variant="body2">None</Typography> : required.map((s) => <Chip key={s.skillId} size="small" color="primary" label={s.skillName} />)}
+        </Box>
+        <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', alignItems: 'center' }}>
+          <Typography variant="body2" sx={{ minWidth: 80 }}>
+            Preferred:
+          </Typography>
+          {preferred.length === 0 ? <Typography variant="body2">None</Typography> : preferred.map((s) => <Chip key={s.skillId} size="small" label={s.skillName} />)}
+        </Box>
+        <Typography variant="body2">
+          Minimum total years: {p.minimumYears && p.minimumYears > 0 ? p.minimumYears : 'No minimum (experience target 5 years)'} · Availability
+          required: {p.availabilityRequired ? 'Yes (only Available employees)' : 'No'}
+        </Typography>
+        {required.length === 0 && <Alert severity="warning">No required skills: every active employee passes the skill gate.</Alert>}
+      </Stack>
+    </Paper>
+  );
+}
+
+function StrategyNotes({ options }: { options: MatchOptions }) {
+  const pending = options.strategies.filter((s) => !s.available && s.name !== 'compare');
+  return (
+    <Typography variant="body2" color="text.secondary">
+      Strategy: baseline ({options.scoringVersion}).{' '}
+      {pending.length > 0 &&
+        `${pending.map((s) => s.name).join(' and ')} matching ${pending.length > 1 ? 'are' : 'is'} not available yet (${pending[0]?.note ?? 'later milestone'}).`}
+    </Typography>
+  );
+}
+
+export function ComparePage() {
+  const [params, setParams] = useSearchParams();
+  const projectId = params.get('projectId') ?? '';
+  const topK = Number(params.get('topK') ?? 5);
+  const options = useMatchOptions();
+  const projects = useMatchableProjects();
+  const { state, run, clear } = useMatchRun();
+
+  const locked = new Set(options.data?.heldOutGuard.lockedProjectIds ?? []);
+  const guardInvalid = options.data?.heldOutGuard.status === 'invalid';
+  const selectedLocked = projectId !== '' && locked.has(projectId);
+
+  const select = (next: { projectId?: string; topK?: number }) => {
+    clear(); // results always belong to the current selection
+    const updated = new URLSearchParams(params);
+    if (next.projectId !== undefined) {
+      if (next.projectId) {
+        updated.set('projectId', next.projectId);
+      } else {
+        updated.delete('projectId');
+      }
+    }
+    if (next.topK !== undefined) {
+      updated.set('topK', String(next.topK));
+    }
+    setParams(updated, { replace: true });
+  };
+
+  return (
+    <Stack spacing={3}>
+      <div>
+        <Typography variant="h4" component="h1">
+          Compare Matches
+        </Typography>
+        <Typography color="text.secondary">
+          Rank eligible employees for a project with the deterministic structured baseline. Advisory only, fictional data.
+        </Typography>
+      </div>
+
+      {options.isError && <ErrorState title="Could not load matching options." error={options.error} onRetry={() => void options.refetch()} />}
+      {guardInvalid && (
+        <Alert severity="error">
+          Matching is unavailable: the held-out evaluation guard configuration is invalid, so all matching is refused (fail closed). Check the API
+          log.
+        </Alert>
+      )}
+      {projects.isError && <ErrorState title="Could not load projects." error={projects.error} onRetry={() => void projects.refetch()} />}
+
+      <Paper variant="outlined" sx={{ p: 2 }}>
+        <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} sx={{ alignItems: { md: 'flex-start' } }}>
+          <TextField
+            select
+            label="Project"
+            value={projectId}
+            onChange={(e) => select({ projectId: e.target.value })}
+            slotProps={{ select: { native: true }, inputLabel: { shrink: true } }}
+            sx={{ minWidth: 360 }}
+            disabled={projects.isPending}
+            helperText={locked.size > 0 ? 'Held-out test projects are locked for interactive ranking (evaluation integrity).' : undefined}
+          >
+            <option value="">{projects.isPending ? 'Loading projects…' : 'Select a project'}</option>
+            {(projects.data ?? []).map((p) => (
+              <option key={p.id} value={p.id} disabled={locked.has(p.id)}>
+                {p.name} ({p.status}){locked.has(p.id) ? ' — held-out, locked' : ''}
+              </option>
+            ))}
+          </TextField>
+          <TextField
+            select
+            label="Show top"
+            value={topK}
+            onChange={(e) => select({ topK: Number(e.target.value) })}
+            slotProps={{ select: { native: true } }}
+            sx={{ width: 120 }}
+          >
+            {TOP_K_CHOICES.map((k) => (
+              <option key={k} value={k}>
+                {k}
+              </option>
+            ))}
+          </TextField>
+          <Button
+            variant="contained"
+            size="large"
+            disabled={!projectId || selectedLocked || guardInvalid || !options.isSuccess || state.status === 'pending'}
+            onClick={() => run({ projectId, strategy: 'baseline', topK })}
+          >
+            Run matching
+          </Button>
+        </Stack>
+        {options.data && (
+          <Box sx={{ mt: 1 }}>
+            <StrategyNotes options={options.data} />
+          </Box>
+        )}
+      </Paper>
+
+      {projectId && !selectedLocked && <RequirementsSummary projectId={projectId} />}
+      {selectedLocked && <Alert severity="info">This is a held-out test project. Interactive ranking is locked until the evaluation freeze.</Alert>}
+
+      {state.status === 'idle' && projectId && !selectedLocked && (
+        <Typography color="text.secondary">Select “Run matching” to rank candidates. Nothing runs automatically.</Typography>
+      )}
+      {state.status === 'pending' && <LoadingState label="Running baseline matching…" />}
+      {state.status === 'error' &&
+        (state.error instanceof ApiError && state.error.status === 409 ? (
+          <Alert severity="info">{errorMessage(state.error)}</Alert>
+        ) : (
+          <ErrorState title="Matching failed." error={state.error} onRetry={() => run(state.request)} />
+        ))}
+      {state.status === 'success' && state.data.projectId === projectId && state.request.topK === topK && <StrategyResultsColumn response={state.data} />}
+    </Stack>
+  );
+}

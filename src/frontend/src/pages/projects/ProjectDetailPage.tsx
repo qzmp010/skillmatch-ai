@@ -95,9 +95,11 @@ export function ProjectDetailPage() {
         </Box>
       </Paper>
 
-      <Paper variant="outlined" sx={{ p: 3 }}>
-        <Typography color="text.secondary">Compare Matches for this project arrives in SM-03/SM-04 (not implemented yet).</Typography>
-      </Paper>
+      {!p.archivedAt && (
+        <Button variant="outlined" component={RouterLink} to={`/compare?projectId=${p.id}`} sx={{ alignSelf: 'flex-start' }}>
+          Compare Matches for this project
+        </Button>
+      )}
 
       <ConfirmArchiveDialog
         open={confirming}

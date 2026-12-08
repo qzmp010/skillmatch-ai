@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router';
 import { AppLayout } from './components/AppLayout';
+import { ComparePage } from './pages/compare/ComparePage';
 import { EmployeeDetailPage } from './pages/employees/EmployeeDetailPage';
 import { EmployeeFormPage } from './pages/employees/EmployeeFormPage';
 import { EmployeeListPage } from './pages/employees/EmployeeListPage';
@@ -22,7 +23,7 @@ export function App() {
         <Route path="projects/new" element={<ProjectFormPage />} />
         <Route path="projects/:id" element={<ProjectDetailPage />} />
         <Route path="projects/:id/edit" element={<ProjectFormPage />} />
-        <Route path="compare" element={<PlaceholderPage title="Compare Matches" milestone="SM-03/SM-04" />} />
+        <Route path="compare" element={<ComparePage />} />
         <Route path="evaluation" element={<PlaceholderPage title="Evaluation" milestone="SM-06" />} />
         <Route path="status" element={<StatusPage />} />
         <Route path="*" element={<PlaceholderPage title="Page not found" milestone="no milestone" />} />
