@@ -20,6 +20,26 @@ public sealed class MigrationTests(TestDatabase database)
         Assert.False(string.IsNullOrEmpty(version));
         Assert.Empty(pending);
         Assert.Contains(applied, m => m.EndsWith("_InitialVectorExtension", StringComparison.Ordinal));
+        Assert.Contains(applied, m => m.EndsWith("_Sm02DomainSchema", StringComparison.Ordinal));
         Assert.Equal("skillmatch_test", db.Database.GetDbConnection().Database);
+    }
+
+    [Fact]
+    public async Task Sm02_tables_exist_and_removed_evaluation_tables_do_not()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        await using var db = database.CreateAppContext();
+        var tables = await db.Database
+            .SqlQuery<string>($"SELECT table_name AS \"Value\" FROM information_schema.tables WHERE table_schema = 'public'")
+            .ToListAsync(ct);
+
+        foreach (var expected in new[] { "employees", "skills", "skill_aliases", "employee_skills", "employee_certifications", "projects", "project_skills" })
+        {
+            Assert.Contains(expected, tables);
+        }
+
+        // D15: labels and runs are versioned files, not tables.
+        Assert.DoesNotContain("relevance_labels", tables);
+        Assert.DoesNotContain("evaluation_runs", tables);
     }
 }

@@ -1,0 +1,67 @@
+{
+  "datasetVersion": "synthetic-v1",
+  "dev": [
+    {
+      "key": "prj-dev-01",
+      "id": "52059830-daf8-8cd5-972f-c6bfea32a248"
+    },
+    {
+      "key": "prj-dev-02",
+      "id": "8d75c217-cc60-81f7-a8a3-1ee5a1346eb6"
+    },
+    {
+      "key": "prj-dev-03",
+      "id": "aed308c3-629a-8199-9bed-46923c63e28a"
+    },
+    {
+      "key": "prj-dev-04",
+      "id": "5bb69276-73c9-8d30-8f3a-c5610937dfb8"
+    },
+    {
+      "key": "prj-dev-05",
+      "id": "68073437-80f7-810b-b385-72af16416d0c"
+    }
+  ],
+  "test": [
+    {
+      "key": "prj-test-01",
+      "id": "dd123216-d7fe-8893-b09c-fdae07acec19"
+    },
+    {
+      "key": "prj-test-02",
+      "id": "c0a1a946-8ab6-8f7d-8917-893743ed59e4"
+    },
+    {
+      "key": "prj-test-03",
+      "id": "9ef4c05a-08cf-88c3-84fb-0b173931f44d"
+    },
+    {
+      "key": "prj-test-04",
+      "id": "2a1c1129-db82-8b2d-abda-b60cb52ebfa3"
+    },
+    {
+      "key": "prj-test-05",
+      "id": "88bc70c4-e529-82d3-9f2c-149d671ecf87"
+    },
+    {
+      "key": "prj-test-06",
+      "id": "1a03c26d-68bb-86b7-b4ee-d41d2fcc62f8"
+    },
+    {
+      "key": "prj-test-07",
+      "id": "0aa9e099-fd00-8f12-8982-81090aed95e2"
+    },
+    {
+      "key": "prj-test-08",
+      "id": "31240c53-5611-80af-bd32-27824afce926"
+    },
+    {
+      "key": "prj-test-09",
+      "id": "5e2ce1f8-3fb3-849c-8d83-6e8aa9d14f8a"
+    },
+    {
+      "key": "prj-test-10",
+      "id": "bb1a27e7-e082-8201-b47d-405cd9ee0cbe"
+    }
+  ]
+}

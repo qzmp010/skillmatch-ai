@@ -12,7 +12,11 @@ if (string.IsNullOrWhiteSpace(connectionString))
         "ConnectionStrings:SkillMatch is not configured. Set it with dotnet user-secrets (see README).");
 }
 
+// Bounded request bodies (SECURITY): the largest valid payload is far below this.
+builder.WebHost.ConfigureKestrel(options => options.Limits.MaxRequestBodySize = 1_000_000);
 builder.Services.AddProblemDetails();
+// Malformed request bodies are client errors (400 ProblemDetails) in every environment, never a 500.
+builder.Services.Configure<Microsoft.AspNetCore.Routing.RouteHandlerOptions>(options => options.ThrowOnBadRequest = false);
 builder.Services.AddOpenApi();
 builder.Services.AddSkillMatchPersistence(connectionString);
 builder.Services.AddSkillMatchHealth(builder.Configuration);
@@ -28,7 +32,11 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-app.MapGroup("/api").MapHealthEndpoints();
+app.MapGroup("/api")
+    .MapHealthEndpoints()
+    .MapEmployeeEndpoints()
+    .MapProjectEndpoints()
+    .MapSkillEndpoints();
 
 app.Run();
 

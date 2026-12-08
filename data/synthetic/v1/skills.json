@@ -1,0 +1,727 @@
+{
+  "datasetVersion": "synthetic-v1",
+  "skills": [
+    {
+      "key": "skill-java",
+      "id": "79ab310f-c942-890d-aeef-c2ded39baf6f",
+      "name": "Java",
+      "category": "Programming language",
+      "aliases": [
+        "Java SE"
+      ]
+    },
+    {
+      "key": "skill-javascript",
+      "id": "adb2f6e3-8307-8445-b262-ebb0f2a3e0a5",
+      "name": "JavaScript",
+      "category": "Programming language",
+      "aliases": [
+        "JS",
+        "ECMAScript"
+      ]
+    },
+    {
+      "key": "skill-typescript",
+      "id": "8d189594-0e4d-853d-863c-366403394df4",
+      "name": "TypeScript",
+      "category": "Programming language",
+      "aliases": [
+        "TS"
+      ]
+    },
+    {
+      "key": "skill-python",
+      "id": "9262fa1c-7977-8c9d-a404-1d275f4092e6",
+      "name": "Python",
+      "category": "Programming language",
+      "aliases": [
+        "Python 3"
+      ]
+    },
+    {
+      "key": "skill-csharp",
+      "id": "4dad474e-f398-80de-8110-8f86f8cd4ec5",
+      "name": "C#",
+      "category": "Programming language",
+      "aliases": [
+        "C Sharp",
+        "CSharp"
+      ]
+    },
+    {
+      "key": "skill-go",
+      "id": "6a74f838-3f8f-8eec-afe0-daafc7f2d3be",
+      "name": "Go",
+      "category": "Programming language",
+      "aliases": [
+        "Golang"
+      ]
+    },
+    {
+      "key": "skill-kotlin",
+      "id": "c8814a71-e776-8e35-9ed3-27a9860014ba",
+      "name": "Kotlin",
+      "category": "Programming language",
+      "aliases": []
+    },
+    {
+      "key": "skill-rust",
+      "id": "a1ab3c2b-10de-8382-8748-8f38c66927a2",
+      "name": "Rust",
+      "category": "Programming language",
+      "aliases": []
+    },
+    {
+      "key": "skill-cpp",
+      "id": "608af94b-9857-89ab-b913-18c1a777180d",
+      "name": "C++",
+      "category": "Programming language",
+      "aliases": [
+        "CPP"
+      ]
+    },
+    {
+      "key": "skill-swift",
+      "id": "30cede53-8693-855e-ba85-3b333c5c7e7c",
+      "name": "Swift",
+      "category": "Programming language",
+      "aliases": []
+    },
+    {
+      "key": "skill-sql",
+      "id": "3d4c6f9e-95c1-865f-93a2-83d3a5a27264",
+      "name": "SQL",
+      "category": "Programming language",
+      "aliases": []
+    },
+    {
+      "key": "skill-bash",
+      "id": "d2bb5fdd-3219-8fbd-b89a-ac2708d9c57d",
+      "name": "Bash",
+      "category": "Programming language",
+      "aliases": [
+        "Shell scripting"
+      ]
+    },
+    {
+      "key": "skill-dotnet",
+      "id": "f3050d0c-0656-86c3-8282-40411594d9bc",
+      "name": ".NET",
+      "category": "Backend framework",
+      "aliases": [
+        "dotnet"
+      ]
+    },
+    {
+      "key": "skill-aspnetcore",
+      "id": "746a1926-ff76-8faf-8d2c-2bf25cb4927b",
+      "name": "ASP.NET Core",
+      "category": "Backend framework",
+      "aliases": [
+        "ASP.NET"
+      ]
+    },
+    {
+      "key": "skill-spring-boot",
+      "id": "b948f4ff-fd27-822f-bb43-bcf33629e46a",
+      "name": "Spring Boot",
+      "category": "Backend framework",
+      "aliases": [
+        "Spring"
+      ]
+    },
+    {
+      "key": "skill-nodejs",
+      "id": "57870574-986b-8acd-a130-c4d96b1e495e",
+      "name": "Node.js",
+      "category": "Backend framework",
+      "aliases": [
+        "Node",
+        "NodeJS"
+      ]
+    },
+    {
+      "key": "skill-django",
+      "id": "4656c733-fe9e-872c-ad20-11fbb9812688",
+      "name": "Django",
+      "category": "Backend framework",
+      "aliases": []
+    },
+    {
+      "key": "skill-fastapi",
+      "id": "c717d2a0-0770-8c0c-b612-c08fbc7101a8",
+      "name": "FastAPI",
+      "category": "Backend framework",
+      "aliases": []
+    },
+    {
+      "key": "skill-rest-api",
+      "id": "dc817d30-15ac-8937-b23b-649e17178545",
+      "name": "REST API design",
+      "category": "Architecture",
+      "aliases": [
+        "REST",
+        "RESTful APIs"
+      ]
+    },
+    {
+      "key": "skill-graphql",
+      "id": "9b81489c-e713-8fc8-8c4d-77546bd83e18",
+      "name": "GraphQL",
+      "category": "Architecture",
+      "aliases": []
+    },
+    {
+      "key": "skill-grpc",
+      "id": "e99d63c2-15da-8105-86da-f082cb0fc9aa",
+      "name": "gRPC",
+      "category": "Architecture",
+      "aliases": []
+    },
+    {
+      "key": "skill-microservices",
+      "id": "49e333d4-9446-8984-8d50-859e16007807",
+      "name": "Microservices",
+      "category": "Architecture",
+      "aliases": [
+        "Microservice architecture"
+      ]
+    },
+    {
+      "key": "skill-react",
+      "id": "00e112a5-3dfa-87de-abaa-deedbbfd8c9b",
+      "name": "React",
+      "category": "Frontend",
+      "aliases": [
+        "React.js",
+        "ReactJS"
+      ]
+    },
+    {
+      "key": "skill-angular",
+      "id": "33c04cda-f1f7-8741-a869-85bc45fd6c44",
+      "name": "Angular",
+      "category": "Frontend",
+      "aliases": []
+    },
+    {
+      "key": "skill-vue",
+      "id": "5e9a6fe8-bedd-8daf-8b17-490627cd8af8",
+      "name": "Vue.js",
+      "category": "Frontend",
+      "aliases": [
+        "Vue"
+      ]
+    },
+    {
+      "key": "skill-nextjs",
+      "id": "ece19f28-f56d-8fec-a3ab-54330de37787",
+      "name": "Next.js",
+      "category": "Frontend",
+      "aliases": [
+        "NextJS"
+      ]
+    },
+    {
+      "key": "skill-html-css",
+      "id": "529f9147-cda4-8b06-80cf-3f1263824c70",
+      "name": "HTML/CSS",
+      "category": "Frontend",
+      "aliases": [
+        "HTML",
+        "CSS"
+      ]
+    },
+    {
+      "key": "skill-accessibility",
+      "id": "0896a10f-9e60-8e87-8da2-9cc123e45ba5",
+      "name": "Web accessibility",
+      "category": "Frontend",
+      "aliases": [
+        "a11y",
+        "WCAG"
+      ]
+    },
+    {
+      "key": "skill-react-native",
+      "id": "b4e8232f-dd4d-8aec-b61a-7ff93858db5b",
+      "name": "React Native",
+      "category": "Mobile",
+      "aliases": []
+    },
+    {
+      "key": "skill-android",
+      "id": "2a8c42f1-a899-8ac8-93b1-51cf44686b56",
+      "name": "Android development",
+      "category": "Mobile",
+      "aliases": [
+        "Android"
+      ]
+    },
+    {
+      "key": "skill-postgresql",
+      "id": "9f063052-ffc9-819f-a9dc-67308c1069fd",
+      "name": "PostgreSQL",
+      "category": "Data store",
+      "aliases": [
+        "Postgres"
+      ]
+    },
+    {
+      "key": "skill-mongodb",
+      "id": "b7512931-8f85-80de-9b66-f2fa5a1c2295",
+      "name": "MongoDB",
+      "category": "Data store",
+      "aliases": []
+    },
+    {
+      "key": "skill-redis",
+      "id": "80072fe3-3adf-895b-84b9-9a03fd3ee5e4",
+      "name": "Redis",
+      "category": "Data store",
+      "aliases": []
+    },
+    {
+      "key": "skill-elasticsearch",
+      "id": "62d205cd-fa09-8cfd-bfe7-e518d0596e9a",
+      "name": "Elasticsearch",
+      "category": "Data store",
+      "aliases": [
+        "Elastic"
+      ]
+    },
+    {
+      "key": "skill-kafka",
+      "id": "b9431d46-04e2-8e50-8ccb-71041548e035",
+      "name": "Apache Kafka",
+      "category": "Messaging",
+      "aliases": [
+        "Kafka"
+      ]
+    },
+    {
+      "key": "skill-rabbitmq",
+      "id": "a6b9d714-7d9c-8c30-9069-1a0ff8b92d5f",
+      "name": "RabbitMQ",
+      "category": "Messaging",
+      "aliases": []
+    },
+    {
+      "key": "skill-aws",
+      "id": "36842fef-1c14-848d-93ae-3bcf5d8f1a8c",
+      "name": "AWS",
+      "category": "Cloud",
+      "aliases": [
+        "Amazon Web Services"
+      ]
+    },
+    {
+      "key": "skill-azure",
+      "id": "85242c87-429c-8dc9-a0c1-02fe5bbd414a",
+      "name": "Microsoft Azure",
+      "category": "Cloud",
+      "aliases": [
+        "Azure"
+      ]
+    },
+    {
+      "key": "skill-gcp",
+      "id": "b3c62b6b-c9c5-85ea-beff-c2bd689ae739",
+      "name": "Google Cloud",
+      "category": "Cloud",
+      "aliases": [
+        "GCP",
+        "Google Cloud Platform"
+      ]
+    },
+    {
+      "key": "skill-docker",
+      "id": "591f6ca0-e9e3-88e7-a8e3-aa27bd5630ca",
+      "name": "Docker",
+      "category": "DevOps",
+      "aliases": [
+        "Containers"
+      ]
+    },
+    {
+      "key": "skill-kubernetes",
+      "id": "56cdb7d9-eca7-8bcc-b8b4-a1ec4db7db9a",
+      "name": "Kubernetes",
+      "category": "DevOps",
+      "aliases": [
+        "K8s"
+      ]
+    },
+    {
+      "key": "skill-helm",
+      "id": "a7028420-3c21-8f83-9acc-a0a2644bb581",
+      "name": "Helm",
+      "category": "DevOps",
+      "aliases": []
+    },
+    {
+      "key": "skill-terraform",
+      "id": "0f480655-3174-8426-a8f3-9e2d53500b53",
+      "name": "Terraform",
+      "category": "DevOps",
+      "aliases": []
+    },
+    {
+      "key": "skill-ansible",
+      "id": "b3fe732e-7d38-8175-870f-6488254994db",
+      "name": "Ansible",
+      "category": "DevOps",
+      "aliases": []
+    },
+    {
+      "key": "skill-ci-cd",
+      "id": "1d3a0cb7-6d47-8465-9cb4-843576f7595b",
+      "name": "CI/CD",
+      "category": "DevOps",
+      "aliases": [
+        "Continuous integration",
+        "Continuous delivery"
+      ]
+    },
+    {
+      "key": "skill-github-actions",
+      "id": "4ca28813-41bd-8f6a-a90d-7b835fc1f908",
+      "name": "GitHub Actions",
+      "category": "DevOps",
+      "aliases": []
+    },
+    {
+      "key": "skill-linux",
+      "id": "f715d36a-c0f8-822e-a0d7-f70bef3414fd",
+      "name": "Linux administration",
+      "category": "Infrastructure",
+      "aliases": [
+        "Linux"
+      ]
+    },
+    {
+      "key": "skill-prometheus",
+      "id": "ef0908ce-205c-8563-befd-afdda5ebf119",
+      "name": "Prometheus",
+      "category": "Observability",
+      "aliases": []
+    },
+    {
+      "key": "skill-grafana",
+      "id": "4d37b223-e405-86f8-9fd1-32b8d0745291",
+      "name": "Grafana",
+      "category": "Observability",
+      "aliases": []
+    },
+    {
+      "key": "skill-opentelemetry",
+      "id": "487898be-766f-86cc-ba51-a8b3f2cf5e5c",
+      "name": "OpenTelemetry",
+      "category": "Observability",
+      "aliases": [
+        "OTel"
+      ]
+    },
+    {
+      "key": "skill-sre",
+      "id": "0cd1a0cb-c9ee-8f06-87b3-1c02f591909a",
+      "name": "Site reliability engineering",
+      "category": "Observability",
+      "aliases": [
+        "SRE"
+      ]
+    },
+    {
+      "key": "skill-siem",
+      "id": "460ad593-0338-875e-bbfb-6d8660db3fb1",
+      "name": "SIEM",
+      "category": "Security",
+      "aliases": [
+        "Security information and event management"
+      ]
+    },
+    {
+      "key": "skill-splunk",
+      "id": "dd70fc00-1c4b-8d50-b3f0-4b74337f657e",
+      "name": "Splunk",
+      "category": "Security",
+      "aliases": []
+    },
+    {
+      "key": "skill-incident-response",
+      "id": "e2018565-37e2-8900-bb22-917272d54273",
+      "name": "Incident response",
+      "category": "Security",
+      "aliases": [
+        "Security incident response"
+      ]
+    },
+    {
+      "key": "skill-threat-modeling",
+      "id": "6e123c4b-fc79-8148-ae74-01c2c7337cf9",
+      "name": "Threat modeling",
+      "category": "Security",
+      "aliases": []
+    },
+    {
+      "key": "skill-pentest",
+      "id": "e159efe3-c77f-895e-8002-092d0005dc37",
+      "name": "Penetration testing",
+      "category": "Security",
+      "aliases": [
+        "Pen testing"
+      ]
+    },
+    {
+      "key": "skill-owasp",
+      "id": "a8df06ba-1532-87cd-b665-40416b47f7d6",
+      "name": "Secure coding",
+      "category": "Security",
+      "aliases": [
+        "OWASP"
+      ]
+    },
+    {
+      "key": "skill-cloud-security",
+      "id": "09c0e97b-209c-8c56-9d31-92233634f6cf",
+      "name": "Cloud security",
+      "category": "Security",
+      "aliases": []
+    },
+    {
+      "key": "skill-iam",
+      "id": "5ad88f46-7ce3-8993-8a3a-455d35a23e1d",
+      "name": "Identity and access management",
+      "category": "Identity",
+      "aliases": [
+        "IAM"
+      ]
+    },
+    {
+      "key": "skill-oauth",
+      "id": "e6ac6e42-920b-83b0-b661-b86d0604c816",
+      "name": "OAuth 2.0 / OpenID Connect",
+      "category": "Identity",
+      "aliases": [
+        "OAuth",
+        "OIDC",
+        "OpenID Connect"
+      ]
+    },
+    {
+      "key": "skill-keycloak",
+      "id": "039c113f-76fd-8d33-a661-e7de6a550c4a",
+      "name": "Keycloak",
+      "category": "Identity",
+      "aliases": []
+    },
+    {
+      "key": "skill-spark",
+      "id": "5b33bc80-2d3a-8d42-9c80-6f28451ffef7",
+      "name": "Apache Spark",
+      "category": "Data engineering",
+      "aliases": [
+        "Spark",
+        "PySpark"
+      ]
+    },
+    {
+      "key": "skill-airflow",
+      "id": "fd1743da-21a6-8c0c-83e1-d3dfabc235a7",
+      "name": "Apache Airflow",
+      "category": "Data engineering",
+      "aliases": [
+        "Airflow"
+      ]
+    },
+    {
+      "key": "skill-dbt",
+      "id": "4d4244c0-7785-8e50-9eaa-6f53f95f8570",
+      "name": "dbt",
+      "category": "Data engineering",
+      "aliases": [
+        "data build tool"
+      ]
+    },
+    {
+      "key": "skill-snowflake",
+      "id": "e2dde32e-9f96-86cc-ab4f-f563feb5a521",
+      "name": "Snowflake",
+      "category": "Data engineering",
+      "aliases": []
+    },
+    {
+      "key": "skill-data-modeling",
+      "id": "ea88a3bd-b706-89d5-99b8-195758727266",
+      "name": "Data modeling",
+      "category": "Data engineering",
+      "aliases": [
+        "Dimensional modeling"
+      ]
+    },
+    {
+      "key": "skill-etl",
+      "id": "c3010dd3-ee99-8fc9-9615-64fb0129ba5d",
+      "name": "ETL pipelines",
+      "category": "Data engineering",
+      "aliases": [
+        "ETL",
+        "ELT"
+      ]
+    },
+    {
+      "key": "skill-pandas",
+      "id": "9ce77271-595c-8d11-9846-2697cec4a8c6",
+      "name": "pandas",
+      "category": "Data science",
+      "aliases": []
+    },
+    {
+      "key": "skill-power-bi",
+      "id": "64dc2540-b9a0-8f16-877c-dc4ddf31f050",
+      "name": "Power BI",
+      "category": "Analytics",
+      "aliases": []
+    },
+    {
+      "key": "skill-machine-learning",
+      "id": "d50eb606-042b-8b2b-b1b9-cb676c2a3cc2",
+      "name": "Machine learning",
+      "category": "AI/ML",
+      "aliases": [
+        "ML"
+      ]
+    },
+    {
+      "key": "skill-pytorch",
+      "id": "7d820e77-6772-88a0-9fb9-2cfbcd30e616",
+      "name": "PyTorch",
+      "category": "AI/ML",
+      "aliases": []
+    },
+    {
+      "key": "skill-scikit-learn",
+      "id": "d8cbc7c7-287b-8827-ac10-999a4ebb3576",
+      "name": "scikit-learn",
+      "category": "AI/ML",
+      "aliases": [
+        "sklearn"
+      ]
+    },
+    {
+      "key": "skill-mlops",
+      "id": "f7a31857-7ab1-84f8-ac39-89ac6a5da7ac",
+      "name": "MLOps",
+      "category": "AI/ML",
+      "aliases": []
+    },
+    {
+      "key": "skill-mlflow",
+      "id": "62821794-1300-824e-bcb1-824d29bd8887",
+      "name": "MLflow",
+      "category": "AI/ML",
+      "aliases": []
+    },
+    {
+      "key": "skill-nlp",
+      "id": "f352e2ed-0891-8b05-9b7e-2bcf20174cc8",
+      "name": "Natural language processing",
+      "category": "AI/ML",
+      "aliases": [
+        "NLP"
+      ]
+    },
+    {
+      "key": "skill-llm-apps",
+      "id": "3e0693e5-c54e-8ce9-a765-df86f331ced7",
+      "name": "LLM application development",
+      "category": "AI/ML",
+      "aliases": [
+        "LLM apps",
+        "Generative AI applications"
+      ]
+    },
+    {
+      "key": "skill-rag",
+      "id": "d95f43a2-f4a0-88b2-b951-15c7bd548baa",
+      "name": "Retrieval-augmented generation",
+      "category": "AI/ML",
+      "aliases": [
+        "RAG"
+      ]
+    },
+    {
+      "key": "skill-vector-db",
+      "id": "fb77173e-54f5-8a30-9b03-be3a91ca9add",
+      "name": "Vector databases",
+      "category": "AI/ML",
+      "aliases": [
+        "Vector search"
+      ]
+    },
+    {
+      "key": "skill-embedded-systems",
+      "id": "a314b510-48e6-85bd-90c3-e6eeefd2249d",
+      "name": "Embedded systems",
+      "category": "Embedded",
+      "aliases": [
+        "Firmware"
+      ]
+    },
+    {
+      "key": "skill-test-automation",
+      "id": "bf4ab285-adec-8b8a-8d9a-ad532d74d42e",
+      "name": "Test automation",
+      "category": "Quality",
+      "aliases": []
+    },
+    {
+      "key": "skill-playwright",
+      "id": "af16b613-9b6b-8876-80cf-c266fe28b6fd",
+      "name": "Playwright",
+      "category": "Quality",
+      "aliases": []
+    },
+    {
+      "key": "skill-selenium",
+      "id": "6101d987-7ba3-8f4e-b81e-f02cba6af730",
+      "name": "Selenium",
+      "category": "Quality",
+      "aliases": []
+    },
+    {
+      "key": "skill-performance-testing",
+      "id": "4725ee2a-58e4-89aa-9018-e6e8e794c38a",
+      "name": "Performance testing",
+      "category": "Quality",
+      "aliases": [
+        "Load testing"
+      ]
+    },
+    {
+      "key": "skill-payments",
+      "id": "8db1e9c4-b257-8a39-b4cf-c22ce777b9fe",
+      "name": "Payment systems",
+      "category": "Domain",
+      "aliases": [
+        "Payments"
+      ]
+    },
+    {
+      "key": "skill-pci-dss",
+      "id": "4ab1b062-fa35-89cc-a4e0-81f00f7ce836",
+      "name": "PCI DSS",
+      "category": "Domain",
+      "aliases": []
+    },
+    {
+      "key": "skill-agile",
+      "id": "55021caa-53c7-8dca-8998-abcdc6f3a6fb",
+      "name": "Agile delivery",
+      "category": "Practice",
+      "aliases": [
+        "Scrum"
+      ]
+    }
+  ]
+}

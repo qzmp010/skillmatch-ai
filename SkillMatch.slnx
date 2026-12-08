@@ -2,6 +2,7 @@
   <Folder Name="/src/" />
   <Folder Name="/src/backend/">
     <Project Path="src/backend/SkillMatch.Api/SkillMatch.Api.csproj" />
+    <Project Path="src/backend/SkillMatch.Cli/SkillMatch.Cli.csproj" />
     <Project Path="src/backend/SkillMatch.Core/SkillMatch.Core.csproj" />
     <Project Path="src/backend/SkillMatch.Infrastructure/SkillMatch.Infrastructure.csproj" />
   </Folder>

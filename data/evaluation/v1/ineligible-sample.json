@@ -1,0 +1,295 @@
+{
+  "datasetVersion": "synthetic-v1",
+  "datasetSha256": "c04b78f02faa21030096e35dc4d63f2d44eb8b34cd19206af1ea16f06356fe84",
+  "eligibilityVersion": "eligibility-v1",
+  "seed": "sm02-v1",
+  "sampleSizePerTestProject": 5,
+  "method": "Order ineligible employees by lowercase hex SHA-256 of UTF-8 \"{seed}|{projectId}|{employeeId}\" ascending; take the first N per test project.",
+  "projects": [
+    {
+      "projectKey": "prj-dev-01",
+      "projectId": "52059830-daf8-8cd5-972f-c6bfea32a248",
+      "split": "dev",
+      "eligibleCount": 13,
+      "ineligibleCount": 67,
+      "excludedByGate": {
+        "missingRequiredSkill": 67,
+        "experienceUnknown": 0,
+        "experienceBelowMinimum": 0,
+        "availabilityNotAvailable": 0,
+        "archived": 0
+      },
+      "sampledIneligibleEmployeeIds": []
+    },
+    {
+      "projectKey": "prj-dev-02",
+      "projectId": "8d75c217-cc60-81f7-a8a3-1ee5a1346eb6",
+      "split": "dev",
+      "eligibleCount": 1,
+      "ineligibleCount": 79,
+      "excludedByGate": {
+        "missingRequiredSkill": 78,
+        "experienceUnknown": 8,
+        "experienceBelowMinimum": 5,
+        "availabilityNotAvailable": 0,
+        "archived": 0
+      },
+      "sampledIneligibleEmployeeIds": []
+    },
+    {
+      "projectKey": "prj-dev-03",
+      "projectId": "aed308c3-629a-8199-9bed-46923c63e28a",
+      "split": "dev",
+      "eligibleCount": 3,
+      "ineligibleCount": 77,
+      "excludedByGate": {
+        "missingRequiredSkill": 77,
+        "experienceUnknown": 0,
+        "experienceBelowMinimum": 0,
+        "availabilityNotAvailable": 0,
+        "archived": 0
+      },
+      "sampledIneligibleEmployeeIds": []
+    },
+    {
+      "projectKey": "prj-dev-04",
+      "projectId": "5bb69276-73c9-8d30-8f3a-c5610937dfb8",
+      "split": "dev",
+      "eligibleCount": 4,
+      "ineligibleCount": 76,
+      "excludedByGate": {
+        "missingRequiredSkill": 76,
+        "experienceUnknown": 0,
+        "experienceBelowMinimum": 0,
+        "availabilityNotAvailable": 0,
+        "archived": 0
+      },
+      "sampledIneligibleEmployeeIds": []
+    },
+    {
+      "projectKey": "prj-dev-05",
+      "projectId": "68073437-80f7-810b-b385-72af16416d0c",
+      "split": "dev",
+      "eligibleCount": 0,
+      "ineligibleCount": 80,
+      "excludedByGate": {
+        "missingRequiredSkill": 79,
+        "experienceUnknown": 8,
+        "experienceBelowMinimum": 52,
+        "availabilityNotAvailable": 26,
+        "archived": 0
+      },
+      "sampledIneligibleEmployeeIds": []
+    },
+    {
+      "projectKey": "prj-test-01",
+      "projectId": "dd123216-d7fe-8893-b09c-fdae07acec19",
+      "split": "test",
+      "eligibleCount": 11,
+      "ineligibleCount": 69,
+      "excludedByGate": {
+        "missingRequiredSkill": 67,
+        "experienceUnknown": 8,
+        "experienceBelowMinimum": 10,
+        "availabilityNotAvailable": 0,
+        "archived": 0
+      },
+      "sampledIneligibleEmployeeIds": [
+        "eb39e895-a1eb-8006-bee0-68852ee22291",
+        "08b53c96-3f84-84ad-a31c-cf64d7e2e454",
+        "1c95e916-b9c5-8964-8aaa-50df62b8bc33",
+        "8c505025-a3fc-852a-a1d4-b667935693a4",
+        "b19bb300-2dd5-8801-85a5-1a985ddba9b5"
+      ]
+    },
+    {
+      "projectKey": "prj-test-02",
+      "projectId": "c0a1a946-8ab6-8f7d-8917-893743ed59e4",
+      "split": "test",
+      "eligibleCount": 11,
+      "ineligibleCount": 69,
+      "excludedByGate": {
+        "missingRequiredSkill": 67,
+        "experienceUnknown": 0,
+        "experienceBelowMinimum": 0,
+        "availabilityNotAvailable": 26,
+        "archived": 0
+      },
+      "sampledIneligibleEmployeeIds": [
+        "6d790258-be60-88df-8af0-fead8f523fa2",
+        "2bd635aa-b23b-86e3-ade4-f37e1273811f",
+        "2de7c28f-a850-8242-84f5-40d5437bcb92",
+        "558e0d7c-da53-866b-8d23-67f393d39760",
+        "ea5d7626-62b0-8e4b-a40b-eefbeaeb2f25"
+      ]
+    },
+    {
+      "projectKey": "prj-test-03",
+      "projectId": "9ef4c05a-08cf-88c3-84fb-0b173931f44d",
+      "split": "test",
+      "eligibleCount": 9,
+      "ineligibleCount": 71,
+      "excludedByGate": {
+        "missingRequiredSkill": 69,
+        "experienceUnknown": 8,
+        "experienceBelowMinimum": 5,
+        "availabilityNotAvailable": 0,
+        "archived": 0
+      },
+      "sampledIneligibleEmployeeIds": [
+        "229ea89c-5beb-834e-8db8-d46b2c62849c",
+        "fe5e9543-b78c-81bd-b924-d7c62adddcc0",
+        "0f64fedf-1f8f-8abe-9961-5122394d2bfe",
+        "5b3fdd34-6b7d-856f-98dc-acd9493825c8",
+        "2d89ae9a-844c-850f-94ad-5ae3aa5a07b1"
+      ]
+    },
+    {
+      "projectKey": "prj-test-04",
+      "projectId": "2a1c1129-db82-8b2d-abda-b60cb52ebfa3",
+      "split": "test",
+      "eligibleCount": 14,
+      "ineligibleCount": 66,
+      "excludedByGate": {
+        "missingRequiredSkill": 66,
+        "experienceUnknown": 0,
+        "experienceBelowMinimum": 0,
+        "availabilityNotAvailable": 0,
+        "archived": 0
+      },
+      "sampledIneligibleEmployeeIds": [
+        "a04d9a29-7b36-8bfd-bca5-f755e5f55ea5",
+        "521d3b6e-bedb-86d8-9b94-83d5daf2a03a",
+        "51793947-08d1-8335-9e3d-cc7c28817327",
+        "af9d529c-9b18-8e45-b364-329f8d51d8ea",
+        "6d790258-be60-88df-8af0-fead8f523fa2"
+      ]
+    },
+    {
+      "projectKey": "prj-test-05",
+      "projectId": "88bc70c4-e529-82d3-9f2c-149d671ecf87",
+      "split": "test",
+      "eligibleCount": 9,
+      "ineligibleCount": 71,
+      "excludedByGate": {
+        "missingRequiredSkill": 69,
+        "experienceUnknown": 8,
+        "experienceBelowMinimum": 2,
+        "availabilityNotAvailable": 0,
+        "archived": 0
+      },
+      "sampledIneligibleEmployeeIds": [
+        "3ac5fc60-d366-8210-9e5d-9ffc7c7fd03d",
+        "78c0a280-1818-81b0-9ad0-165ac35db05a",
+        "051a4f73-582e-814f-ab4a-7712c2f7db1d",
+        "2b31f83f-a115-8bdc-925a-d9872c46d9e0",
+        "d7c33b5a-aa8b-83b7-8410-2ee173ee3f27"
+      ]
+    },
+    {
+      "projectKey": "prj-test-06",
+      "projectId": "1a03c26d-68bb-86b7-b4ee-d41d2fcc62f8",
+      "split": "test",
+      "eligibleCount": 9,
+      "ineligibleCount": 71,
+      "excludedByGate": {
+        "missingRequiredSkill": 71,
+        "experienceUnknown": 0,
+        "experienceBelowMinimum": 0,
+        "availabilityNotAvailable": 0,
+        "archived": 0
+      },
+      "sampledIneligibleEmployeeIds": [
+        "6b9a4be2-cab9-8f85-963a-8c31eae8d44c",
+        "e676f30e-dd71-8a1d-a849-690af317be3c",
+        "fe5e9543-b78c-81bd-b924-d7c62adddcc0",
+        "c2737688-75b2-8fa1-a396-030d1b196d46",
+        "4b71b5b2-cab5-8a85-9dd2-bcf1b3b6f9a5"
+      ]
+    },
+    {
+      "projectKey": "prj-test-07",
+      "projectId": "0aa9e099-fd00-8f12-8982-81090aed95e2",
+      "split": "test",
+      "eligibleCount": 9,
+      "ineligibleCount": 71,
+      "excludedByGate": {
+        "missingRequiredSkill": 71,
+        "experienceUnknown": 0,
+        "experienceBelowMinimum": 0,
+        "availabilityNotAvailable": 0,
+        "archived": 0
+      },
+      "sampledIneligibleEmployeeIds": [
+        "fa61fce5-d5c8-8158-9439-c6af60f975ba",
+        "b8a51367-3a47-8658-9d48-d1e7c7a44580",
+        "93067160-0f6d-831f-acc4-4679f75f6c3b",
+        "6754ceef-0496-80cc-88a8-92103a3d470e",
+        "1c95e916-b9c5-8964-8aaa-50df62b8bc33"
+      ]
+    },
+    {
+      "projectKey": "prj-test-08",
+      "projectId": "31240c53-5611-80af-bd32-27824afce926",
+      "split": "test",
+      "eligibleCount": 9,
+      "ineligibleCount": 71,
+      "excludedByGate": {
+        "missingRequiredSkill": 70,
+        "experienceUnknown": 0,
+        "experienceBelowMinimum": 0,
+        "availabilityNotAvailable": 26,
+        "archived": 0
+      },
+      "sampledIneligibleEmployeeIds": [
+        "fa61fce5-d5c8-8158-9439-c6af60f975ba",
+        "51f47f34-0545-8545-a7bf-bab860b4f508",
+        "fe5e9543-b78c-81bd-b924-d7c62adddcc0",
+        "78c0a280-1818-81b0-9ad0-165ac35db05a",
+        "c455bc65-6c76-86ec-b173-b29434f0047d"
+      ]
+    },
+    {
+      "projectKey": "prj-test-09",
+      "projectId": "5e2ce1f8-3fb3-849c-8d83-6e8aa9d14f8a",
+      "split": "test",
+      "eligibleCount": 9,
+      "ineligibleCount": 71,
+      "excludedByGate": {
+        "missingRequiredSkill": 71,
+        "experienceUnknown": 8,
+        "experienceBelowMinimum": 5,
+        "availabilityNotAvailable": 0,
+        "archived": 0
+      },
+      "sampledIneligibleEmployeeIds": [
+        "1c95e916-b9c5-8964-8aaa-50df62b8bc33",
+        "2972cf5b-a576-84b3-be15-60437665cf32",
+        "08b53c96-3f84-84ad-a31c-cf64d7e2e454",
+        "953fc443-aa19-87a5-ab41-15db4e098cd4",
+        "dbcd0028-4353-81ae-b2c5-5bd657ef0848"
+      ]
+    },
+    {
+      "projectKey": "prj-test-10",
+      "projectId": "bb1a27e7-e082-8201-b47d-405cd9ee0cbe",
+      "split": "test",
+      "eligibleCount": 8,
+      "ineligibleCount": 72,
+      "excludedByGate": {
+        "missingRequiredSkill": 71,
+        "experienceUnknown": 8,
+        "experienceBelowMinimum": 10,
+        "availabilityNotAvailable": 0,
+        "archived": 0
+      },
+      "sampledIneligibleEmployeeIds": [
+        "51793947-08d1-8335-9e3d-cc7c28817327",
+        "6b9a4be2-cab9-8f85-963a-8c31eae8d44c",
+        "e25c2ab9-2ee6-8f06-88a8-1aedce9c555a",
+        "56315b2e-ad47-8d6d-9eba-3be927b06d8b",
+        "98ca36a0-d407-8a6e-8645-da0a6e0cedd2"
+      ]
+    }
+  ]
+}
