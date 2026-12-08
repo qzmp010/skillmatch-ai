@@ -1,0 +1,29 @@
+# SkillMatch AI local database (SM-01). Only the DB runs in Docker; API and frontend run natively.
+# Loopback only: Docker Desktop publishes on 0.0.0.0 unless the host IP is written explicitly.
+# Never run `docker compose down -v` — it deletes the named volume and all local data.
+name: skillmatch-ai
+
+services:
+  db:
+    # pgvector/pgvector:pg17, pinned to the multi-arch OCI index digest (verified 2026-12-08).
+    image: pgvector/pgvector:pg17@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: skillmatch
+      POSTGRES_DB: skillmatch
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (copy .env.example)}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - skillmatch_pgdata:/var/lib/postgresql/data
+      # Runs only when the data volume is first initialized (creates skillmatch_test).
+      - ./docker/db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U skillmatch -d skillmatch"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  skillmatch_pgdata:
+    name: skillmatch_pgdata
