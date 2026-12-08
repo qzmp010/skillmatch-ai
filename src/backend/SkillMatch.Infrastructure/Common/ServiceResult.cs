@@ -8,10 +8,16 @@ public enum ServiceOutcome
     NotFound,
     Invalid,
     Conflict,
+
+    /// <summary>A recognized operation that is not implemented yet (HTTP 501).</summary>
+    NotImplemented,
+
+    /// <summary>A required dependency or configuration is unavailable; the operation fails closed (HTTP 503).</summary>
+    Unavailable,
 }
 
 /// <summary>Outcome of an application service call, mapped to HTTP status codes by the API.</summary>
-public sealed record ServiceResult<T>(ServiceOutcome Outcome, T? Value, IDictionary<string, string[]>? Errors = null, string? Message = null, Guid? ExistingId = null);
+public sealed record ServiceResult<T>(ServiceOutcome Outcome, T? Value, IDictionary<string, string[]>? Errors = null, string? Message = null, Guid? ExistingId = null, string? Code = null);
 
 public static class ServiceResult
 {
@@ -25,7 +31,11 @@ public static class ServiceResult
         return new(ServiceOutcome.Invalid, default, errors.ToDictionary());
     }
 
-    public static ServiceResult<T> Conflict<T>(string message, Guid? existingId = null) => new(ServiceOutcome.Conflict, default, Message: message, ExistingId: existingId);
+    public static ServiceResult<T> Conflict<T>(string message, Guid? existingId = null, string? code = null) => new(ServiceOutcome.Conflict, default, Message: message, ExistingId: existingId, Code: code);
+
+    public static ServiceResult<T> NotImplemented<T>(string message, string code) => new(ServiceOutcome.NotImplemented, default, Message: message, Code: code);
+
+    public static ServiceResult<T> Unavailable<T>(string message, string code) => new(ServiceOutcome.Unavailable, default, Message: message, Code: code);
 }
 
 public sealed record PagedResult<T>(IReadOnlyList<T> Items, int Total, int Page, int PageSize);

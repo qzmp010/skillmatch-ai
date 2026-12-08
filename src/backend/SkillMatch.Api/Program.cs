@@ -1,5 +1,6 @@
 using SkillMatch.Api.Endpoints;
 using SkillMatch.Infrastructure.Health;
+using SkillMatch.Infrastructure.Matching;
 using SkillMatch.Infrastructure.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -20,8 +21,12 @@ builder.Services.Configure<Microsoft.AspNetCore.Routing.RouteHandlerOptions>(opt
 builder.Services.AddOpenApi();
 builder.Services.AddSkillMatchPersistence(connectionString);
 builder.Services.AddSkillMatchHealth(builder.Configuration);
+builder.Services.AddSkillMatchMatching(builder.Configuration);
 
 var app = builder.Build();
+
+// Load the held-out guard at startup so an invalid split file is logged immediately (matching then fails closed).
+_ = app.Services.GetRequiredService<HeldOutProjectGuard>();
 
 // Kestrel listens HTTP-only on 127.0.0.1:5080 (appsettings "Kestrel"); no HTTPS redirection, loopback only.
 app.UseExceptionHandler();
@@ -36,7 +41,8 @@ app.MapGroup("/api")
     .MapHealthEndpoints()
     .MapEmployeeEndpoints()
     .MapProjectEndpoints()
-    .MapSkillEndpoints();
+    .MapSkillEndpoints()
+    .MapMatchEndpoints();
 
 app.Run();
 

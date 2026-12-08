@@ -23,9 +23,9 @@ describe('App shell', () => {
   });
 
   it('labels unimplemented screens honestly instead of showing sample data', () => {
-    renderApp('/compare');
+    renderApp('/evaluation');
 
-    expect(screen.getByRole('heading', { name: 'Compare Matches' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Evaluation' })).toBeInTheDocument();
     expect(screen.getByText(/Not implemented yet/)).toBeInTheDocument();
   });
 });
