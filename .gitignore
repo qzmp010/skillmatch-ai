@@ -1,0 +1,21 @@
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+**/appsettings.Local.json
+**/appsettings.Secrets.json
+*.pem
+*.key
+# Build outputs
+node_modules/
+dist/
+**/bin/
+**/obj/
+TestResults/
+playwright-report/
+coverage/
+.DS_Store
+# Local data and agent settings
+*.dump
+*.bak
+.claude/settings.local.json
