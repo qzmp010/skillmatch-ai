@@ -1,0 +1,3938 @@
+{
+  "datasetVersion": "synthetic-v1",
+  "employees": [
+    {
+      "key": "emp-001",
+      "id": "6d790258-be60-88df-8af0-fead8f523fa2",
+      "displayName": "Rowan Ashgrove",
+      "title": "Senior Backend Engineer",
+      "department": "Payments Engineering",
+      "summary": "Backend engineer focused on money movement. Builds ledger, settlement and reconciliation services where correctness and auditability come first.",
+      "experienceText": "Designed the double-entry journal for a fictional marketplace's wallet product in Java and Spring Boot, with immutable entries in PostgreSQL and balance events on Kafka. Implemented idempotency keys for payment and refund APIs after duplicate-posting incidents, and built the nightly reconciliation job that matches processor settlement files against internal entries and explains every break. Worked with the compliance team to keep card data out of the ledger and reduce PCI DSS scope. Mentors two engineers on transactional design.",
+      "totalYears": 9,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-java",
+          "proficiency": 4,
+          "years": 9,
+          "evidence": null
+        },
+        {
+          "skill": "skill-spring-boot",
+          "proficiency": 4,
+          "years": 7,
+          "evidence": null
+        },
+        {
+          "skill": "skill-postgresql",
+          "proficiency": 3,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-kafka",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-payments",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-pci-dss",
+          "proficiency": 2,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-rest-api",
+          "proficiency": 3,
+          "years": null,
+          "evidence": null
+        },
+        {
+          "skill": "skill-docker",
+          "proficiency": 3,
+          "years": null,
+          "evidence": null
+        }
+      ],
+      "certifications": [
+        {
+          "name": "Oracle Certified Professional, Java SE Developer",
+          "issuer": "Oracle",
+          "year": 2021
+        }
+      ]
+    },
+    {
+      "key": "emp-002",
+      "id": "2b31f83f-a115-8bdc-925a-d9872c46d9e0",
+      "displayName": "Marlow Fennick",
+      "title": "Backend Engineer",
+      "department": "Enterprise Applications",
+      "summary": "Java and Spring Boot developer for internal business applications such as HR, expense and facilities tools.",
+      "experienceText": "Maintains the internal leave-request and expense-claim applications: Spring Boot REST services with PostgreSQL, approval workflows and CSV/PDF exports for HR. Built role-based admin screens and migrated batch reports from a legacy reporting server. Most work involves CRUD workflows, form validation and integration with the employee directory. Has not worked on financial transaction processing beyond expense reimbursement exports.",
+      "totalYears": 7,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-java",
+          "proficiency": 3,
+          "years": 7,
+          "evidence": null
+        },
+        {
+          "skill": "skill-spring-boot",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-postgresql",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-rest-api",
+          "proficiency": 3,
+          "years": null,
+          "evidence": null
+        },
+        {
+          "skill": "skill-docker",
+          "proficiency": 2,
+          "years": null,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-003",
+      "id": "cfa0b405-e4bd-86cb-af09-694708d4ed15",
+      "displayName": "Sasha Brindlecombe",
+      "title": "Staff Engineer",
+      "department": "Payments Engineering",
+      "summary": "Staff engineer for card payments and balances; event-driven architecture, consistency and high-throughput Java services.",
+      "experienceText": "Led the redesign of card authorization and capture flows into event-sourced Spring Boot services on Kafka, cutting authorization latency and making balance history replayable. Owned the consistency model for account balances across services, including outbox patterns and compensating transactions. Partners with finance on settlement timing and reconciliation reports. Currently split between this team and an architecture review board, so available part-time.",
+      "totalYears": 14,
+      "availability": "Partial",
+      "skills": [
+        {
+          "skill": "skill-java",
+          "proficiency": 4,
+          "years": 14,
+          "evidence": null
+        },
+        {
+          "skill": "skill-spring-boot",
+          "proficiency": 4,
+          "years": 8,
+          "evidence": null
+        },
+        {
+          "skill": "skill-kafka",
+          "proficiency": 4,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-microservices",
+          "proficiency": 4,
+          "years": 7,
+          "evidence": null
+        },
+        {
+          "skill": "skill-postgresql",
+          "proficiency": 3,
+          "years": 8,
+          "evidence": null
+        },
+        {
+          "skill": "skill-payments",
+          "proficiency": 4,
+          "years": 8,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-004",
+      "id": "eb39e895-a1eb-8006-bee0-68852ee22291",
+      "displayName": "Tobin Larkspur",
+      "title": "Java Developer",
+      "department": "Enterprise Applications",
+      "summary": "Early-career Java developer building internal APIs.",
+      "experienceText": "Implemented REST endpoints for an internal asset-tracking tool in Spring Boot, wrote integration tests with an embedded database, and fixed reporting bugs. Took part in a team rotation that handled invoice export formats for the finance department. Interested in financial systems but has not yet worked on one.",
+      "totalYears": 3,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-java",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-spring-boot",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-postgresql",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-rest-api",
+          "proficiency": 2,
+          "years": null,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-005",
+      "id": "20a15ab6-cbca-8ab1-a427-28c59e8d7915",
+      "displayName": "Imani Thistlewood",
+      "title": "Backend Engineer",
+      "department": "Product Engineering",
+      "summary": "Backend engineer working on event-driven Java services.",
+      "experienceText": "Builds Spring Boot services that consume and publish Kafka events for order notifications and shipment tracking in a fictional e-commerce platform. Profile does not state total years of professional experience.",
+      "totalYears": null,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-java",
+          "proficiency": null,
+          "years": null,
+          "evidence": null
+        },
+        {
+          "skill": "skill-spring-boot",
+          "proficiency": null,
+          "years": null,
+          "evidence": null
+        },
+        {
+          "skill": "skill-kafka",
+          "proficiency": null,
+          "years": null,
+          "evidence": null
+        },
+        {
+          "skill": "skill-rest-api",
+          "proficiency": null,
+          "years": null,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-006",
+      "id": "dbcd0028-4353-81ae-b2c5-5bd657ef0848",
+      "displayName": "Kai Pemberline",
+      "title": "Senior Software Engineer",
+      "department": "Product Engineering",
+      "summary": "Builds subscription billing and invoicing systems in Java and Kotlin.",
+      "experienceText": "Owns the subscription billing service for a fictional software-as-a-service product: plan changes, proration, invoice generation and dunning. Implemented exactly-once invoice creation with PostgreSQL constraints and a Redis-backed rate limiter for payment retries. Worked closely with finance on revenue reports and credit notes. Currently committed to a long-running migration and not available for new projects.",
+      "totalYears": 8,
+      "availability": "Unavailable",
+      "skills": [
+        {
+          "skill": "skill-java",
+          "proficiency": 4,
+          "years": 8,
+          "evidence": null
+        },
+        {
+          "skill": "skill-spring-boot",
+          "proficiency": 3,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-kotlin",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-postgresql",
+          "proficiency": 3,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-redis",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-rest-api",
+          "proficiency": 3,
+          "years": null,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-007",
+      "id": "e25c2ab9-2ee6-8f06-88a8-1aedce9c555a",
+      "displayName": "Ellis Varnholt",
+      "title": "Integration Engineer",
+      "department": "Enterprise Applications",
+      "summary": "Integration engineer connecting ERP, warehouse and CRM systems.",
+      "experienceText": "Builds Spring Boot integration services that move purchase orders, stock levels and customer records between an ERP system and a warehouse management system using RabbitMQ and scheduled file transfers. Handles mapping, retries and dead-letter queues, and writes SQL reports for operations. Some exposure to invoice data flows, but no ownership of payment processing.",
+      "totalYears": 6,
+      "availability": "Unknown",
+      "skills": [
+        {
+          "skill": "skill-java",
+          "proficiency": 3,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-spring-boot",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-rabbitmq",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-rest-api",
+          "proficiency": 3,
+          "years": null,
+          "evidence": null
+        },
+        {
+          "skill": "skill-sql",
+          "proficiency": 3,
+          "years": null,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-008",
+      "id": "64917c67-9a18-8a87-a5d4-3eccc9c250ec",
+      "displayName": "Quinn Harrowgate",
+      "title": "Backend Engineer",
+      "department": "Payments Engineering",
+      "summary": "Backend engineer, payments team.",
+      "experienceText": "Java services. Spring Boot. Kafka consumers. PostgreSQL. Payouts and refunds. PCI DSS controls.",
+      "totalYears": 5,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-java",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-spring-boot",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-postgresql",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-kafka",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-payments",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-pci-dss",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-009",
+      "id": "87a5d165-fa0c-8dc5-a3ba-644a8c911be5",
+      "displayName": "Noor Calderbank",
+      "title": "Software Engineer",
+      "department": "Data & Analytics",
+      "summary": "Software engineer on streaming data ingestion.",
+      "experienceText": "Writes Kafka consumers and Spark jobs that load clickstream and order events into the analytics platform, plus a small Spring Boot service that exposes ingestion status. Mostly works in Python and Java on data pipelines rather than transactional services.",
+      "totalYears": 4.5,
+      "availability": "Partial",
+      "skills": [
+        {
+          "skill": "skill-java",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-spring-boot",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-spark",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-kafka",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-python",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-sql",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-010",
+      "id": "caf610a0-59cb-8c5b-83a6-4624caeb8613",
+      "displayName": "Devon Stroudmere",
+      "title": "Mobile Backend Engineer",
+      "department": "Product Engineering",
+      "summary": "Android engineer who also builds backend-for-frontend services.",
+      "experienceText": "Built the Android app for a fictional food-delivery service in Kotlin and the Spring Boot backend-for-frontend that aggregates menu, cart and order-tracking APIs. Implemented push notifications and offline caching. Payment flows in the app call a third-party checkout SDK; no work on ledgers or settlement.",
+      "totalYears": 6,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-java",
+          "proficiency": 3,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-spring-boot",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-kotlin",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-android",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-rest-api",
+          "proficiency": 3,
+          "years": null,
+          "evidence": null
+        },
+        {
+          "skill": "skill-graphql",
+          "proficiency": 2,
+          "years": null,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-011",
+      "id": "521d3b6e-bedb-86d8-9b94-83d5daf2a03a",
+      "displayName": "Harper Wexley",
+      "title": "Principal Engineer",
+      "department": "Payments Engineering",
+      "summary": "Principal engineer for payments platforms: ledgers, settlement, PCI scope and API security.",
+      "experienceText": "Architected the payments platform of a fictional marketplace over a decade: payment orchestration, double-entry ledger, merchant payouts and reconciliation with three processors. Led PCI DSS scope reduction through tokenization and network segmentation, and designed OAuth 2.0 client-credentials access and role-based permissions for merchant-facing APIs. Reviews designs for correctness under retries and partial failure. Currently advising several teams, available part-time.",
+      "totalYears": 18,
+      "availability": "Partial",
+      "skills": [
+        {
+          "skill": "skill-java",
+          "proficiency": 4,
+          "years": 18,
+          "evidence": null
+        },
+        {
+          "skill": "skill-spring-boot",
+          "proficiency": 4,
+          "years": 10,
+          "evidence": null
+        },
+        {
+          "skill": "skill-microservices",
+          "proficiency": 4,
+          "years": 9,
+          "evidence": null
+        },
+        {
+          "skill": "skill-kafka",
+          "proficiency": 3,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-postgresql",
+          "proficiency": 4,
+          "years": 12,
+          "evidence": null
+        },
+        {
+          "skill": "skill-payments",
+          "proficiency": 4,
+          "years": 12,
+          "evidence": null
+        },
+        {
+          "skill": "skill-pci-dss",
+          "proficiency": 4,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-threat-modeling",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-oauth",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-iam",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        }
+      ],
+      "certifications": [
+        {
+          "name": "Certified Information Systems Security Professional (CISSP)",
+          "issuer": "ISC2",
+          "year": 2018
+        }
+      ]
+    },
+    {
+      "key": "emp-012",
+      "id": "2d89ae9a-844c-850f-94ad-5ae3aa5a07b1",
+      "displayName": "Lennox Brackwell",
+      "title": "QA Automation Engineer",
+      "department": "Quality Engineering",
+      "summary": "Test automation engineer for web checkout and payment journeys.",
+      "experienceText": "Builds Selenium and API test suites in Java for the checkout and payment pages of a fictional retailer, including contract tests against Spring Boot services and test data for card declines and refunds. Maintains the regression pipeline. Has not designed or implemented backend payment services.",
+      "totalYears": 6,
+      "availability": "Unknown",
+      "skills": [
+        {
+          "skill": "skill-java",
+          "proficiency": 3,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-spring-boot",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-selenium",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-test-automation",
+          "proficiency": 4,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-payments",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-rest-api",
+          "proficiency": 2,
+          "years": null,
+          "evidence": null
+        }
+      ],
+      "certifications": [
+        {
+          "name": "ISTQB Certified Tester Foundation Level",
+          "issuer": "ISTQB",
+          "year": 2019
+        }
+      ]
+    },
+    {
+      "key": "emp-013",
+      "id": "cc3b03b5-c326-8a7a-9911-1b8b005b1b25",
+      "displayName": "Reese Dunmore",
+      "title": "Identity Platform Engineer",
+      "department": "Identity Services",
+      "summary": "Identity engineer operating single sign-on and authorization services.",
+      "experienceText": "Runs the company's Keycloak-based identity provider: realm design, OpenID Connect and SAML client onboarding, federation with the corporate directory, and custom Java extensions for step-up authentication. Built Spring Security resource-server libraries so internal services validate tokens consistently. Automated access reviews and group-to-role mappings, and led a token-handling threat model after a misconfigured redirect URI incident.",
+      "totalYears": 7,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-oauth",
+          "proficiency": 4,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-iam",
+          "proficiency": 4,
+          "years": 7,
+          "evidence": null
+        },
+        {
+          "skill": "skill-keycloak",
+          "proficiency": 4,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-java",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-spring-boot",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-threat-modeling",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-014",
+      "id": "ec7029e9-6e56-8201-b390-d40bb42a27bc",
+      "displayName": "Arden Selkirk",
+      "title": "Senior Backend Engineer",
+      "department": "Payments Engineering",
+      "summary": "Payments engineer building ledgers and settlement in Kotlin.",
+      "experienceText": "Built a double-entry ledger and settlement engine for a fictional neobank in Kotlin on the Ktor and Micronaut frameworks, with PostgreSQL journals, idempotent posting APIs and Kafka-based balance projections. Led reconciliation with card networks and the central bank feed, and handled PCI DSS evidence for the team. Has used plain Java for tooling but has not worked with Spring.",
+      "totalYears": 10,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-kotlin",
+          "proficiency": 4,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-java",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-postgresql",
+          "proficiency": 4,
+          "years": 8,
+          "evidence": null
+        },
+        {
+          "skill": "skill-kafka",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-payments",
+          "proficiency": 4,
+          "years": 7,
+          "evidence": null
+        },
+        {
+          "skill": "skill-pci-dss",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-microservices",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-015",
+      "id": "93067160-0f6d-831f-acc4-4679f75f6c3b",
+      "displayName": "Juniper Halloway",
+      "title": "Senior Frontend Engineer",
+      "department": "Product Engineering",
+      "summary": "Frontend engineer for accessible, customer-facing web applications.",
+      "experienceText": "Led the customer account portal of a fictional telecom provider in TypeScript and React with server-side rendering in Next.js: billing history, plan changes and payment-method management. Brought the portal to WCAG 2.1 AA, introduced screen-reader test scripts and Playwright end-to-end tests for critical journeys, and built GraphQL data hooks with optimistic updates. Contributes components to the design system.",
+      "totalYears": 8,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-typescript",
+          "proficiency": 4,
+          "years": 7,
+          "evidence": null
+        },
+        {
+          "skill": "skill-react",
+          "proficiency": 4,
+          "years": 7,
+          "evidence": null
+        },
+        {
+          "skill": "skill-nextjs",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-accessibility",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-playwright",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-graphql",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-html-css",
+          "proficiency": 4,
+          "years": 8,
+          "evidence": null
+        }
+      ],
+      "certifications": [
+        {
+          "name": "Certified Professional in Accessibility Core Competencies (CPACC)",
+          "issuer": "IAAP",
+          "year": 2022
+        }
+      ]
+    },
+    {
+      "key": "emp-016",
+      "id": "57002847-3578-838d-8f78-8c71d6c354dd",
+      "displayName": "Milo Featherstone",
+      "title": "Frontend Engineer",
+      "department": "Product Engineering",
+      "summary": "Frontend engineer building marketing pages and experiments.",
+      "experienceText": "Builds landing pages, sign-up funnels and A/B test variants in React and TypeScript for the growth team, working from designs in a component library. Tracks conversion events and page performance. Limited exposure to authenticated account features.",
+      "totalYears": 4,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-typescript",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-react",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-html-css",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-017",
+      "id": "b0140691-a7fb-8535-a78c-e5c59a343b20",
+      "displayName": "Sage Tamberlin",
+      "title": "Full-Stack Engineer",
+      "department": "Product Engineering",
+      "summary": "Full-stack engineer for customer self-service features.",
+      "experienceText": "Built self-service billing and account-settings pages for a fictional internet provider: React and TypeScript front end, Node.js GraphQL resolvers and PostgreSQL. Implemented login with OAuth authorization code flow and PKCE, notification preferences and outage-report forms. Works across the stack with product designers and support teams.",
+      "totalYears": 6,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-typescript",
+          "proficiency": 3,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-react",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-nodejs",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-postgresql",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-graphql",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-oauth",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-018",
+      "id": "22475927-a52b-877e-970f-dd947d7b5d8f",
+      "displayName": "Bellamy Quarrington",
+      "title": "UI Engineer",
+      "department": "Product Engineering",
+      "summary": "UI engineer with an accessibility focus.",
+      "experienceText": "Builds accessible form components and error-handling patterns in React and TypeScript for the design system; ran usability sessions with screen-reader users. Currently half-time on the design system team.",
+      "totalYears": 3,
+      "availability": "Partial",
+      "skills": [
+        {
+          "skill": "skill-typescript",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-react",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-accessibility",
+          "proficiency": 3,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-html-css",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-019",
+      "id": "b8a51367-3a47-8658-9d48-d1e7c7a44580",
+      "displayName": "Ainsley Moorcroft",
+      "title": "Frontend Engineer",
+      "department": "Enterprise Applications",
+      "summary": "Frontend engineer for internal administrative dashboards.",
+      "experienceText": "Builds internal back-office dashboards for operations staff, mostly in Angular with an ASP.NET Core backend, and recently started rebuilding one dashboard in React and TypeScript. Profile does not state total years of experience.",
+      "totalYears": null,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-typescript",
+          "proficiency": 3,
+          "years": null,
+          "evidence": null
+        },
+        {
+          "skill": "skill-react",
+          "proficiency": 3,
+          "years": null,
+          "evidence": null
+        },
+        {
+          "skill": "skill-angular",
+          "proficiency": 3,
+          "years": null,
+          "evidence": null
+        },
+        {
+          "skill": "skill-html-css",
+          "proficiency": 3,
+          "years": null,
+          "evidence": null
+        },
+        {
+          "skill": "skill-csharp",
+          "proficiency": 2,
+          "years": null,
+          "evidence": null
+        },
+        {
+          "skill": "skill-aspnetcore",
+          "proficiency": 2,
+          "years": null,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-020",
+      "id": "150ae691-0d81-8d48-b8e5-1dc214f43715",
+      "displayName": "Emery Rookwood",
+      "title": "Accessibility Specialist",
+      "department": "Quality Engineering",
+      "summary": "Accessibility specialist auditing and fixing web applications.",
+      "experienceText": "Audits customer-facing web applications against WCAG 2.1, writes remediation tickets and pairs with developers to fix focus management, ARIA labelling and color contrast in React code. Built an accessibility regression checklist and trains teams on assistive-technology testing. Writes some TypeScript but is not a primary feature developer.",
+      "totalYears": 7,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-accessibility",
+          "proficiency": 4,
+          "years": 7,
+          "evidence": null
+        },
+        {
+          "skill": "skill-html-css",
+          "proficiency": 4,
+          "years": 7,
+          "evidence": null
+        },
+        {
+          "skill": "skill-javascript",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-react",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-typescript",
+          "proficiency": 2,
+          "years": 1,
+          "evidence": null
+        }
+      ],
+      "certifications": [
+        {
+          "name": "Web Accessibility Specialist (WAS)",
+          "issuer": "IAAP",
+          "year": 2021
+        }
+      ]
+    },
+    {
+      "key": "emp-021",
+      "id": "c455bc65-6c76-86ec-b173-b29434f0047d",
+      "displayName": "Phoenix Aldermere",
+      "title": "Frontend Engineer",
+      "department": "Product Engineering",
+      "summary": "Passionate about React, TypeScript, Next.js, GraphQL, Playwright, accessibility, design systems, performance and modern web development.",
+      "experienceText": "Completed a six-month internship building a static blog theme and a personal to-do application from online tutorials. Fixed small styling bugs in an internal wiki. Interested in learning GraphQL and end-to-end testing.",
+      "totalYears": 2,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-typescript",
+          "proficiency": 2,
+          "years": 1,
+          "evidence": null
+        },
+        {
+          "skill": "skill-react",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-nextjs",
+          "proficiency": 2,
+          "years": 1,
+          "evidence": null
+        },
+        {
+          "skill": "skill-graphql",
+          "proficiency": 1,
+          "years": 1,
+          "evidence": null
+        },
+        {
+          "skill": "skill-playwright",
+          "proficiency": 1,
+          "years": 1,
+          "evidence": null
+        },
+        {
+          "skill": "skill-accessibility",
+          "proficiency": 1,
+          "years": 1,
+          "evidence": null
+        },
+        {
+          "skill": "skill-html-css",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-022",
+      "id": "f9ec4b74-d645-85ed-9525-a2713b53e739",
+      "displayName": "Tatum Greywell",
+      "title": "Mobile Engineer",
+      "department": "Product Engineering",
+      "summary": "React Native engineer for customer mobile apps.",
+      "experienceText": "Builds the React Native customer app of a fictional bank: account overview, card controls and push alerts. Shares TypeScript business logic and some components with the web team and contributed to the web onboarding flow. Has worked with screen readers on mobile.",
+      "totalYears": 5,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-typescript",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-react",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-react-native",
+          "proficiency": 4,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-graphql",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-023",
+      "id": "78c0a280-1818-81b0-9ad0-165ac35db05a",
+      "displayName": "Cassidy Brennanmoor",
+      "title": "Senior Full-Stack Engineer",
+      "department": "Product Engineering",
+      "summary": "Senior full-stack engineer for large customer portals.",
+      "experienceText": "Led the rebuild of a fictional insurer's customer portal in Next.js and React with TypeScript: policy documents, claims submission and payments, accessible to WCAG AA. Fully committed to another program until late next year.",
+      "totalYears": 9,
+      "availability": "Unavailable",
+      "skills": [
+        {
+          "skill": "skill-typescript",
+          "proficiency": 4,
+          "years": 7,
+          "evidence": null
+        },
+        {
+          "skill": "skill-react",
+          "proficiency": 4,
+          "years": 7,
+          "evidence": null
+        },
+        {
+          "skill": "skill-nodejs",
+          "proficiency": 4,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-nextjs",
+          "proficiency": 4,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-accessibility",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-024",
+      "id": "bb8207bf-b453-8827-9e48-343afd90fbaf",
+      "displayName": "Lior Ashcombe",
+      "title": "Frontend Engineer",
+      "department": "Product Engineering",
+      "summary": "Frontend engineer for customer onboarding journeys.",
+      "experienceText": "Built the customer onboarding and identity-verification flows of a fictional lender in React, with accessible multi-step forms and error recovery. Led the migration of a 40,000-line JavaScript codebase to static typing with the TypeScript compiler and strict mode, and set up component tests. Lists JavaScript as the primary skill.",
+      "totalYears": 5,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-javascript",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-react",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-html-css",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-accessibility",
+          "proficiency": 3,
+          "years": 2,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-025",
+      "id": "4b71b5b2-cab5-8a85-9dd2-bcf1b3b6f9a5",
+      "displayName": "Wren Kestermann",
+      "title": "QA Engineer",
+      "department": "Quality Engineering",
+      "summary": "QA engineer writing end-to-end tests for web applications.",
+      "experienceText": "Writes Playwright tests in TypeScript for checkout and account pages, manages test data and runs visual regression checks in CI. Reads React code to add test identifiers but does not build features.",
+      "totalYears": 4,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-playwright",
+          "proficiency": 4,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-test-automation",
+          "proficiency": 4,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-typescript",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-react",
+          "proficiency": 1,
+          "years": 1,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-026",
+      "id": "fa61fce5-d5c8-8158-9439-c6af60f975ba",
+      "displayName": "Remy Oakhurst",
+      "title": "Full-Stack Engineer",
+      "department": "Enterprise Applications",
+      "summary": "Full-stack engineer for internal line-of-business applications.",
+      "experienceText": "Builds the internal procurement and contract-approval applications: ASP.NET Core APIs in C#, React and TypeScript front ends, SQL Server reports. Integrated these applications with corporate single sign-on through OpenID Connect and mapped directory groups to application roles. Supports finance and legal users.",
+      "totalYears": 6,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-typescript",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-react",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-csharp",
+          "proficiency": 3,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-aspnetcore",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-sql",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-oauth",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-iam",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-027",
+      "id": "0f64fedf-1f8f-8abe-9961-5122394d2bfe",
+      "displayName": "Skyler Penhallow",
+      "title": "Frontend Lead",
+      "department": "Product Engineering",
+      "summary": "Frontend lead for customer self-service web platforms.",
+      "experienceText": "Leads the web platform team behind a fictional energy retailer's customer self-service site: bills, meter readings, payment plans and outage reporting, built in React, TypeScript and Next.js over a GraphQL API. Set performance budgets, an accessibility review gate and Playwright smoke tests for top journeys. Hires and mentors frontend engineers.",
+      "totalYears": 12,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-typescript",
+          "proficiency": 4,
+          "years": 8,
+          "evidence": null
+        },
+        {
+          "skill": "skill-react",
+          "proficiency": 4,
+          "years": 9,
+          "evidence": null
+        },
+        {
+          "skill": "skill-nextjs",
+          "proficiency": 4,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-accessibility",
+          "proficiency": 3,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-graphql",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-playwright",
+          "proficiency": 3,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-html-css",
+          "proficiency": 4,
+          "years": 12,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-028",
+      "id": "fe1370ed-94eb-89ee-b68f-144299ddabec",
+      "displayName": "Indigo Marchbank",
+      "title": "IAM Engineer",
+      "department": "Identity Services",
+      "summary": "Identity and access management engineer for workforce identity.",
+      "experienceText": "Automates joiner-mover-leaver processes, quarterly access reviews and conditional-access policies in the corporate directory hosted in Azure. Registers applications for OpenID Connect and SAML single sign-on and troubleshoots token and claim issues. Half-time on a directory clean-up program.",
+      "totalYears": 5,
+      "availability": "Partial",
+      "skills": [
+        {
+          "skill": "skill-iam",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-oauth",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-azure",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-029",
+      "id": "16f8c8d1-3a82-820e-a33f-fe1249dffb47",
+      "displayName": "Oren Brightwater",
+      "title": "Cloud Infrastructure Engineer",
+      "department": "Cloud Infrastructure",
+      "summary": "Cloud engineer for AWS organizations and infrastructure as code.",
+      "experienceText": "Built a multi-account AWS organization for a fictional logistics company: account vending, service control policies, centralized logging and shared networking, all as reusable Terraform modules applied through GitHub Actions. Designed baseline IAM roles and federated single sign-on into AWS accounts using OpenID Connect. Prepared the network for an EKS platform and runs a small cluster for internal tools.",
+      "totalYears": 7,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-aws",
+          "proficiency": 4,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-terraform",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-iam",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-cloud-security",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-github-actions",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-kubernetes",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-docker",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-oauth",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        }
+      ],
+      "certifications": [
+        {
+          "name": "AWS Certified Solutions Architect – Associate",
+          "issuer": "Amazon Web Services",
+          "year": 2022
+        }
+      ]
+    },
+    {
+      "key": "emp-030",
+      "id": "d448e34f-8f4f-8141-8257-041d1d200ce1",
+      "displayName": "Paxton Elsworth",
+      "title": "DevOps Engineer",
+      "department": "Platform Engineering",
+      "summary": "DevOps engineer running Kubernetes on AWS.",
+      "experienceText": "Provisions EKS clusters and VPCs with Terraform, maintains Helm charts for twenty services and the CI/CD pipelines that deploy them. Set up Prometheus and Grafana for cluster and application metrics and is on the platform on-call rotation. Currently part-time on platform work while supporting a data-center exit.",
+      "totalYears": 5,
+      "availability": "Partial",
+      "skills": [
+        {
+          "skill": "skill-aws",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-terraform",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-kubernetes",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-docker",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-helm",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-ci-cd",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-prometheus",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-grafana",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        }
+      ],
+      "certifications": [
+        {
+          "name": "Certified Kubernetes Administrator (CKA)",
+          "issuer": "Cloud Native Computing Foundation",
+          "year": 2023
+        }
+      ]
+    },
+    {
+      "key": "emp-031",
+      "id": "8c1d4c76-32b5-8fd6-8bc0-66b6a073270c",
+      "displayName": "Linden Fairweather",
+      "title": "Cloud Engineer",
+      "department": "Cloud Infrastructure",
+      "summary": "Junior cloud engineer.",
+      "experienceText": "Writes Terraform for S3 buckets, IAM policies and small VPC changes under review, and handles AWS cost reports. On a full-time rotation with the support team this quarter.",
+      "totalYears": 2.5,
+      "availability": "Unavailable",
+      "skills": [
+        {
+          "skill": "skill-aws",
+          "proficiency": 3,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-terraform",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-linux",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-032",
+      "id": "0c88d8f0-d685-871b-8aa7-42ac3bbfb4ea",
+      "displayName": "Hollis Wrenfield",
+      "title": "Site Reliability Engineer",
+      "department": "Platform Engineering",
+      "summary": "SRE for Kubernetes platforms, observability and reliability practices.",
+      "experienceText": "Runs production Kubernetes clusters on AWS for a fictional streaming service and leads the observability working group: Prometheus federation, Grafana dashboards, alert routing and a pilot of OpenTelemetry tracing. Introduced service-level objectives and error-budget policies, wrote Go tooling for cluster upgrades, and maintains Terraform for cluster infrastructure. Incident commander for major outages.",
+      "totalYears": 9,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-aws",
+          "proficiency": 4,
+          "years": 8,
+          "evidence": null
+        },
+        {
+          "skill": "skill-terraform",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-kubernetes",
+          "proficiency": 4,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-docker",
+          "proficiency": 4,
+          "years": 7,
+          "evidence": null
+        },
+        {
+          "skill": "skill-prometheus",
+          "proficiency": 4,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-grafana",
+          "proficiency": 4,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-opentelemetry",
+          "proficiency": 3,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-sre",
+          "proficiency": 4,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-go",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-linux",
+          "proficiency": 4,
+          "years": 9,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-033",
+      "id": "13cb2e5d-3633-8611-baf4-f6ae4f1aa43c",
+      "displayName": "Ronan Ivesdale",
+      "title": "Cloud Security Engineer",
+      "department": "Security Operations",
+      "summary": "Cloud security engineer for AWS guardrails, identity and incident handling.",
+      "experienceText": "Implements preventive guardrails and detective controls in AWS through Terraform, reviews IAM policies for least privilege and runs threat models for new services. Investigated and contained two cloud credential-compromise incidents, including key rotation, scope analysis and post-incident reviews. Works with the identity team on workload federation and OpenID Connect trust policies.",
+      "totalYears": 6,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-aws",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-terraform",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-cloud-security",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-iam",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-threat-modeling",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-incident-response",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-oauth",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        }
+      ],
+      "certifications": [
+        {
+          "name": "AWS Certified Security – Specialty",
+          "issuer": "Amazon Web Services",
+          "year": 2023
+        }
+      ]
+    },
+    {
+      "key": "emp-034",
+      "id": "f7baad7e-1acf-885f-8ccc-6c2715be6a9f",
+      "displayName": "Briar Tenneson",
+      "title": "Azure Cloud Engineer",
+      "department": "Cloud Infrastructure",
+      "summary": "Cloud engineer mainly on Azure with Terraform.",
+      "experienceText": "Built Azure landing zones with Terraform: management groups, policy assignments, hub-and-spoke networking and AKS clusters. Contributed a few Terraform modules for a small AWS account used by one acquired team. Most production experience is on Azure.",
+      "totalYears": 6,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-azure",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-terraform",
+          "proficiency": 4,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-kubernetes",
+          "proficiency": 3,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-aws",
+          "proficiency": 2,
+          "years": 1,
+          "evidence": null
+        },
+        {
+          "skill": "skill-ci-cd",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        }
+      ],
+      "certifications": [
+        {
+          "name": "Microsoft Certified: Azure Administrator Associate",
+          "issuer": "Microsoft",
+          "year": 2021
+        }
+      ]
+    },
+    {
+      "key": "emp-035",
+      "id": "051a4f73-582e-814f-ab4a-7712c2f7db1d",
+      "displayName": "Ezra Moorfield",
+      "title": "Platform Engineer",
+      "department": "Platform Engineering",
+      "summary": "Platform engineer.",
+      "experienceText": "Maintains Helm charts and Terraform modules for the internal Kubernetes platform on AWS and supports teams onboarding to it. Profile does not state total years of experience.",
+      "totalYears": null,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-aws",
+          "proficiency": null,
+          "years": null,
+          "evidence": null
+        },
+        {
+          "skill": "skill-terraform",
+          "proficiency": null,
+          "years": null,
+          "evidence": null
+        },
+        {
+          "skill": "skill-kubernetes",
+          "proficiency": null,
+          "years": null,
+          "evidence": null
+        },
+        {
+          "skill": "skill-docker",
+          "proficiency": null,
+          "years": null,
+          "evidence": null
+        },
+        {
+          "skill": "skill-helm",
+          "proficiency": null,
+          "years": null,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-036",
+      "id": "c2ff7656-f6d5-82cf-8cdf-c38adb5ab6f8",
+      "displayName": "Marlowe Kingsrook",
+      "title": "Backend Engineer",
+      "department": "Product Engineering",
+      "summary": "Python backend engineer building serverless and container services.",
+      "experienceText": "Builds Python APIs with FastAPI on AWS Lambda and containers for a fictional travel-booking product, and writes Terraform for the team's own queues, functions and databases. Prototyped a support-ticket classifier that calls a hosted large language model API and shipped it behind a feature flag.",
+      "totalYears": 6,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-python",
+          "proficiency": 4,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-aws",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-terraform",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-docker",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-fastapi",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-postgresql",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-llm-apps",
+          "proficiency": 2,
+          "years": 1,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-037",
+      "id": "d7c33b5a-aa8b-83b7-8410-2ee173ee3f27",
+      "displayName": "Anouk Haverleigh",
+      "title": "Solutions Architect",
+      "department": "Cloud Infrastructure",
+      "summary": "Cloud solutions architect experienced with AWS, Azure, Google Cloud, Terraform, Kubernetes, security, identity, single sign-on and landing zones.",
+      "experienceText": "Produces reference architectures, cost estimates and proof-of-concept workshops for prospective customers in a presales role, including landing-zone diagrams and identity federation designs. Hands-on work is limited to short demos; production infrastructure is built by delivery teams.",
+      "totalYears": 11,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-aws",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-azure",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-gcp",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-terraform",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-kubernetes",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-cloud-security",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-iam",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-oauth",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        }
+      ],
+      "certifications": [
+        {
+          "name": "AWS Certified Solutions Architect – Professional",
+          "issuer": "Amazon Web Services",
+          "year": 2020
+        },
+        {
+          "name": "Google Cloud Professional Cloud Architect",
+          "issuer": "Google Cloud",
+          "year": 2022
+        }
+      ]
+    },
+    {
+      "key": "emp-038",
+      "id": "96648c79-4078-8164-acb4-e472e4769344",
+      "displayName": "Caspian Whitlock",
+      "title": "Infrastructure Engineer",
+      "department": "Cloud Infrastructure",
+      "summary": "Infrastructure engineer automating AWS account and server provisioning.",
+      "experienceText": "Automated AWS account vending and baseline configuration with Terraform modules and GitHub Actions pipelines that plan on pull requests and apply after approval. Maintains Ansible playbooks for remaining Linux servers.",
+      "totalYears": 4,
+      "availability": "Unknown",
+      "skills": [
+        {
+          "skill": "skill-aws",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-terraform",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-ansible",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-linux",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-github-actions",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-039",
+      "id": "e8e6d355-4575-8840-a498-ce8d897adae5",
+      "displayName": "Greer Ottaway",
+      "title": "Senior DevOps Engineer",
+      "department": "Platform Engineering",
+      "summary": "Senior DevOps engineer for AWS and Kubernetes platforms.",
+      "experienceText": "Led migration of a monolith and thirty services from virtual machines to Kubernetes on AWS, including Helm charts, progressive delivery and dashboards for every service. Built Terraform for multi-account networking and the CI/CD paved road. Fully booked on a regulated-workload program for the next two quarters.",
+      "totalYears": 10,
+      "availability": "Unavailable",
+      "skills": [
+        {
+          "skill": "skill-aws",
+          "proficiency": 4,
+          "years": 8,
+          "evidence": null
+        },
+        {
+          "skill": "skill-terraform",
+          "proficiency": 4,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-kubernetes",
+          "proficiency": 4,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-docker",
+          "proficiency": 4,
+          "years": 8,
+          "evidence": null
+        },
+        {
+          "skill": "skill-helm",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-ci-cd",
+          "proficiency": 4,
+          "years": 8,
+          "evidence": null
+        },
+        {
+          "skill": "skill-github-actions",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-prometheus",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-grafana",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        }
+      ],
+      "certifications": [
+        {
+          "name": "Certified Kubernetes Administrator (CKA)",
+          "issuer": "Cloud Native Computing Foundation",
+          "year": 2021
+        }
+      ]
+    },
+    {
+      "key": "emp-040",
+      "id": "229ea89c-5beb-834e-8db8-d46b2c62849c",
+      "displayName": "Soren Blakemoor",
+      "title": "Cloud Infrastructure Engineer",
+      "department": "Cloud Infrastructure",
+      "summary": "Cloud infrastructure engineer for large AWS estates.",
+      "experienceText": "Authored infrastructure as code in HashiCorp's declarative configuration language for sixty AWS accounts, including shared networking, logging and guardrails, and reviewed plans in pull requests. Set up federated single sign-on into AWS with SAML and OpenID Connect. Lists AWS and security skills but has not recorded an infrastructure-as-code tool in the profile.",
+      "totalYears": 8,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-aws",
+          "proficiency": 4,
+          "years": 8,
+          "evidence": null
+        },
+        {
+          "skill": "skill-cloud-security",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-iam",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-linux",
+          "proficiency": 3,
+          "years": 6,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-041",
+      "id": "d8e9d042-71d1-838b-8b2f-a4fbf9f7541c",
+      "displayName": "Jules Merriweather",
+      "title": "Platform Engineer",
+      "department": "Platform Engineering",
+      "summary": "Platform engineer migrating services onto Kubernetes.",
+      "experienceText": "Migrated about thirty services from virtual machines to Kubernetes: wrote Dockerfiles and Helm charts, tuned readiness probes and resource limits, and debugged DNS and persistent-volume issues during cutovers. Built a reusable GitHub Actions deployment workflow with canary rollouts and added Prometheus alerts and Grafana dashboards for each migrated service.",
+      "totalYears": 4,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-kubernetes",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-docker",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-helm",
+          "proficiency": 3,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-ci-cd",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-github-actions",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-linux",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-prometheus",
+          "proficiency": 3,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-grafana",
+          "proficiency": 3,
+          "years": 2,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-042",
+      "id": "6b9a4be2-cab9-8f85-963a-8c31eae8d44c",
+      "displayName": "Ari Northcott",
+      "title": "Backend Engineer",
+      "department": "Product Engineering",
+      "summary": "Go backend engineer for microservices.",
+      "experienceText": "Builds Go microservices with gRPC and PostgreSQL for inventory and pricing. Services run on the company Kubernetes cluster, which the platform team operates; writes Dockerfiles and adjusts deployment manifests, and instrumented services with Prometheus metrics and team Grafana dashboards.",
+      "totalYears": 5,
+      "availability": "Unknown",
+      "skills": [
+        {
+          "skill": "skill-go",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-docker",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-kubernetes",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-grpc",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-postgresql",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-prometheus",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-grafana",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-043",
+      "id": "5c8ebc6f-f9dd-8e2e-828c-8e2ea02c91e8",
+      "displayName": "Nico Hartsfield",
+      "title": "DevOps Engineer",
+      "department": "Platform Engineering",
+      "summary": "DevOps engineer for container orchestration and delivery pipelines.",
+      "experienceText": "Operated container orchestration on an OpenShift-based platform for four years: pod autoscaling, rolling deployments, ingress routing and quota management for forty tenant teams. Moved build pipelines to container-native runners and set up metrics scraping and dashboards for cluster capacity. Part-time while finishing a pipeline consolidation.",
+      "totalYears": 6,
+      "availability": "Partial",
+      "skills": [
+        {
+          "skill": "skill-kubernetes",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-docker",
+          "proficiency": 4,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-ci-cd",
+          "proficiency": 4,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-helm",
+          "proficiency": 2,
+          "years": 1,
+          "evidence": null
+        },
+        {
+          "skill": "skill-prometheus",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-grafana",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-044",
+      "id": "8c505025-a3fc-852a-a1d4-b667935693a4",
+      "displayName": "Morgan Thistlebury",
+      "title": "Systems Administrator",
+      "department": "Platform Engineering",
+      "summary": "Linux systems administrator moving into platform engineering.",
+      "experienceText": "Ran a fleet of container clusters on Red Hat OpenShift and Rancher for four years alongside traditional Linux servers: node upgrades, certificate rotation, storage classes and capacity planning. Automated server builds with Ansible and Bash and maintained Nagios and Zabbix monitoring. Has not listed orchestration platforms as skills in the profile.",
+      "totalYears": 12,
+      "availability": "Unknown",
+      "skills": [
+        {
+          "skill": "skill-linux",
+          "proficiency": 4,
+          "years": 12,
+          "evidence": null
+        },
+        {
+          "skill": "skill-docker",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-ansible",
+          "proficiency": 4,
+          "years": 8,
+          "evidence": null
+        },
+        {
+          "skill": "skill-bash",
+          "proficiency": 4,
+          "years": 10,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-045",
+      "id": "5b3fdd34-6b7d-856f-98dc-acd9493825c8",
+      "displayName": "Dakota Fernsby",
+      "title": "Data Engineer",
+      "department": "Data & Analytics",
+      "summary": "Data engineer for batch pipelines and orchestration.",
+      "experienceText": "Builds Airflow pipelines and Spark jobs in Python that load marketing and sales data into the warehouse, and recently started writing dbt staging models. Runs Airflow on Kubernetes with the KubernetesPodOperator and maintains the Docker images for pipeline tasks.",
+      "totalYears": 5,
+      "availability": "Unknown",
+      "skills": [
+        {
+          "skill": "skill-python",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-spark",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-airflow",
+          "proficiency": 4,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-docker",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-kubernetes",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-sql",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-dbt",
+          "proficiency": 3,
+          "years": 2,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-046",
+      "id": "98ca36a0-d407-8a6e-8645-da0a6e0cedd2",
+      "displayName": "Rory Pellingham",
+      "title": "ML Engineer",
+      "department": "AI Lab",
+      "summary": "Machine learning engineer for production model pipelines.",
+      "experienceText": "Built the training and deployment pipeline for a demand-forecasting model: feature pipelines, MLflow tracking and registry, containerized batch and online inference on Kubernetes in AWS, and drift monitoring with automated retraining triggers. Rolled back two model versions after monitoring caught degradation.",
+      "totalYears": 6,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-python",
+          "proficiency": 4,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-machine-learning",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-mlops",
+          "proficiency": 4,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-mlflow",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-docker",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-kubernetes",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-aws",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-pytorch",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-047",
+      "id": "fe5e9543-b78c-81bd-b924-d7c62adddcc0",
+      "displayName": "Sydney Ravensworth",
+      "title": "Site Reliability Engineer",
+      "department": "Platform Engineering",
+      "summary": "SRE.",
+      "experienceText": "Kubernetes. Helm. Prometheus. Grafana. On-call. Go tooling.",
+      "totalYears": 7,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-kubernetes",
+          "proficiency": 4,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-docker",
+          "proficiency": 4,
+          "years": 7,
+          "evidence": null
+        },
+        {
+          "skill": "skill-helm",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-prometheus",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-grafana",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-ci-cd",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-go",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-048",
+      "id": "b394e7e2-0a7f-8d73-8c90-525b4cb1692e",
+      "displayName": "Blair Ingleby",
+      "title": "Software Engineer",
+      "department": "Product Engineering",
+      "summary": "Cloud-native enthusiast interested in Kubernetes, Docker, Helm, Go, GitOps, service meshes and platform engineering.",
+      "experienceText": "Completed an online Kubernetes course and containerized a personal project. Day-to-day work is fixing bugs in an internal Python reporting tool.",
+      "totalYears": 1.5,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-docker",
+          "proficiency": 2,
+          "years": 1,
+          "evidence": null
+        },
+        {
+          "skill": "skill-kubernetes",
+          "proficiency": 1,
+          "years": 1,
+          "evidence": null
+        },
+        {
+          "skill": "skill-helm",
+          "proficiency": 1,
+          "years": 1,
+          "evidence": null
+        },
+        {
+          "skill": "skill-go",
+          "proficiency": 1,
+          "years": 1,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-049",
+      "id": "08b53c96-3f84-84ad-a31c-cf64d7e2e454",
+      "displayName": "Elowen Strickland",
+      "title": "Security Operations Analyst",
+      "department": "Security Operations",
+      "summary": "Tier-two SOC analyst handling alert triage and incidents.",
+      "experienceText": "Triages SIEM alerts in Splunk, investigates phishing and suspicious sign-ins, and runs containment steps from playbooks for compromised accounts. Wrote small Python scripts to enrich alerts and contributed to the phishing response runbook.",
+      "totalYears": 4,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-siem",
+          "proficiency": 4,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-splunk",
+          "proficiency": 4,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-incident-response",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-python",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-050",
+      "id": "2ee1de20-79ba-8563-921a-fe929c0d098b",
+      "displayName": "Fitz Calloway",
+      "title": "Incident Response Lead",
+      "department": "Security Operations",
+      "summary": "Incident response lead for ransomware, credential compromise and cloud incidents.",
+      "experienceText": "Led response to several major security incidents for a fictional healthcare-software company, including a ransomware containment and a cloud account takeover: scoping, containment, forensic evidence handling, executive and legal communication, and post-incident reviews. Modernized runbooks, ran quarterly tabletop exercises and connected SIEM detections to case management. Part-time while mentoring the new SOC team.",
+      "totalYears": 11,
+      "availability": "Partial",
+      "skills": [
+        {
+          "skill": "skill-incident-response",
+          "proficiency": 4,
+          "years": 9,
+          "evidence": null
+        },
+        {
+          "skill": "skill-threat-modeling",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-siem",
+          "proficiency": 4,
+          "years": 8,
+          "evidence": null
+        },
+        {
+          "skill": "skill-cloud-security",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-splunk",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        }
+      ],
+      "certifications": [
+        {
+          "name": "GIAC Certified Incident Handler (GCIH)",
+          "issuer": "GIAC",
+          "year": 2017
+        }
+      ]
+    },
+    {
+      "key": "emp-051",
+      "id": "39bca12a-a273-8e9e-b95e-5fdfc5073c7d",
+      "displayName": "Kit Arrowsmith",
+      "title": "Security Engineer",
+      "department": "Security Operations",
+      "summary": "Security engineer automating detection and response.",
+      "experienceText": "Writes detection-as-code rules and Python automations that enrich SIEM alerts with asset and identity context, opens cases automatically and collects evidence from cloud workloads. Participates in incident handling on the security on-call rotation. Built an internal tool that drafts alert summaries with a hosted LLM for analyst review.",
+      "totalYears": 5,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-incident-response",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-siem",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-python",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-llm-apps",
+          "proficiency": 2,
+          "years": 1,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-052",
+      "id": "2de7c28f-a850-8242-84f5-40d5437bcb92",
+      "displayName": "Linnea Fairbourne",
+      "title": "Penetration Tester",
+      "department": "Security Operations",
+      "summary": "Offensive security engineer for web and API testing.",
+      "experienceText": "Performs penetration tests of web applications and APIs, including OAuth and session handling, and writes remediation guidance. Occasionally supports the incident response team with attacker-perspective analysis, but does not lead incident handling.",
+      "totalYears": 6,
+      "availability": "Unknown",
+      "skills": [
+        {
+          "skill": "skill-pentest",
+          "proficiency": 4,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-owasp",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-threat-modeling",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-incident-response",
+          "proficiency": 2,
+          "years": 1,
+          "evidence": null
+        },
+        {
+          "skill": "skill-python",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-oauth",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        }
+      ],
+      "certifications": [
+        {
+          "name": "Offensive Security Certified Professional (OSCP)",
+          "issuer": "OffSec",
+          "year": 2020
+        }
+      ]
+    },
+    {
+      "key": "emp-053",
+      "id": "b19bb300-2dd5-8801-85a5-1a985ddba9b5",
+      "displayName": "Hayden Mossgrove",
+      "title": "IT Support Engineer",
+      "department": "Enterprise Applications",
+      "summary": "IT support engineer handling service desk incidents.",
+      "experienceText": "Handles IT service desk incidents and requests following ITIL: laptop failures, printer outages, VPN problems and password resets. Coordinates major IT outage calls with vendors and updates the incident status page. No security investigation or forensics experience.",
+      "totalYears": 3,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-incident-response",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-linux",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-iam",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-054",
+      "id": "6754ceef-0496-80cc-88a8-92103a3d470e",
+      "displayName": "Sloane Whitmore",
+      "title": "SOC Analyst",
+      "department": "Security Operations",
+      "summary": "Junior SOC analyst.",
+      "experienceText": "Monitors the SIEM queue and escalates suspicious alerts. Currently on full-time training leave.",
+      "totalYears": 1.5,
+      "availability": "Unavailable",
+      "skills": [
+        {
+          "skill": "skill-siem",
+          "proficiency": 3,
+          "years": 1,
+          "evidence": null
+        },
+        {
+          "skill": "skill-splunk",
+          "proficiency": 3,
+          "years": 1,
+          "evidence": null
+        },
+        {
+          "skill": "skill-incident-response",
+          "proficiency": 2,
+          "years": 1,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-055",
+      "id": "51793947-08d1-8335-9e3d-cc7c28817327",
+      "displayName": "Corin Ashdown",
+      "title": "Cloud Security Engineer",
+      "department": "Security Operations",
+      "summary": "Cloud security engineer.",
+      "experienceText": "Reviews cloud configurations, investigates cloud security alerts and maintains identity federation for workloads. Profile does not state total years of experience.",
+      "totalYears": null,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-cloud-security",
+          "proficiency": null,
+          "years": null,
+          "evidence": null
+        },
+        {
+          "skill": "skill-incident-response",
+          "proficiency": null,
+          "years": null,
+          "evidence": null
+        },
+        {
+          "skill": "skill-aws",
+          "proficiency": null,
+          "years": null,
+          "evidence": null
+        },
+        {
+          "skill": "skill-iam",
+          "proficiency": null,
+          "years": null,
+          "evidence": null
+        },
+        {
+          "skill": "skill-oauth",
+          "proficiency": null,
+          "years": null,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-056",
+      "id": "2bd635aa-b23b-86e3-ade4-f37e1273811f",
+      "displayName": "Teagan Brightmoor",
+      "title": "Security Engineer",
+      "department": "Security Operations",
+      "summary": "Security engineer for detection and breach handling.",
+      "experienceText": "Led breach containment and eradication for an intrusion into build infrastructure, coordinated forensic investigations with an external firm and wrote the post-mortem and remediation plan. Builds Splunk detections and maintains the SIEM data onboarding pipeline. Has not listed incident handling as a skill in the profile.",
+      "totalYears": 8,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-siem",
+          "proficiency": 4,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-splunk",
+          "proficiency": 4,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-threat-modeling",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-python",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-057",
+      "id": "adacb6dd-cde0-804b-a7bc-43c78202da79",
+      "displayName": "Ashton Kervale",
+      "title": "Site Reliability Engineer",
+      "department": "Platform Engineering",
+      "summary": "SRE and production incident commander.",
+      "experienceText": "Serves as incident commander for production outages, runs blameless post-incident reviews and maintains the reliability incident process. Builds Prometheus alerts and Grafana dashboards for Kubernetes services. Incidents handled are availability and performance outages, not security breaches.",
+      "totalYears": 6,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-incident-response",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-sre",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-prometheus",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-grafana",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-kubernetes",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-docker",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-058",
+      "id": "e676f30e-dd71-8a1d-a849-690af317be3c",
+      "displayName": "Vesper Oldcastle",
+      "title": "Security Architect",
+      "department": "Security Operations",
+      "summary": "Security architect for identity, cloud and incident readiness.",
+      "experienceText": "Designs security architecture for identity, token handling and cloud platforms, leads threat-modeling reviews and has acted as technical lead during several security incidents. Defined the company's access-management standards and OpenID Connect integration patterns. Committed to an audit program for the next six months.",
+      "totalYears": 15,
+      "availability": "Unavailable",
+      "skills": [
+        {
+          "skill": "skill-threat-modeling",
+          "proficiency": 4,
+          "years": 10,
+          "evidence": null
+        },
+        {
+          "skill": "skill-cloud-security",
+          "proficiency": 4,
+          "years": 7,
+          "evidence": null
+        },
+        {
+          "skill": "skill-iam",
+          "proficiency": 4,
+          "years": 8,
+          "evidence": null
+        },
+        {
+          "skill": "skill-oauth",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-incident-response",
+          "proficiency": 3,
+          "years": 6,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-059",
+      "id": "a08635a6-a881-84ed-b6b9-25b7b343dbe9",
+      "displayName": "Rafferty Coombe",
+      "title": "Detection Engineer",
+      "department": "Security Operations",
+      "summary": "Detection engineer tuning SIEM content and handling incidents.",
+      "experienceText": "Writes and tunes SIEM detection rules, maintains alert enrichment code in Python, and takes incident response on-call shifts: containing compromised accounts, collecting evidence and writing incident timelines.",
+      "totalYears": 3,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-siem",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-splunk",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-python",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-incident-response",
+          "proficiency": 3,
+          "years": 2,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-060",
+      "id": "56315b2e-ad47-8d6d-9eba-3be927b06d8b",
+      "displayName": "Isla Rennick",
+      "title": "Data Scientist",
+      "department": "AI Lab",
+      "summary": "Data scientist building customer behavior models.",
+      "experienceText": "Developed churn and propensity models with gradient boosting in notebooks, validated them with backtests and handed them to engineering for deployment. Evaluated LLM-based classification of free-text survey comments. Has not deployed or operated models in production.",
+      "totalYears": 5,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-python",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-machine-learning",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-scikit-learn",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-pandas",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-sql",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-llm-apps",
+          "proficiency": 2,
+          "years": 1,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-061",
+      "id": "ea5d7626-62b0-8e4b-a40b-eefbeaeb2f25",
+      "displayName": "Theo Larchmont",
+      "title": "ML Engineer",
+      "department": "AI Lab",
+      "summary": "ML engineer for real-time model serving.",
+      "experienceText": "Built real-time scoring services for churn and fraud models: FastAPI containers on AWS, MLflow registry with staged promotion, shadow deployments, feature consistency checks and drift monitoring with retraining. Currently experimenting with LLM-based feature extraction from support tickets.",
+      "totalYears": 7,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-python",
+          "proficiency": 4,
+          "years": 7,
+          "evidence": null
+        },
+        {
+          "skill": "skill-machine-learning",
+          "proficiency": 4,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-mlops",
+          "proficiency": 4,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-mlflow",
+          "proficiency": 4,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-docker",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-aws",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-scikit-learn",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-fastapi",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-llm-apps",
+          "proficiency": 2,
+          "years": 1,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-062",
+      "id": "976ebe05-cf99-80a2-839a-45e53bbcb9da",
+      "displayName": "Calla Winterbourne",
+      "title": "Data Analyst",
+      "department": "Data & Analytics",
+      "summary": "Data analyst producing dashboards and ad-hoc analysis.",
+      "experienceText": "Builds Power BI dashboards and SQL analyses for the customer success team. Completed an introductory machine learning course and a dbt tutorial. Profile does not state total years of experience.",
+      "totalYears": null,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-python",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-machine-learning",
+          "proficiency": 1,
+          "years": 1,
+          "evidence": null
+        },
+        {
+          "skill": "skill-pandas",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-sql",
+          "proficiency": 4,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-power-bi",
+          "proficiency": 4,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-dbt",
+          "proficiency": 1,
+          "years": 1,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-063",
+      "id": "3ac5fc60-d366-8210-9e5d-9ffc7c7fd03d",
+      "displayName": "Bram Thistledown",
+      "title": "Research Scientist, NLP",
+      "department": "AI Lab",
+      "summary": "NLP research scientist working on text understanding and LLM applications.",
+      "experienceText": "Researches text classification and retrieval models, published internal benchmarks for document question answering and built a retrieval-augmented prototype over policy documents with citation checks. Part-time on research commitments.",
+      "totalYears": 9,
+      "availability": "Partial",
+      "skills": [
+        {
+          "skill": "skill-python",
+          "proficiency": 4,
+          "years": 9,
+          "evidence": null
+        },
+        {
+          "skill": "skill-machine-learning",
+          "proficiency": 4,
+          "years": 8,
+          "evidence": null
+        },
+        {
+          "skill": "skill-pytorch",
+          "proficiency": 4,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-nlp",
+          "proficiency": 4,
+          "years": 7,
+          "evidence": null
+        },
+        {
+          "skill": "skill-llm-apps",
+          "proficiency": 3,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-rag",
+          "proficiency": 3,
+          "years": 1,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-064",
+      "id": "f16ce879-be00-85e9-80dd-e25f08405f56",
+      "displayName": "Nell Brackenridge",
+      "title": "MLOps Engineer",
+      "department": "AI Lab",
+      "summary": "MLOps engineer for model registries and deployment pipelines.",
+      "experienceText": "Operates the MLflow tracking server and model registry, builds CI pipelines that test and package models into containers and deploys them to Kubernetes. Built Grafana dashboards for model latency and prediction drift.",
+      "totalYears": 4,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-python",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-machine-learning",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-mlops",
+          "proficiency": 4,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-mlflow",
+          "proficiency": 4,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-kubernetes",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-docker",
+          "proficiency": 4,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-prometheus",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-grafana",
+          "proficiency": 3,
+          "years": 2,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-065",
+      "id": "953fc443-aa19-87a5-ab41-15db4e098cd4",
+      "displayName": "Oakley Fenwright",
+      "title": "Machine Learning Engineer",
+      "department": "AI Lab",
+      "summary": "ML engineer.",
+      "experienceText": "Model training and deployment.",
+      "totalYears": null,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-python",
+          "proficiency": null,
+          "years": null,
+          "evidence": null
+        },
+        {
+          "skill": "skill-machine-learning",
+          "proficiency": null,
+          "years": null,
+          "evidence": null
+        },
+        {
+          "skill": "skill-scikit-learn",
+          "proficiency": null,
+          "years": null,
+          "evidence": null
+        },
+        {
+          "skill": "skill-mlflow",
+          "proficiency": null,
+          "years": null,
+          "evidence": null
+        },
+        {
+          "skill": "skill-docker",
+          "proficiency": null,
+          "years": null,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-066",
+      "id": "51f47f34-0545-8545-a7bf-bab860b4f508",
+      "displayName": "Sutton Ravel",
+      "title": "Computer Vision Engineer",
+      "department": "AI Lab",
+      "summary": "Computer vision engineer for manufacturing inspection.",
+      "experienceText": "Trains defect-detection models on production-line images and deploys optimized models to edge devices, including C++ inference code and a small Rust utility for camera firmware updates. No experience with customer analytics models.",
+      "totalYears": 6,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-python",
+          "proficiency": 4,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-machine-learning",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-pytorch",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-cpp",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-rust",
+          "proficiency": 2,
+          "years": 1,
+          "evidence": null
+        },
+        {
+          "skill": "skill-embedded-systems",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-067",
+      "id": "a04d9a29-7b36-8bfd-bca5-f755e5f55ea5",
+      "displayName": "Ivo Hartwell",
+      "title": "Quantitative Developer",
+      "department": "Data & Analytics",
+      "summary": "Quantitative developer for customer analytics.",
+      "experienceText": "Built gradient-boosted customer attrition predictors and deployed them behind an internal scoring API with scheduled retraining and monitoring dashboards. Describes this work as statistical modeling and has not listed machine learning as a skill.",
+      "totalYears": 8,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-python",
+          "proficiency": 4,
+          "years": 8,
+          "evidence": null
+        },
+        {
+          "skill": "skill-pandas",
+          "proficiency": 4,
+          "years": 7,
+          "evidence": null
+        },
+        {
+          "skill": "skill-sql",
+          "proficiency": 3,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-scikit-learn",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-068",
+      "id": "0bf8204a-0a6e-8110-881d-6cf15552c781",
+      "displayName": "Mira Coldwater",
+      "title": "Analytics Engineer",
+      "department": "Data & Analytics",
+      "summary": "Analytics engineer for dbt and Snowflake warehouses.",
+      "experienceText": "Rebuilt a subscription company's warehouse transformations as a layered dbt project on Snowflake with documented dimensional marts, data tests and CI on pull requests. Trained analysts to contribute models and orchestrated runs with Airflow.",
+      "totalYears": 5,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-sql",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-dbt",
+          "proficiency": 4,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-snowflake",
+          "proficiency": 4,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-data-modeling",
+          "proficiency": 4,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-airflow",
+          "proficiency": 3,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-python",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-069",
+      "id": "9b75020e-ec74-83ae-ae34-325050fec786",
+      "displayName": "Jasper Northgate",
+      "title": "Data Engineer",
+      "department": "Data & Analytics",
+      "summary": "Data engineer for pipelines, orchestration and warehouse modeling.",
+      "experienceText": "Builds Spark and Airflow pipelines on AWS, maintains the core dbt models for orders and customers and owns data-quality checks. Part-time while supporting a data platform migration.",
+      "totalYears": 7,
+      "availability": "Partial",
+      "skills": [
+        {
+          "skill": "skill-sql",
+          "proficiency": 4,
+          "years": 7,
+          "evidence": null
+        },
+        {
+          "skill": "skill-dbt",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-airflow",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-spark",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-python",
+          "proficiency": 4,
+          "years": 7,
+          "evidence": null
+        },
+        {
+          "skill": "skill-aws",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-data-modeling",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-070",
+      "id": "1ebd6a05-9009-8ff6-b8be-905f50e3f46f",
+      "displayName": "Frankie Moorhouse",
+      "title": "BI Developer",
+      "department": "Data & Analytics",
+      "summary": "BI developer for finance reporting.",
+      "experienceText": "Designs semantic models and Power BI reports for finance and recently started moving staging SQL into dbt models.",
+      "totalYears": 6,
+      "availability": "Unknown",
+      "skills": [
+        {
+          "skill": "skill-sql",
+          "proficiency": 4,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-power-bi",
+          "proficiency": 4,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-dbt",
+          "proficiency": 2,
+          "years": 1,
+          "evidence": null
+        },
+        {
+          "skill": "skill-data-modeling",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-071",
+      "id": "20f7b113-3ab0-8146-be1b-8f85276830fe",
+      "displayName": "Lane Whitcombe",
+      "title": "Data Engineer",
+      "department": "Data & Analytics",
+      "summary": "Data engineer working on warehouse models.",
+      "experienceText": "Writes dbt models and tests on Snowflake for product analytics, and maintains Airflow DAGs that trigger dbt runs and source loads.",
+      "totalYears": 3,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-sql",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-dbt",
+          "proficiency": 3,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-python",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-airflow",
+          "proficiency": 3,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-snowflake",
+          "proficiency": 3,
+          "years": 2,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-072",
+      "id": "c2737688-75b2-8fa1-a396-030d1b196d46",
+      "displayName": "Dorian Quayle",
+      "title": "Backend Engineer",
+      "department": "Product Engineering",
+      "summary": "Python backend engineer for web applications.",
+      "experienceText": "Builds Django applications with PostgreSQL for a booking product and writes SQL for application reports. Followed a dbt tutorial once.",
+      "totalYears": 5,
+      "availability": "Unknown",
+      "skills": [
+        {
+          "skill": "skill-sql",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-dbt",
+          "proficiency": 1,
+          "years": 1,
+          "evidence": null
+        },
+        {
+          "skill": "skill-postgresql",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-python",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-django",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-073",
+      "id": "2972cf5b-a576-84b3-be15-60437665cf32",
+      "displayName": "Rosalind Trevane",
+      "title": "Analytics Engineer",
+      "department": "Data & Analytics",
+      "summary": "Analytics engineer.",
+      "experienceText": "dbt models, Snowflake, tests.",
+      "totalYears": null,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-sql",
+          "proficiency": null,
+          "years": null,
+          "evidence": null
+        },
+        {
+          "skill": "skill-dbt",
+          "proficiency": null,
+          "years": null,
+          "evidence": null
+        },
+        {
+          "skill": "skill-snowflake",
+          "proficiency": null,
+          "years": null,
+          "evidence": null
+        },
+        {
+          "skill": "skill-data-modeling",
+          "proficiency": null,
+          "years": null,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-074",
+      "id": "af9d529c-9b18-8e45-b364-329f8d51d8ea",
+      "displayName": "Elliot Sandhurst",
+      "title": "Data Architect",
+      "department": "Data & Analytics",
+      "summary": "Data architect for enterprise warehouses.",
+      "experienceText": "Designed dimensional warehouses for finance and supply chain over many years and led the move from stored-procedure ETL to dbt on Snowflake. Fully committed to a merger integration program.",
+      "totalYears": 14,
+      "availability": "Unavailable",
+      "skills": [
+        {
+          "skill": "skill-sql",
+          "proficiency": 4,
+          "years": 14,
+          "evidence": null
+        },
+        {
+          "skill": "skill-data-modeling",
+          "proficiency": 4,
+          "years": 12,
+          "evidence": null
+        },
+        {
+          "skill": "skill-snowflake",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-dbt",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-etl",
+          "proficiency": 4,
+          "years": 10,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-075",
+      "id": "558e0d7c-da53-866b-8d23-67f393d39760",
+      "displayName": "Parker Ellingham",
+      "title": "ETL Developer",
+      "department": "Data & Analytics",
+      "summary": "ETL developer modernizing warehouse transformations.",
+      "experienceText": "Built SQL-based transformation layers with version-controlled models, tests and generated documentation in a modern ELT tool on Snowflake, replacing legacy ETL jobs. Has not recorded the specific tool in the profile.",
+      "totalYears": 9,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-sql",
+          "proficiency": 4,
+          "years": 9,
+          "evidence": null
+        },
+        {
+          "skill": "skill-etl",
+          "proficiency": 4,
+          "years": 9,
+          "evidence": null
+        },
+        {
+          "skill": "skill-snowflake",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-data-modeling",
+          "proficiency": 3,
+          "years": 6,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-076",
+      "id": "9a64dcb6-8865-85d6-aef5-b32b4389b573",
+      "displayName": "Harlow Seabright",
+      "title": "AI Engineer",
+      "department": "AI Lab",
+      "summary": "AI engineer for retrieval-augmented LLM applications.",
+      "experienceText": "Built an internal documentation question-answering assistant: document chunking and embedding, vector retrieval, answer generation with citations, an evaluation set for groundedness and defenses against prompt injection from retrieved content. Python services with FastAPI.",
+      "totalYears": 4,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-python",
+          "proficiency": 4,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-llm-apps",
+          "proficiency": 4,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-rag",
+          "proficiency": 4,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-vector-db",
+          "proficiency": 3,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-fastapi",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-nlp",
+          "proficiency": 3,
+          "years": 2,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-077",
+      "id": "1c95e916-b9c5-8964-8aaa-50df62b8bc33",
+      "displayName": "Avery Quillfeather",
+      "title": "Full-Stack Engineer",
+      "department": "Product Engineering",
+      "summary": "Full-stack engineer adding AI features to support tools.",
+      "experienceText": "Builds the support agent console in React and TypeScript with Node.js and Python services, and added LLM-powered ticket summarization and reply suggestions with human review.",
+      "totalYears": 6,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-python",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-llm-apps",
+          "proficiency": 3,
+          "years": 1,
+          "evidence": null
+        },
+        {
+          "skill": "skill-typescript",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-react",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-nodejs",
+          "proficiency": 3,
+          "years": 4,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-078",
+      "id": "a4d316d3-a876-8dbf-97e6-511156d2196c",
+      "displayName": "Lark Embervale",
+      "title": "ML Engineer, NLP",
+      "department": "AI Lab",
+      "summary": "NLP engineer for text classification and LLM features.",
+      "experienceText": "Built text classification and entity extraction models for support tickets, then moved to LLM-based features: prompt design, retrieval over knowledge-base articles and offline evaluation of answer quality.",
+      "totalYears": 5,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-python",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-nlp",
+          "proficiency": 4,
+          "years": 4,
+          "evidence": null
+        },
+        {
+          "skill": "skill-llm-apps",
+          "proficiency": 3,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-machine-learning",
+          "proficiency": 4,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-pytorch",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-rag",
+          "proficiency": 3,
+          "years": 1,
+          "evidence": null
+        },
+        {
+          "skill": "skill-vector-db",
+          "proficiency": 2,
+          "years": 1,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-079",
+      "id": "6b4fab47-3792-8012-aab7-f96a31a4be33",
+      "displayName": "Cyrus Bellweather",
+      "title": "Backend Engineer",
+      "department": "Product Engineering",
+      "summary": "Excited about GenAI, RAG, vector databases, agents, LLM orchestration and prompt engineering.",
+      "experienceText": "Built a chatbot demo at an internal hackathon. Day-to-day work is bug fixes and small endpoints in a Flask application.",
+      "totalYears": 2,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-python",
+          "proficiency": 2,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-llm-apps",
+          "proficiency": 1,
+          "years": 1,
+          "evidence": null
+        },
+        {
+          "skill": "skill-rag",
+          "proficiency": 1,
+          "years": 1,
+          "evidence": null
+        },
+        {
+          "skill": "skill-vector-db",
+          "proficiency": 1,
+          "years": 1,
+          "evidence": null
+        },
+        {
+          "skill": "skill-fastapi",
+          "proficiency": 2,
+          "years": 1,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "key": "emp-080",
+      "id": "bc738f01-1791-8863-9172-a72c6ed4767e",
+      "displayName": "Maren Tidewell",
+      "title": "Search Engineer",
+      "department": "Product Engineering",
+      "summary": "Search engineer for product search relevance.",
+      "experienceText": "Improves product search relevance with Elasticsearch, added hybrid keyword and vector retrieval and an experimental LLM-based query rewriting step. Profile does not state total years of experience.",
+      "totalYears": null,
+      "availability": "Available",
+      "skills": [
+        {
+          "skill": "skill-python",
+          "proficiency": 3,
+          "years": 5,
+          "evidence": null
+        },
+        {
+          "skill": "skill-elasticsearch",
+          "proficiency": 4,
+          "years": 6,
+          "evidence": null
+        },
+        {
+          "skill": "skill-vector-db",
+          "proficiency": 3,
+          "years": 2,
+          "evidence": null
+        },
+        {
+          "skill": "skill-llm-apps",
+          "proficiency": 2,
+          "years": 1,
+          "evidence": null
+        },
+        {
+          "skill": "skill-nlp",
+          "proficiency": 3,
+          "years": 3,
+          "evidence": null
+        },
+        {
+          "skill": "skill-java",
+          "proficiency": 3,
+          "years": 6,
+          "evidence": null
+        }
+      ],
+      "certifications": []
+    }
+  ]
+}

@@ -1,0 +1,315 @@
+{
+  "datasetVersion": "synthetic-v1",
+  "projects": [
+    {
+      "key": "prj-dev-01",
+      "id": "52059830-daf8-8cd5-972f-c6bfea32a248",
+      "name": "Internal Developer Portal Refresh",
+      "description": "Rebuild the internal developer portal that engineers use to discover services, read API documentation and request sandbox environments. The current portal is a server-rendered application that is slow and hard to extend. The new portal is a single-page React application written in TypeScript, backed by an existing GraphQL gateway. Work includes a searchable service catalog, rendered API reference pages, an environment request form with approval status, and keyboard-accessible navigation. The team will reuse the company design system components where possible and add missing ones. Success means engineers can find a service owner and its runbook in under a minute and the portal meets the internal accessibility checklist.",
+      "minimumYears": null,
+      "availabilityRequired": false,
+      "status": "Active",
+      "startDate": "2027-01-11",
+      "endDate": "2027-05-28",
+      "required": [
+        "skill-react",
+        "skill-typescript"
+      ],
+      "preferred": [
+        "skill-nodejs",
+        "skill-accessibility",
+        "skill-graphql"
+      ]
+    },
+    {
+      "key": "prj-dev-02",
+      "id": "8d75c217-cc60-81f7-a8a3-1ee5a1346eb6",
+      "name": "Order Service Modernization",
+      "description": "Split the order-handling module out of a large .NET monolith used by the fictional wholesale division into a separately deployable ASP.NET Core service. The service owns order creation, amendments and cancellation and publishes order events for downstream fulfilment. Work includes defining the service boundary, migrating the order tables to a dedicated PostgreSQL schema, adding contract tests with the remaining monolith, and containerizing the service for the existing deployment pipeline. Data must stay consistent during a staged cutover, so the team needs experience with incremental strangler-style migrations.",
+      "minimumYears": 3,
+      "availabilityRequired": false,
+      "status": "Draft",
+      "startDate": "2027-02-01",
+      "endDate": null,
+      "required": [
+        "skill-csharp",
+        "skill-aspnetcore"
+      ],
+      "preferred": [
+        "skill-postgresql",
+        "skill-docker",
+        "skill-microservices"
+      ]
+    },
+    {
+      "key": "prj-dev-03",
+      "id": "aed308c3-629a-8199-9bed-46923c63e28a",
+      "name": "Log Analytics Pipeline",
+      "description": "Build a batch and near-real-time pipeline that ingests application and access logs from a Kafka topic, normalizes them and writes partitioned datasets for analysts and the security team. Spark jobs written in Python handle parsing, sessionization and daily aggregates; orchestration runs in Airflow. Storage is object storage in AWS with a table format that supports schema evolution. The project also defines data quality checks (late data, malformed records, volume anomalies) and documents retention rules for log data.",
+      "minimumYears": null,
+      "availabilityRequired": false,
+      "status": "Active",
+      "startDate": "2026-11-02",
+      "endDate": "2027-03-31",
+      "required": [
+        "skill-python",
+        "skill-spark"
+      ],
+      "preferred": [
+        "skill-airflow",
+        "skill-aws",
+        "skill-kafka"
+      ]
+    },
+    {
+      "key": "prj-dev-04",
+      "id": "5bb69276-73c9-8d30-8f3a-c5610937dfb8",
+      "name": "SOC Alert Triage Automation",
+      "description": "Reduce analyst toil in the security operations center by automating first-line triage of high-volume SIEM alerts. Python automations enrich alerts with asset ownership, recent authentication history and threat-intelligence lookups, close known benign patterns with an audit trail, and route the remainder to the right queue with a summary. The work requires understanding detection logic in the SIEM, writing maintainable enrichment code, and measuring false-positive reduction without hiding true positives.",
+      "minimumYears": null,
+      "availabilityRequired": false,
+      "status": "Active",
+      "startDate": "2026-10-05",
+      "endDate": "2027-02-26",
+      "required": [
+        "skill-siem",
+        "skill-python"
+      ],
+      "preferred": [
+        "skill-splunk",
+        "skill-incident-response"
+      ]
+    },
+    {
+      "key": "prj-dev-05",
+      "id": "68073437-80f7-810b-b385-72af16416d0c",
+      "name": "Embedded Telemetry Firmware Port",
+      "description": "Port the telemetry firmware of a fictional industrial sensor gateway from C to Rust to eliminate a class of memory-safety defects. The firmware runs on a constrained microcontroller, samples sensors on hard real-time deadlines, buffers readings during network outages and uploads them over a cellular modem. The project needs senior engineers who are immediately available, have shipped production firmware, and can write safe Rust for no_std targets, including interrupt handling, DMA and power management.",
+      "minimumYears": 8,
+      "availabilityRequired": true,
+      "status": "Draft",
+      "startDate": "2027-03-01",
+      "endDate": null,
+      "required": [
+        "skill-rust",
+        "skill-embedded-systems"
+      ],
+      "preferred": [
+        "skill-cpp",
+        "skill-linux"
+      ]
+    },
+    {
+      "key": "prj-test-01",
+      "id": "dd123216-d7fe-8893-b09c-fdae07acec19",
+      "name": "Payments Ledger API",
+      "description": "Design and build a double-entry ledger service that records every money movement for the fictional marketplace: customer payments, refunds, merchant payouts, fees and chargebacks. The service exposes idempotent REST APIs written in Java with Spring Boot, stores immutable journal entries in PostgreSQL and publishes balance-change events to Kafka for reporting and reconciliation. Correctness matters more than speed: entries must always balance, retries must never double-post, and end-of-day reconciliation against the payment processor must explain every difference. The service sits inside PCI DSS scope, so the team must keep card data out of the ledger and support audit evidence collection. Experience with settlement, reconciliation or other financial systems is highly valuable.",
+      "minimumYears": 4,
+      "availabilityRequired": false,
+      "status": "Active",
+      "startDate": "2027-01-04",
+      "endDate": "2027-08-27",
+      "required": [
+        "skill-java",
+        "skill-spring-boot"
+      ],
+      "preferred": [
+        "skill-postgresql",
+        "skill-kafka",
+        "skill-payments",
+        "skill-pci-dss"
+      ]
+    },
+    {
+      "key": "prj-test-02",
+      "id": "c0a1a946-8ab6-8f7d-8917-893743ed59e4",
+      "name": "Customer Self-Service Web App",
+      "description": "Build the customer-facing web application where account holders of the fictional utility company view bills, update payment methods, report outages and manage notification preferences. The front end is written in TypeScript and React, server-rendered with Next.js for fast first loads, and talks to an existing GraphQL API. The application must meet WCAG 2.1 AA because many customers use assistive technology, and critical journeys need automated end-to-end tests. The team is starting now, so only engineers who are fully available can join. Experience building polished, accessible customer journeys at scale matters more than internal tooling experience.",
+      "minimumYears": null,
+      "availabilityRequired": true,
+      "status": "Active",
+      "startDate": "2027-01-18",
+      "endDate": "2027-06-30",
+      "required": [
+        "skill-typescript",
+        "skill-react"
+      ],
+      "preferred": [
+        "skill-accessibility",
+        "skill-nextjs",
+        "skill-playwright",
+        "skill-graphql"
+      ]
+    },
+    {
+      "key": "prj-test-03",
+      "id": "9ef4c05a-08cf-88c3-84fb-0b173931f44d",
+      "name": "Cloud Landing Zone with Terraform",
+      "description": "Establish a secure multi-account AWS landing zone for new product teams. All infrastructure is defined in Terraform: account vending, organization-wide guardrails, centralized logging, network topology with shared egress, and baseline IAM roles with least privilege. Changes flow through pull requests and automated plan/apply pipelines in GitHub Actions. A shared Kubernetes platform will later be deployed into the landing zone, so network and identity design must anticipate it. The team should have hands-on experience writing reusable Terraform modules and operating AWS organizations, not only designing them on paper.",
+      "minimumYears": 3,
+      "availabilityRequired": false,
+      "status": "Active",
+      "startDate": "2026-12-01",
+      "endDate": "2027-04-30",
+      "required": [
+        "skill-aws",
+        "skill-terraform"
+      ],
+      "preferred": [
+        "skill-kubernetes",
+        "skill-cloud-security",
+        "skill-github-actions",
+        "skill-iam"
+      ]
+    },
+    {
+      "key": "prj-test-04",
+      "id": "2a1c1129-db82-8b2d-abda-b60cb52ebfa3",
+      "name": "Kubernetes Platform Migration",
+      "description": "Migrate roughly forty internal services from hand-managed virtual machines to a shared Kubernetes platform. Work covers containerizing services with Docker, writing Helm charts with sensible defaults, configuring autoscaling, readiness probes and resource limits, and building a paved-road CI/CD pipeline that deploys to the cluster with progressive rollouts. Each migrated service needs dashboards and alerts before cutover. Some platform tooling (admission checks, small operators) is written in Go. The ideal contributors have operated production clusters and migrated real workloads, including debugging networking and storage issues during cutover.",
+      "minimumYears": null,
+      "availabilityRequired": false,
+      "status": "Active",
+      "startDate": "2027-02-15",
+      "endDate": "2027-09-30",
+      "required": [
+        "skill-kubernetes",
+        "skill-docker"
+      ],
+      "preferred": [
+        "skill-helm",
+        "skill-prometheus",
+        "skill-grafana",
+        "skill-ci-cd",
+        "skill-go"
+      ]
+    },
+    {
+      "key": "prj-test-05",
+      "id": "88bc70c4-e529-82d3-9f2c-149d671ecf87",
+      "name": "Security Incident Response Modernization",
+      "description": "Modernize how the fictional company detects, contains and learns from security incidents. Deliverables include updated incident response runbooks for ransomware, credential compromise and cloud account takeover; tabletop exercises with engineering and legal; integration of SIEM detections with case management; and automated evidence collection for cloud workloads. The team will also define severity levels and post-incident review practices. Contributors need real security incident handling experience (containment, eradication, forensics, communication), not only general IT service desk or reliability on-call experience.",
+      "minimumYears": 2,
+      "availabilityRequired": false,
+      "status": "Active",
+      "startDate": "2026-12-07",
+      "endDate": "2027-05-28",
+      "required": [
+        "skill-incident-response"
+      ],
+      "preferred": [
+        "skill-siem",
+        "skill-splunk",
+        "skill-threat-modeling",
+        "skill-cloud-security",
+        "skill-python"
+      ]
+    },
+    {
+      "key": "prj-test-06",
+      "id": "1a03c26d-68bb-86b7-b4ee-d41d2fcc62f8",
+      "name": "Customer Churn Model Serving",
+      "description": "Take the customer churn prediction model from notebooks to a reliable production service. The data science team has a validated gradient-boosted model; this project builds the training pipeline, model registry and versioning, a low-latency scoring API used by the retention campaign system, and monitoring for data drift and model performance. Models are tracked in MLflow and served from containers on AWS. Contributors should have shipped machine learning models to production and operated them, including retraining and rollback; pure research or dashboard experience is less relevant.",
+      "minimumYears": null,
+      "availabilityRequired": false,
+      "status": "Draft",
+      "startDate": "2027-03-01",
+      "endDate": "2027-07-30",
+      "required": [
+        "skill-python",
+        "skill-machine-learning"
+      ],
+      "preferred": [
+        "skill-mlops",
+        "skill-mlflow",
+        "skill-docker",
+        "skill-scikit-learn",
+        "skill-aws"
+      ]
+    },
+    {
+      "key": "prj-test-07",
+      "id": "0aa9e099-fd00-8f12-8982-81090aed95e2",
+      "name": "Analytics Warehouse with dbt",
+      "description": "Rebuild the analytics warehouse transformation layer with dbt on Snowflake. Today, finance and product analytics rely on hundreds of hand-maintained SQL views with inconsistent definitions. The project creates a layered dbt project (staging, intermediate, marts) with documented dimensional models for orders, customers and subscriptions, tests for uniqueness and referential integrity, and orchestrated daily runs in Airflow. Analysts will be trained to contribute models. Strong SQL and data modeling judgment matter most; experience applying software engineering practices (version control, code review, CI) to analytics code is valuable.",
+      "minimumYears": null,
+      "availabilityRequired": false,
+      "status": "Active",
+      "startDate": "2026-11-16",
+      "endDate": "2027-04-16",
+      "required": [
+        "skill-sql",
+        "skill-dbt"
+      ],
+      "preferred": [
+        "skill-snowflake",
+        "skill-airflow",
+        "skill-data-modeling",
+        "skill-python"
+      ]
+    },
+    {
+      "key": "prj-test-08",
+      "id": "31240c53-5611-80af-bd32-27824afce926",
+      "name": "Internal Knowledge Assistant (RAG)",
+      "description": "Build an internal assistant that answers employee questions about engineering policies, runbooks and architecture decisions using retrieval-augmented generation over the internal documentation corpus. The backend is a Python service (FastAPI) that chunks and embeds documents, retrieves relevant passages from a vector index, and calls a hosted large language model to draft answers with citations. The team must build an evaluation set, measure groundedness, handle access-controlled documents and prevent prompt injection from document content. The project starts immediately, so only fully available engineers can join.",
+      "minimumYears": null,
+      "availabilityRequired": true,
+      "status": "Active",
+      "startDate": "2027-01-11",
+      "endDate": "2027-05-14",
+      "required": [
+        "skill-python",
+        "skill-llm-apps"
+      ],
+      "preferred": [
+        "skill-rag",
+        "skill-vector-db",
+        "skill-nlp",
+        "skill-fastapi"
+      ]
+    },
+    {
+      "key": "prj-test-09",
+      "id": "5e2ce1f8-3fb3-849c-8d83-6e8aa9d14f8a",
+      "name": "Unified Observability Rollout",
+      "description": "Replace three overlapping monitoring tools with a unified observability stack. Metrics move to Prometheus with long-term storage, dashboards to Grafana, and services adopt OpenTelemetry for traces. The team defines service-level objectives with product owners, builds alerting based on error budgets instead of static thresholds, and publishes golden-signal dashboards for every tier-one service. Most workloads run on Kubernetes. Contributors should have run monitoring in production and used it during real incidents.",
+      "minimumYears": 3,
+      "availabilityRequired": false,
+      "status": "Active",
+      "startDate": "2027-01-25",
+      "endDate": "2027-06-25",
+      "required": [
+        "skill-prometheus",
+        "skill-grafana"
+      ],
+      "preferred": [
+        "skill-opentelemetry",
+        "skill-kubernetes",
+        "skill-sre",
+        "skill-go"
+      ]
+    },
+    {
+      "key": "prj-test-10",
+      "id": "bb1a27e7-e082-8201-b47d-405cd9ee0cbe",
+      "name": "Single Sign-On Consolidation",
+      "description": "Consolidate four separate login systems into one single sign-on platform for employees and partner users. The work includes migrating internal applications to OpenID Connect, configuring the central identity provider (Keycloak) with federation to the corporate directory, designing role and group models for least-privilege access, automating joiner-mover-leaver flows and running a threat model of token handling. Several legacy line-of-business applications are written in C#, and the corporate directory is in Azure. Deep, hands-on identity protocol and access-management experience is essential.",
+      "minimumYears": 4,
+      "availabilityRequired": false,
+      "status": "Active",
+      "startDate": "2027-02-01",
+      "endDate": "2027-08-31",
+      "required": [
+        "skill-oauth",
+        "skill-iam"
+      ],
+      "preferred": [
+        "skill-keycloak",
+        "skill-azure",
+        "skill-csharp",
+        "skill-threat-modeling"
+      ]
+    }
+  ]
+}

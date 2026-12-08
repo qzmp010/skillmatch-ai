@@ -1,0 +1,2 @@
+# Versioned dataset and label files are hashed byte-for-byte: keep LF endings.
+data/** text eol=lf

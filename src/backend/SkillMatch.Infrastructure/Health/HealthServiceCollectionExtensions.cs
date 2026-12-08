@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using SkillMatch.Infrastructure.Configuration;
 using SkillMatch.Infrastructure.Ollama;
 
@@ -15,7 +16,7 @@ public static class HealthServiceCollectionExtensions
             .ValidateOnStart();
         services.AddOptions<AnthropicOptions>().Bind(configuration.GetSection(AnthropicOptions.SectionName));
 
-        services.AddSingleton(TimeProvider.System);
+        services.TryAddSingleton(TimeProvider.System);
         services.AddHttpClient(OllamaClient.HttpClientName);
         services.AddSingleton<IOllamaClient, OllamaClient>();
         services.AddSingleton<EmbeddingVerifier>();

@@ -19,3 +19,6 @@ coverage/
 *.dump
 *.bak
 .claude/settings.local.json
+
+# Derived human-review working files (labels.json is the source of truth)
+data/evaluation/v1/review/

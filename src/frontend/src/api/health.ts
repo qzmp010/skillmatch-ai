@@ -1,4 +1,5 @@
 // Hand-written types for GET /api/health (ARCHITECTURE: hand-written TS types + small fetch wrapper).
+import { ApiError } from './client';
 
 export type HealthStatus = 'ok' | 'degraded' | 'unhealthy';
 
@@ -43,15 +44,7 @@ export interface HealthReport {
   claude: ClaudeHealth;
 }
 
-export class ApiError extends Error {
-  readonly status: number;
-
-  constructor(status: number, message: string) {
-    super(message);
-    this.name = 'ApiError';
-    this.status = status;
-  }
-}
+export { ApiError };
 
 /** Fetches backend health. A 503 still carries a report body (database unreachable). */
 export async function fetchHealth(signal?: AbortSignal): Promise<HealthReport> {
