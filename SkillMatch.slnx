@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/backend/">
+    <Project Path="src/backend/SkillMatch.Api/SkillMatch.Api.csproj" />
+    <Project Path="src/backend/SkillMatch.Core/SkillMatch.Core.csproj" />
+    <Project Path="src/backend/SkillMatch.Infrastructure/SkillMatch.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SkillMatch.IntegrationTests/SkillMatch.IntegrationTests.csproj" />
+    <Project Path="tests/SkillMatch.UnitTests/SkillMatch.UnitTests.csproj" />
+  </Folder>
+</Solution>
