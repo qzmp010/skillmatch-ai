@@ -19,19 +19,44 @@ import type { MatchResponse, MatchResult } from '../../api/matches';
 export const formatScore = (value: number) => value.toFixed(1);
 const formatFactor = (value: number) => value.toFixed(2);
 const formatPoints = (value: number) => value.toFixed(2);
+const formatCosine = (value: number) => value.toFixed(3);
+
+export type RowStrategy = 'baseline' | 'hybrid' | 'semantic';
+
+const scoreLabel: Record<RowStrategy, string> = { baseline: 'Compatibility', hybrid: 'Hybrid', semantic: 'Semantic' };
 
 interface MatchResultRowProps {
   result: MatchResult;
   config: MatchResponse['config'];
+  strategy?: RowStrategy;
+  /** Displayed baseline ranks (employeeId → rank) for rank-change chips; only employees shown in the baseline column. */
+  baselineDisplayed?: Map<string, number>;
+  topK?: number;
 }
 
-export function MatchResultRow({ result, config }: MatchResultRowProps) {
+function RankChange({ result, baselineDisplayed, topK }: { result: MatchResult; baselineDisplayed: Map<string, number>; topK: number }) {
+  const shown = baselineDisplayed.get(result.employeeId);
+  if (shown === undefined) {
+    return (
+      <Chip
+        size="small"
+        variant="outlined"
+        label={`Baseline rank ${result.ranks.baseline} of ${result.ranks.poolSize} (outside top ${topK})`}
+      />
+    );
+  }
+  const delta = shown - result.rank;
+  const label = delta > 0 ? `▲ ${delta} vs baseline` : delta < 0 ? `▼ ${-delta} vs baseline` : 'Same rank as baseline';
+  return <Chip size="small" variant="outlined" color={delta > 0 ? 'success' : 'default'} label={label} />;
+}
+
+export function MatchResultRow({ result, config, strategy = 'baseline', baselineDisplayed, topK = 5 }: MatchResultRowProps) {
   const [open, setOpen] = useState(false);
   const detailsId = useId();
   const c = result.components;
   return (
     <Paper variant="outlined" component="li" sx={{ p: 2, listStyle: 'none' }} aria-label={`Rank ${result.rank}: ${result.displayName}`}>
-      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ justifyContent: 'space-between', alignItems: { sm: 'center' } }}>
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{ justifyContent: 'space-between', alignItems: { sm: 'center' } }}>
         <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
           <Typography variant="h6" component="span" color="text.secondary" sx={{ minWidth: 32 }}>
             #{result.rank}
@@ -45,15 +70,17 @@ export function MatchResultRow({ result, config }: MatchResultRowProps) {
             </Typography>
           </div>
         </Stack>
-        <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-          {result.tieSize > 1 && <Chip size="small" variant="outlined" label={`Tied (${result.tieSize})`} />}
-          <Typography component="span" sx={{ fontWeight: 600 }}>
-            Compatibility {formatScore(result.score)} / 100
-          </Typography>
-        </Stack>
+        <Typography component="span" sx={{ fontWeight: 600 }}>
+          {scoreLabel[strategy]} {formatScore(result.score)} / 100
+        </Typography>
       </Stack>
 
-      <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mt: 1.5 }}>
+      <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mt: 1 }}>
+        {result.tieSize > 1 && <Chip size="small" variant="outlined" label={`Tied (${result.tieSize})`} />}
+        {strategy !== 'baseline' && baselineDisplayed && <RankChange result={result} baselineDisplayed={baselineDisplayed} topK={topK} />}
+      </Box>
+
+      <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mt: 1 }}>
         {result.matchedRequired.map((s) => (
           <Chip key={s.skillId} size="small" color="primary" label={`Required: ${s.name}`} />
         ))}
@@ -70,10 +97,56 @@ export function MatchResultRow({ result, config }: MatchResultRowProps) {
       </Button>
       <Collapse in={open} id={detailsId} unmountOnExit>
         <Stack spacing={2} sx={{ mt: 1 }}>
+          {(result.hybrid || result.semantic) && (
+            <Table size="small" aria-label={`Hybrid breakdown for ${result.displayName}`}>
+              <TableHead>
+                <TableRow>
+                  <TableCell component="th">Part</TableCell>
+                  <TableCell component="th" align="right">
+                    Score (0–100)
+                  </TableCell>
+                  <TableCell component="th" align="right">
+                    Weight
+                  </TableCell>
+                  <TableCell component="th" align="right">
+                    Points
+                  </TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {result.hybrid && (
+                  <TableRow>
+                    <TableCell>Structured baseline (B)</TableCell>
+                    <TableCell align="right">{formatScore(result.structuredScore)}</TableCell>
+                    <TableCell align="right">{result.hybrid.structuredWeight}</TableCell>
+                    <TableCell align="right">{formatPoints(result.hybrid.structuredPoints)}</TableCell>
+                  </TableRow>
+                )}
+                {result.semantic && (
+                  <TableRow>
+                    <TableCell>Semantic similarity (S); cosine {formatCosine(result.semantic.cosineSimilarity)}</TableCell>
+                    <TableCell align="right">{formatScore(result.semantic.points)}</TableCell>
+                    <TableCell align="right">{result.hybrid ? result.hybrid.semanticWeight : '—'}</TableCell>
+                    <TableCell align="right">{result.hybrid ? formatPoints(result.hybrid.semanticPoints) : '—'}</TableCell>
+                  </TableRow>
+                )}
+                {result.hybrid && (
+                  <TableRow>
+                    <TableCell sx={{ fontWeight: 600 }}>Hybrid (not a probability)</TableCell>
+                    <TableCell />
+                    <TableCell />
+                    <TableCell align="right" sx={{ fontWeight: 600 }}>
+                      {formatScore(result.hybrid.score)}
+                    </TableCell>
+                  </TableRow>
+                )}
+              </TableBody>
+            </Table>
+          )}
           <Table size="small" aria-label={`Score breakdown for ${result.displayName}`}>
             <TableHead>
               <TableRow>
-                <TableCell component="th">Component</TableCell>
+                <TableCell component="th">Structured component</TableCell>
                 <TableCell component="th" align="right">
                   Factor (0–1)
                 </TableCell>
@@ -107,11 +180,11 @@ export function MatchResultRow({ result, config }: MatchResultRowProps) {
                 <TableCell align="right">{formatPoints(c.contributions.experience)}</TableCell>
               </TableRow>
               <TableRow>
-                <TableCell sx={{ fontWeight: 600 }}>Compatibility (not a probability)</TableCell>
+                <TableCell sx={{ fontWeight: 600 }}>{strategy === 'baseline' ? 'Compatibility (not a probability)' : 'Structured baseline B (not a probability)'}</TableCell>
                 <TableCell />
                 <TableCell />
                 <TableCell align="right" sx={{ fontWeight: 600 }}>
-                  {formatScore(result.score)}
+                  {formatScore(result.structuredScore)}
                 </TableCell>
               </TableRow>
             </TableBody>

@@ -5,7 +5,6 @@ using Microsoft.Extensions.Options;
 using SkillMatch.Core.Domain;
 using SkillMatch.Core.Matching;
 using SkillMatch.Infrastructure.Matching;
-using SkillMatch.Infrastructure.Persistence;
 
 namespace SkillMatch.UnitTests.Matching;
 
@@ -223,15 +222,5 @@ public sealed class HeldOutGuardTests
     }
 }
 
-public sealed class MatchingServiceDependencyTests
-{
-    [Fact]
-    public void Matching_service_has_no_ai_or_http_dependencies()
-    {
-        var constructor = Assert.Single(typeof(MatchingService).GetConstructors());
-        var types = constructor.GetParameters().Select(p => p.ParameterType).ToList();
-        Assert.Equal([typeof(SkillMatchDbContext), typeof(HeldOutProjectGuard)], types);
-        Assert.DoesNotContain(types, t => t.Namespace?.Contains("Ollama", StringComparison.Ordinal) == true
-            || t == typeof(HttpClient) || t.Name.Contains("HttpClientFactory", StringComparison.Ordinal));
-    }
-}
+// MatchingServiceDependencyTests (SM-03 reflection check) was replaced in SM-04 (approved 14g) by behavioral tests:
+// SemanticMatchApiTests.Baseline_requests_make_zero_embedding_and_identity_calls uses a provider that fails the test if called.

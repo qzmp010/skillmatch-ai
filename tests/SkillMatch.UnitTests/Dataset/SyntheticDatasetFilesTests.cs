@@ -83,18 +83,20 @@ public sealed class SyntheticDatasetFilesTests
     }
 
     [Fact]
-    public void Labels_cover_every_eligible_test_pair_and_the_sample_and_are_all_provisional()
+    public void Labels_cover_every_eligible_test_pair_and_the_sample_and_are_all_owner_reviewed()
     {
+        // State after the owner's independent review was imported (commit a76493a, 2026-12-08): all 148 rows reviewed.
+        // Asserts structure only; no grade values are inspected or compared here.
         var report = LabelsValidator.Validate(Labels, Data, Split, Sample);
         Assert.True(report.IsValid, string.Join("\n", report.Problems));
         Assert.All(report.Coverage, c => Assert.Equal(c.EligiblePool, c.EligibleLabeled));
         Assert.All(Labels.Labels, l =>
         {
-            Assert.Equal(LabelStatus.Provisional, l.Status);
-            Assert.Null(l.Grade);
-            Assert.Null(l.ReviewedBy);
-            Assert.Null(l.ReviewedAt);
-            Assert.InRange(l.ProposedGrade!.Value, 0, 3);
+            Assert.Equal(LabelStatus.Reviewed, l.Status);
+            Assert.InRange(l.Grade!.Value, 0, 3);
+            Assert.False(string.IsNullOrWhiteSpace(l.ReviewedBy));
+            Assert.NotNull(l.ReviewedAt);
+            Assert.InRange(l.ProposedGrade!.Value, 0, 3); // the AI proposal is retained, never overwritten
             Assert.Contains("not owner-reviewed", l.ProposedBy, StringComparison.Ordinal);
         });
         Assert.Equal(Sample.Projects.Where(p => p.Split == "test").Sum(p => p.SampledIneligibleEmployeeIds.Count), Labels.Labels.Count(l => l.Pool == LabelPool.IneligibleSample));

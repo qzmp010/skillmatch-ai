@@ -49,6 +49,7 @@ public sealed record BaselineComponents(
 /// <summary>
 /// One ranked eligible candidate. <c>Score</c> is B ∈ [0.45, 1] (unrounded). <c>TieSize</c> counts every
 /// eligible candidate in the whole pool (not only the returned top K) with exactly the same score, including this one.
+/// <c>ExactScore</c> is B as an exact fraction (key / denominator), reused by hybrid ranking (SM-04).
 /// </summary>
 public sealed record BaselineResult(
     Guid EmployeeId,
@@ -58,7 +59,8 @@ public sealed record BaselineResult(
     IReadOnlyList<Guid> MatchedRequiredSkillIds,
     IReadOnlyList<Guid> MatchedPreferredSkillIds,
     IReadOnlyList<Guid> MissingPreferredSkillIds,
-    int TieSize);
+    int TieSize,
+    ExactRational ExactScore);
 
 /// <summary>
 /// Per-gate failure counts among excluded candidates. They can overlap, because one employee can fail several
@@ -172,7 +174,8 @@ public static class BaselineScorer
             .OrderByDescending(s => s.Key)
             .ThenBy(s => s.EmployeeId, CanonicalUuidOrder.Instance)
             .Select((s, i) => new BaselineResult(
-                s.EmployeeId, i + 1, s.Score, s.components, s.matchedRequired, s.matchedPreferred, s.missingPreferred, tieSizes[s.Key]))
+                s.EmployeeId, i + 1, s.Score, s.components, s.matchedRequired, s.matchedPreferred, s.missingPreferred, tieSizes[s.Key],
+                ExactRational.Create(s.Key, denominator)))
             .ToList();
 
         var gates = new GateFailureCounts(

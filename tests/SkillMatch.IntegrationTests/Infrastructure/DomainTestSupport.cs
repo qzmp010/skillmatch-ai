@@ -10,7 +10,7 @@ namespace SkillMatch.IntegrationTests.Infrastructure;
 public static class DomainTestSupport
 {
     /// <summary>
-    /// Empties only the SM-02 domain tables, and only after the guard confirms loopback:5433/skillmatch_test.
+    /// Empties only the SM-02 domain tables and the SM-04 embedding tables, and only after the guard confirms loopback:5433/skillmatch_test.
     /// Never touches the development database.
     /// </summary>
     public static async Task ResetDomainTablesAsync(TestDatabase database, CancellationToken ct)
@@ -24,7 +24,7 @@ public static class DomainTestSupport
         }
 
         await db.Database.ExecuteSqlRawAsync(
-            "TRUNCATE TABLE employee_skills, employee_certifications, project_skills, skill_aliases, employees, projects, skills",
+            "TRUNCATE TABLE employee_embeddings, project_embeddings, employee_skills, employee_certifications, project_skills, skill_aliases, employees, projects, skills",
             ct);
     }
 

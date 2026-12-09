@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
+using Pgvector;
 using SkillMatch.Infrastructure.Persistence;
 
 #nullable disable
@@ -368,6 +369,144 @@ namespace SkillMatch.Infrastructure.Persistence.Migrations
                     b.ToTable("skill_aliases", (string)null);
                 });
 
+            modelBuilder.Entity("SkillMatch.Infrastructure.Persistence.EmployeeEmbedding", b =>
+                {
+                    b.Property<Guid>("EmployeeId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("employee_id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int>("Dimensions")
+                        .HasColumnType("integer")
+                        .HasColumnName("dimensions");
+
+                    b.Property<Vector>("Embedding")
+                        .IsRequired()
+                        .HasColumnType("vector(768)")
+                        .HasColumnName("embedding");
+
+                    b.Property<string>("InputHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character(64)")
+                        .HasColumnName("input_hash")
+                        .IsFixedLength();
+
+                    b.Property<string>("ModelDigest")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("model_digest");
+
+                    b.Property<string>("ModelId")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("model_id");
+
+                    b.Property<int?>("PromptEvalCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("prompt_eval_count");
+
+                    b.Property<string>("PromptRole")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)")
+                        .HasColumnName("prompt_role");
+
+                    b.Property<string>("TemplateVersion")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("template_version");
+
+                    b.HasKey("EmployeeId")
+                        .HasName("pk_employee_embeddings");
+
+                    b.ToTable("employee_embeddings", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_employee_embeddings_dimensions", "dimensions = 768");
+
+                            t.HasCheckConstraint("ck_employee_embeddings_input_hash", "char_length(input_hash) = 64");
+
+                            t.HasCheckConstraint("ck_employee_embeddings_prompt_eval_count", "prompt_eval_count IS NULL OR prompt_eval_count >= 0");
+
+                            t.HasCheckConstraint("ck_employee_embeddings_prompt_role", "prompt_role = 'document'");
+                        });
+                });
+
+            modelBuilder.Entity("SkillMatch.Infrastructure.Persistence.ProjectEmbedding", b =>
+                {
+                    b.Property<Guid>("ProjectId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("project_id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int>("Dimensions")
+                        .HasColumnType("integer")
+                        .HasColumnName("dimensions");
+
+                    b.Property<Vector>("Embedding")
+                        .IsRequired()
+                        .HasColumnType("vector(768)")
+                        .HasColumnName("embedding");
+
+                    b.Property<string>("InputHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character(64)")
+                        .HasColumnName("input_hash")
+                        .IsFixedLength();
+
+                    b.Property<string>("ModelDigest")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("model_digest");
+
+                    b.Property<string>("ModelId")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("model_id");
+
+                    b.Property<int?>("PromptEvalCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("prompt_eval_count");
+
+                    b.Property<string>("PromptRole")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)")
+                        .HasColumnName("prompt_role");
+
+                    b.Property<string>("TemplateVersion")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("template_version");
+
+                    b.HasKey("ProjectId")
+                        .HasName("pk_project_embeddings");
+
+                    b.ToTable("project_embeddings", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_project_embeddings_dimensions", "dimensions = 768");
+
+                            t.HasCheckConstraint("ck_project_embeddings_input_hash", "char_length(input_hash) = 64");
+
+                            t.HasCheckConstraint("ck_project_embeddings_prompt_eval_count", "prompt_eval_count IS NULL OR prompt_eval_count >= 0");
+
+                            t.HasCheckConstraint("ck_project_embeddings_prompt_role", "prompt_role = 'query'");
+                        });
+                });
+
             modelBuilder.Entity("SkillMatch.Core.Domain.EmployeeCertification", b =>
                 {
                     b.HasOne("SkillMatch.Core.Domain.Employee", null)
@@ -424,6 +563,26 @@ namespace SkillMatch.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_skill_aliases_skills_skill_id");
+                });
+
+            modelBuilder.Entity("SkillMatch.Infrastructure.Persistence.EmployeeEmbedding", b =>
+                {
+                    b.HasOne("SkillMatch.Core.Domain.Employee", null)
+                        .WithOne()
+                        .HasForeignKey("SkillMatch.Infrastructure.Persistence.EmployeeEmbedding", "EmployeeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_employee_embeddings_employees_employee_id");
+                });
+
+            modelBuilder.Entity("SkillMatch.Infrastructure.Persistence.ProjectEmbedding", b =>
+                {
+                    b.HasOne("SkillMatch.Core.Domain.Project", null)
+                        .WithOne()
+                        .HasForeignKey("SkillMatch.Infrastructure.Persistence.ProjectEmbedding", "ProjectId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_project_embeddings_projects_project_id");
                 });
 
             modelBuilder.Entity("SkillMatch.Core.Domain.Employee", b =>

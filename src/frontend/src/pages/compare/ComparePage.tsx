@@ -2,16 +2,19 @@ import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
+import FormControlLabel from '@mui/material/FormControlLabel';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
+import Switch from '@mui/material/Switch';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import { useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { ApiError, apiFetch, errorMessage, type PagedResult } from '../../api/client';
-import { useMatchOptions, useMatchRun, type MatchOptions } from '../../api/matches';
+import { useMatchOptions, useMatchRun, type MatchOptions, type MatchResponse } from '../../api/matches';
 import { useProject, type ProjectListItem } from '../../api/projects';
-import { StrategyResultsColumn } from '../../components/matching/StrategyResultsColumn';
+import { MatchSummary, StrategyResultsColumn } from '../../components/matching/StrategyResultsColumn';
 import { ErrorState, LoadingState } from '../../components/QueryState';
 
 const TOP_K_CHOICES = [5, 10, 20];
@@ -73,13 +76,67 @@ function RequirementsSummary({ projectId }: { projectId: string }) {
 }
 
 function StrategyNotes({ options }: { options: MatchOptions }) {
-  const pending = options.strategies.filter((s) => !s.available && s.name !== 'compare');
+  const e = options.embedding;
   return (
     <Typography variant="body2" color="text.secondary">
-      Strategy: baseline ({options.scoringVersion}).{' '}
-      {pending.length > 0 &&
-        `${pending.map((s) => s.name).join(' and ')} matching ${pending.length > 1 ? 'are' : 'is'} not available yet (${pending[0]?.note ?? 'later milestone'}).`}
+      Runs baseline ({options.scoringVersion}) and hybrid side by side on the same eligible pool
+      {e ? `; hybrid = ${e.structuredWeight} × structured + ${(1 - e.structuredWeight).toFixed(2)} × semantic (fixed). Embeddings: ${e.model}, ${e.templateVersion}, ${e.dimensions} dims, startup verification ${e.verificationStatus}.` : '.'}
     </Typography>
+  );
+}
+
+function FallbackBanner({ response }: { response: MatchResponse }) {
+  const failures = response.embedding?.failures ?? [];
+  const categories = [...new Set(failures.map((f) => f.category))].join(', ');
+  return (
+    <Alert severity="warning" role="alert">
+      <strong>Semantic and hybrid rankings are unavailable for this run.</strong> {failures.length} embedding(s) could not be completed
+      {categories ? ` (${categories})` : ''}. Only the structured baseline is shown; it is not presented as a hybrid result. Baseline matching does not
+      need Ollama.
+    </Alert>
+  );
+}
+
+function CompareResults({ response, showSemantic }: { response: MatchResponse; showSemantic: boolean }) {
+  const columns = response.columns;
+  if (!columns) {
+    return <Alert severity="error">Unexpected response: no comparison columns.</Alert>;
+  }
+  const baselineDisplayed = new Map(columns.baseline.results.map((r) => [r.employeeId, r.rank]));
+  const common = { config: response.config, excludedCount: response.excludedCount };
+  return (
+    <Stack spacing={2}>
+      <MatchSummary response={response} />
+      {response.status === 'semanticUnavailable' && <FallbackBanner response={response} />}
+      <Box
+        sx={{
+          display: 'grid',
+          gap: 3,
+          alignItems: 'start',
+          gridTemplateColumns: { xs: '1fr', md: showSemantic ? '1fr 1fr 1fr' : '1fr 1fr' },
+        }}
+      >
+        <StrategyResultsColumn strategy="baseline" status={columns.baseline.status} warnings={columns.baseline.warnings} results={columns.baseline.results} {...common} />
+        <StrategyResultsColumn
+          strategy="hybrid"
+          status={columns.hybrid.status}
+          warnings={columns.hybrid.warnings}
+          results={columns.hybrid.results}
+          baselineDisplayed={baselineDisplayed}
+          {...common}
+        />
+        {showSemantic && (
+          <StrategyResultsColumn
+            strategy="semantic"
+            status={columns.semantic.status}
+            warnings={columns.semantic.warnings}
+            results={columns.semantic.results}
+            baselineDisplayed={baselineDisplayed}
+            {...common}
+          />
+        )}
+      </Box>
+    </Stack>
   );
 }
 
@@ -90,6 +147,7 @@ export function ComparePage() {
   const options = useMatchOptions();
   const projects = useMatchableProjects();
   const { state, run, clear } = useMatchRun();
+  const [showSemantic, setShowSemantic] = useState(false);
 
   const locked = new Set(options.data?.heldOutGuard.lockedProjectIds ?? []);
   const guardInvalid = options.data?.heldOutGuard.status === 'invalid';
@@ -118,7 +176,7 @@ export function ComparePage() {
           Compare Matches
         </Typography>
         <Typography color="text.secondary">
-          Rank eligible employees for a project with the deterministic structured baseline. Advisory only, fictional data.
+          Compare the deterministic structured baseline with hybrid semantic ranking for one project. Advisory only, fictional data.
         </Typography>
       </div>
 
@@ -168,7 +226,7 @@ export function ComparePage() {
             variant="contained"
             size="large"
             disabled={!projectId || selectedLocked || guardInvalid || !options.isSuccess || state.status === 'pending'}
-            onClick={() => run({ projectId, strategy: 'baseline', topK })}
+            onClick={() => run({ projectId, strategy: 'compare', topK })}
           >
             Run matching
           </Button>
@@ -178,6 +236,11 @@ export function ComparePage() {
             <StrategyNotes options={options.data} />
           </Box>
         )}
+        <FormControlLabel
+          sx={{ mt: 1 }}
+          control={<Switch checked={showSemantic} onChange={(e) => setShowSemantic(e.target.checked)} />}
+          label="Show semantic-only diagnostic column"
+        />
       </Paper>
 
       {projectId && !selectedLocked && <RequirementsSummary projectId={projectId} />}
@@ -186,14 +249,18 @@ export function ComparePage() {
       {state.status === 'idle' && projectId && !selectedLocked && (
         <Typography color="text.secondary">Select “Run matching” to rank candidates. Nothing runs automatically.</Typography>
       )}
-      {state.status === 'pending' && <LoadingState label="Running baseline matching…" />}
+      {state.status === 'pending' && (
+        <LoadingState label="Running matching… The first run for a project may generate local embeddings, which can take several seconds." />
+      )}
       {state.status === 'error' &&
         (state.error instanceof ApiError && state.error.status === 409 ? (
           <Alert severity="info">{errorMessage(state.error)}</Alert>
         ) : (
           <ErrorState title="Matching failed." error={state.error} onRetry={() => run(state.request)} />
         ))}
-      {state.status === 'success' && state.data.projectId === projectId && state.request.topK === topK && <StrategyResultsColumn response={state.data} />}
+      {state.status === 'success' && state.data.projectId === projectId && state.request.topK === topK && (
+        <CompareResults response={state.data} showSemantic={showSemantic} />
+      )}
     </Stack>
   );
 }

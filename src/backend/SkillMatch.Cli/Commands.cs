@@ -2,8 +2,12 @@ using System.Globalization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Hosting.Internal;
 using SkillMatch.Core.Dataset;
 using SkillMatch.Core.Evaluation;
+using SkillMatch.Infrastructure.Embeddings;
+using SkillMatch.Infrastructure.Matching;
 using SkillMatch.Infrastructure.Persistence;
 using SkillMatch.Infrastructure.Seeding;
 
@@ -18,6 +22,11 @@ public static class Commands
           migrate                         Apply pending EF Core migrations.
           seed [--dry-run]                Idempotent, non-destructive seed of data/synthetic/v1.
           dataset verify-db               Compare the database with the canonical dataset (exit 1 on divergence).
+
+        Embeddings (local Ollama, pinned model from src/backend/SkillMatch.Api/appsettings.json):
+          embed --status                  Count current/stale/missing/invalid vectors (no Ollama call).
+          embed --stale                   Generate missing or stale vectors for non-archived employees and
+                                          non-held-out projects. Held-out project vectors are never generated.
 
         Files only:
           dataset validate                Validate data/synthetic/v1 and print its SHA-256.
@@ -45,6 +54,7 @@ public static class Commands
             "seed" => await SeedAsync(options, output, error),
             "dataset validate" => DatasetValidate(options, output, error),
             "dataset verify-db" => await VerifyDbAsync(options, output),
+            "embed" => await EmbedAsync(options, output, error),
             "labels pools" => LabelsPools(options, output, error),
             "labels validate" => LabelsValidate(options, output, error),
             "labels export-review" => ExportReview(options, output),
@@ -75,6 +85,70 @@ public static class Commands
         var services = new ServiceCollection();
         services.AddSkillMatchPersistence(connectionString);
         return services.BuildServiceProvider();
+    }
+
+    private static ServiceProvider BuildEmbeddingServices(RepoPaths paths)
+    {
+        var configuration = new ConfigurationBuilder()
+            .AddJsonFile(Path.Combine(paths.Root, "src", "backend", "SkillMatch.Api", "appsettings.json"), optional: false)
+            .AddUserSecrets(typeof(Commands).Assembly, optional: true)
+            .AddEnvironmentVariables()
+            .AddInMemoryCollection(new Dictionary<string, string?> { ["Matching:SplitFile"] = paths.SplitFile })
+            .Build();
+        var connectionString = configuration.GetConnectionString("SkillMatch");
+        if (string.IsNullOrWhiteSpace(connectionString))
+        {
+            throw new CliUsageException("ConnectionStrings:SkillMatch is not configured (dotnet user-secrets; see README).");
+        }
+
+        var services = new ServiceCollection();
+        services.AddLogging();
+        services.AddSingleton<IHostEnvironment>(new HostingEnvironment { ContentRootPath = paths.Root, EnvironmentName = "Cli", ApplicationName = "skillmatch" });
+        services.AddSkillMatchPersistence(connectionString);
+        services.AddSkillMatchMatching(configuration);
+        return services.BuildServiceProvider();
+    }
+
+    private static async Task<int> EmbedAsync(CliOptions options, TextWriter output, TextWriter error)
+    {
+        var stale = options.Flag("stale");
+        var status = options.Flag("status");
+        options.EnsureNoUnknown();
+        if (stale == status)
+        {
+            throw new CliUsageException("Use exactly one of --stale or --status.");
+        }
+
+        var paths = RepoPaths.Find(options.Repo);
+        await using var sp = BuildEmbeddingServices(paths);
+        await using var scope = sp.CreateAsyncScope();
+        var service = scope.ServiceProvider.GetRequiredService<EmbeddingService>();
+        var id = service.Identity;
+        output.WriteLine($"Embedding identity: {id.ModelId} {id.ModelDigest} {id.TemplateVersion} dims {id.Dimensions}");
+        if (status)
+        {
+            var report = await service.StatusAsync(CancellationToken.None);
+            output.WriteLine($"  employees: current {report.Employees.Current}, stale {report.Employees.Stale}, missing {report.Employees.Missing}, invalid {report.Employees.Invalid}");
+            output.WriteLine($"  projects:  current {report.Projects.Current}, stale {report.Projects.Stale}, missing {report.Projects.Missing}, invalid {report.Projects.Invalid}");
+            output.WriteLine($"  held-out projects excluded (never embedded before the freeze): {report.HeldOutProjectsExcluded}");
+            return 0;
+        }
+
+        var result = await service.RefreshAsync(null, null, CancellationToken.None);
+        if (result.Value is not { } refresh)
+        {
+            error.WriteLine($"error: {result.Message}");
+            return 1;
+        }
+
+        output.WriteLine($"  requested {refresh.Requested}: generated {refresh.Generated}, reused {refresh.Reused}, failed {refresh.Failed}");
+        output.WriteLine($"  provider requests: embed {refresh.GenerationRequests}, identity {refresh.IdentityRequests}; prompt_eval_count total {refresh.PromptEvalCountTotal?.ToString(CultureInfo.InvariantCulture) ?? "n/a"}; {refresh.ElapsedMs} ms");
+        foreach (var failure in refresh.Results.Where(r => r.Status == "failed"))
+        {
+            output.WriteLine($"  failed {failure.EntityType} {failure.EntityId}: {failure.ErrorCategory}");
+        }
+
+        return refresh.Failed == 0 ? 0 : 1;
     }
 
     private static async Task<int> MigrateAsync(CliOptions options, TextWriter output)
