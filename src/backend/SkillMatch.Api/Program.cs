@@ -42,7 +42,8 @@ app.MapGroup("/api")
     .MapEmployeeEndpoints()
     .MapProjectEndpoints()
     .MapSkillEndpoints()
-    .MapMatchEndpoints();
+    .MapMatchEndpoints()
+    .MapEmbeddingEndpoints();
 
 app.Run();
 

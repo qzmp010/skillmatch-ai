@@ -176,7 +176,7 @@ public sealed class MatchApiTests(TestDatabase database)
     }
 
     [Fact]
-    public async Task Request_validation_unknown_and_archived_projects_and_unimplemented_strategies()
+    public async Task Request_validation_unknown_and_archived_projects()
     {
         var ct = TestContext.Current.CancellationToken;
         await ResetDomainTablesAsync(database, ct);
@@ -193,18 +193,13 @@ public sealed class MatchApiTests(TestDatabase database)
                      (new { projectId = project }, "strategy"),
                      (new { strategy = "baseline" }, "projectId"),
                      (new { projectId = project, strategy = "baseline", structuredWeight = 0.6 }, "structuredWeight"),
+                     (new { projectId = project, strategy = "hybrid", structuredWeight = 0.6 }, "structuredWeight"),
+                     (new { projectId = project, strategy = "compare", structuredWeight = 0.5 }, "structuredWeight"),
                  })
         {
             using var r = await MatchAsync(client, body, ct);
             Assert.Equal(HttpStatusCode.BadRequest, r.StatusCode);
             Assert.True((await ReadJsonAsync(r, ct)).GetProperty("errors").TryGetProperty(field, out _), field);
-        }
-
-        foreach (var strategy in new[] { "semantic", "hybrid", "compare" })
-        {
-            using var r = await MatchAsync(client, new { projectId = project, strategy }, ct);
-            Assert.Equal(HttpStatusCode.NotImplemented, r.StatusCode);
-            Assert.Equal("strategyNotImplemented", (await ReadJsonAsync(r, ct)).GetProperty("code").GetString());
         }
 
         using (var missing = await MatchAsync(client, new { projectId = Guid.NewGuid(), strategy = "baseline" }, ct))
@@ -276,7 +271,7 @@ public sealed class MatchApiTests(TestDatabase database)
             Assert.True(guard.GetProperty("enabled").GetBoolean());
             Assert.Equal("valid", guard.GetProperty("status").GetString());
             Assert.Equal([heldOut], guard.GetProperty("lockedProjectIds").EnumerateArray().Select(e => e.GetGuid()));
-            Assert.Equal(["baseline"], options.GetProperty("strategies").EnumerateArray()
+            Assert.Equal(["baseline", "semantic", "hybrid", "compare"], options.GetProperty("strategies").EnumerateArray()
                 .Where(s => s.GetProperty("available").GetBoolean()).Select(s => s.GetProperty("name").GetString()));
         }
         finally

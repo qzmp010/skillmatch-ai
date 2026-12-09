@@ -28,10 +28,35 @@ export interface ScoreComponents {
   contributions: { required: number; preferred: number; experience: number };
 }
 
+export interface SemanticDetail {
+  cosineDistance: number;
+  cosineSimilarity: number;
+  score: number;
+  points: number;
+}
+
+/** Hybrid contributions on the 0–100 scale (distinct from the baseline `components.contributions`). */
+export interface HybridDetail {
+  structuredWeight: number;
+  semanticWeight: number;
+  structuredPoints: number;
+  semanticPoints: number;
+  score: number;
+}
+
+/** Actual full-pool ranks (not only the returned top K). */
+export interface FullPoolRanks {
+  baseline: number;
+  semantic: number | null;
+  hybrid: number | null;
+  poolSize: number;
+}
+
 export interface MatchResult {
   employeeId: string;
   displayName: string;
   rank: number;
+  /** Score of the list's strategy: 100·B (baseline), 100·S (semantic) or 100·H (hybrid). */
   score: number;
   structuredScore: number;
   semanticScore: number | null;
@@ -45,6 +70,9 @@ export interface MatchResult {
   explanation: string;
   limitations: string[];
   evidence: MatchEvidence[];
+  semantic: SemanticDetail | null;
+  hybrid: HybridDetail | null;
+  ranks: FullPoolRanks;
 }
 
 export interface GateCounts {
@@ -54,10 +82,41 @@ export interface GateCounts {
   availabilityNotAvailable: number;
 }
 
+export interface EmbeddingFailure {
+  entityType: 'employee' | 'project';
+  entityId: string;
+  category: string;
+}
+
+export interface EmbeddingRun {
+  model: string;
+  modelDigest: string;
+  templateVersion: string;
+  dimensions: number;
+  generated: number;
+  reused: number;
+  failed: number;
+  generationRequests: number;
+  identityRequests: number;
+  promptEvalCountTotal: number | null;
+  snapshotRetried: boolean;
+  failures: EmbeddingFailure[];
+  note: string | null;
+}
+
+export type ColumnStatus = 'ok' | 'noEligibleCandidates' | 'unavailable';
+
+export interface StrategyColumn {
+  strategy: MatchStrategy;
+  status: ColumnStatus;
+  warnings: string[];
+  results: MatchResult[];
+}
+
 export interface MatchResponse {
   requestedStrategy: MatchStrategy;
   effectiveStrategy: MatchStrategy;
-  status: 'ok' | 'noEligibleCandidates' | 'fallback';
+  status: 'ok' | 'noEligibleCandidates' | 'fallback' | 'semanticUnavailable';
   warnings: string[];
   projectId: string;
   projectName: string;
@@ -76,8 +135,10 @@ export interface MatchResponse {
     modelDigest: string | null;
     templateVersion: string | null;
   };
-  timing: { totalMs: number; scoringMs: number };
+  timing: { totalMs: number; scoringMs: number; embeddingMs: number | null; retrievalMs: number | null };
   results: MatchResult[];
+  embedding: EmbeddingRun | null;
+  columns: { baseline: StrategyColumn; hybrid: StrategyColumn; semantic: StrategyColumn } | null;
 }
 
 export interface MatchOptions {
@@ -87,6 +148,15 @@ export interface MatchOptions {
   maxTopK: number;
   strategies: { name: MatchStrategy; available: boolean; note: string | null }[];
   heldOutGuard: { enabled: boolean; status: 'valid' | 'invalid'; error: string | null; lockedProjectIds: string[] };
+  embedding: {
+    model: string;
+    modelDigest: string;
+    templateVersion: string;
+    dimensions: number;
+    structuredWeight: number;
+    verificationStatus: string;
+    verifiedAt: string | null;
+  } | null;
 }
 
 export interface MatchRequest {

@@ -25,6 +25,24 @@ public static class MatchExplanationBuilder
     public const string UnusedInputsLimitation =
         "scoring-v1 uses confirmed skills and total years only. Skill proficiency, per-skill years, certifications and free-text profile descriptions are not scored.";
 
+    public const string SemanticLimitation =
+        "Semantic similarity compares the project text with the profile text. It does not prove a skill or qualification; required skills are enforced only by the structured eligibility gate.";
+    public const string EffectiveWeightsLimitation =
+        "Because the required-skill term is the same for every eligible candidate, the hybrid score's variable weights are effectively .24 preferred skills, .09 experience and .40 semantic similarity.";
+
+    /// <summary>Deterministic sentence describing the semantic and (optionally) hybrid computation for one candidate.</summary>
+    public static string SemanticSentence(SemanticResult semantic, HybridResult? hybrid)
+    {
+        ArgumentNullException.ThrowIfNull(semantic);
+        var text = Invariant($"Semantic similarity S = {semantic.Score:0.000} (cosine similarity {semantic.CosineSimilarity:0.000}) between the project text and the profile text.");
+        if (hybrid is not null)
+        {
+            text += Invariant($" Hybrid {hybrid.Score * 100:0.0} / 100 = 0.60 × structured {hybrid.Baseline.Score * 100:0.00} + 0.40 × semantic {semantic.Score * 100:0.00} (rounded for display).");
+        }
+
+        return text + " Similarity does not prove a skill.";
+    }
+
     public static MatchExplanation Build(
         MatchProject project,
         EligibilityCandidate candidate,

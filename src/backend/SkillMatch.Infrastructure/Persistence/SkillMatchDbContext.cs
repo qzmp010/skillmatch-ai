@@ -19,6 +19,8 @@ public sealed class SkillMatchDbContext(DbContextOptions<SkillMatchDbContext> op
     public DbSet<SkillAlias> SkillAliases => Set<SkillAlias>();
     public DbSet<Project> Projects => Set<Project>();
     public DbSet<ProjectSkill> ProjectSkills => Set<ProjectSkill>();
+    public DbSet<EmployeeEmbedding> EmployeeEmbeddings => Set<EmployeeEmbedding>();
+    public DbSet<ProjectEmbedding> ProjectEmbeddings => Set<ProjectEmbedding>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
