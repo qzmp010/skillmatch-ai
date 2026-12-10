@@ -68,3 +68,10 @@ export async function addSkill(page: Page, fieldLabel: string, skillName: string
   await field.fill(skillName);
   await page.getByRole('option', { name: new RegExp(`^${skillName}\\b`) }).first().click();
 }
+
+/** Waits until every web font the page uses has loaded, so screenshots and measurements use the final fonts. */
+export async function fontsReady(page: Page) {
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+  });
+}

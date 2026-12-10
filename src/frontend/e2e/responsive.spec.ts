@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { DEV_PORTAL, ROWAN, expectFooterNotice, expectLayoutSound } from './helpers';
+import { DEV_PORTAL, ROWAN, expectFooterNotice, expectLayoutSound, fontsReady } from './helpers';
 
 // Responsive check of the major pages at desktop, tablet and phone widths. Screenshots go to the gitignored test-results folder.
 const widths = [1280, 820, 390] as const;
@@ -30,6 +30,7 @@ for (const width of widths) {
       await test.step(name, async () => {
         await page.goto(path);
         await ready(page);
+        await fontsReady(page);
         await expectLayoutSound(page);
         await expectFooterNotice(page);
         await page.getByRole('contentinfo').scrollIntoViewIfNeeded();
