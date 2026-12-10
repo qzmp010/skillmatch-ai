@@ -1,0 +1,23 @@
+# Isolated second database for fresh-setup verification (SM-07, D98). Use only together with compose.yaml:
+#
+#   docker compose -p skillmatch-fresh -f compose.yaml -f scripts/fresh-setup.compose.yaml config   # inspect first
+#   docker compose -p skillmatch-fresh -f compose.yaml -f scripts/fresh-setup.compose.yaml up -d db
+#
+# compose.yaml fixes the project name and the volume name, so a plain `-p` is not enough. This override replaces (never
+# appends) the published port and the volume mount, and gives the project, container and volume their own names. Inspect the
+# effective configuration before `up`: the only published port must be 127.0.0.1:5434 and no mount may reference skillmatch_pgdata.
+name: skillmatch-fresh
+
+services:
+  db:
+    container_name: skillmatch-fresh-db
+    ports: !override
+      - "127.0.0.1:5434:5432"
+    volumes: !override
+      - skillmatch_fresh_pgdata:/var/lib/postgresql/data
+      - ./docker/db/init:/docker-entrypoint-initdb.d:ro
+
+volumes:
+  skillmatch_pgdata: !reset null
+  skillmatch_fresh_pgdata:
+    name: skillmatch_fresh_pgdata

@@ -13,6 +13,10 @@ dist/
 **/obj/
 TestResults/
 playwright-report/
+test-results/
+blob-report/
+# SM-07 browser-test API build output
+.e2e/
 coverage/
 .DS_Store
 # Local data and agent settings

@@ -97,7 +97,7 @@ export function ProjectDetailPage() {
 
       {!p.archivedAt && (
         <Button variant="outlined" component={RouterLink} to={`/compare?projectId=${p.id}`} sx={{ alignSelf: 'flex-start' }}>
-          Compare Matches for this project
+          Compare matches for this project
         </Button>
       )}
 

@@ -14,6 +14,7 @@ import Typography from '@mui/material/Typography';
 import { useId, useState } from 'react';
 import { Link as RouterLink } from 'react-router';
 import type { MatchResponse, MatchResult } from '../../api/matches';
+import { headingFont } from '../../theme';
 
 /** Display-only rounding. Ranking already happened on unrounded values in the API. */
 export const formatScore = (value: number) => value.toFixed(1);
@@ -70,7 +71,7 @@ export function MatchResultRow({ result, config, strategy = 'baseline', baseline
             </Typography>
           </div>
         </Stack>
-        <Typography component="span" sx={{ fontWeight: 600 }}>
+        <Typography component="span" sx={{ fontFamily: headingFont, fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>
           {scoreLabel[strategy]} {formatScore(result.score)} / 100
         </Typography>
       </Stack>

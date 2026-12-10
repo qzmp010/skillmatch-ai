@@ -11,7 +11,7 @@ describe('Employee directory', () => {
   it('shows a loading state and then the employees table', async () => {
     mockApi({ 'GET /api/employees': () => jsonResponse(page([listItem])) });
     renderApp('/employees');
-    expect(screen.getByRole('status')).toHaveTextContent('Loading employees');
+    expect(await screen.findByText('Loading employees…')).toBeInTheDocument();
     expect(await screen.findByRole('link', { name: 'Rowan Ashgrove' })).toHaveAttribute('href', `/employees/${sampleEmployee.id}`);
     expect(screen.getByRole('columnheader', { name: 'Availability' })).toBeInTheDocument();
     expect(screen.getByText('Java, Kafka')).toBeInTheDocument();

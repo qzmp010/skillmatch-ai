@@ -9,7 +9,7 @@ describe('Employee form', () => {
   it('shows a live character counter and blocks over-limit text without truncating it', async () => {
     mockApi({});
     renderApp('/employees/new');
-    const summary = screen.getByLabelText('Summary');
+    const summary = await screen.findByLabelText('Summary');
     await userEvent.click(summary);
     await userEvent.paste('x'.repeat(1001));
     expect(summary).toHaveValue('x'.repeat(1001));
@@ -27,7 +27,7 @@ describe('Employee form', () => {
         }),
     });
     renderApp('/employees/new');
-    await userEvent.type(screen.getByLabelText(/Total years/), '61');
+    await userEvent.type(await screen.findByLabelText(/Total years/), '61');
     await userEvent.click(screen.getByRole('button', { name: 'Create employee' }));
     expect(await screen.findByText('Please correct the highlighted fields.')).toBeInTheDocument();
     expect(screen.getByText('This field is required.')).toBeInTheDocument();
@@ -44,7 +44,7 @@ describe('Employee form', () => {
       [`GET /api/employees/${sampleEmployee.id}`]: () => jsonResponse(sampleEmployee),
     });
     renderApp('/employees/new');
-    await userEvent.type(screen.getByLabelText(/Display name/), 'Rowan Ashgrove');
+    await userEvent.type(await screen.findByLabelText(/Display name/), 'Rowan Ashgrove');
     await userEvent.type(screen.getByLabelText(/^Title/), 'Engineer');
     await userEvent.click(screen.getByRole('button', { name: 'Create employee' }));
     expect(await screen.findByText('Employee created.')).toBeInTheDocument();

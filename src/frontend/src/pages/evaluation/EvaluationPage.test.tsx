@@ -190,7 +190,7 @@ describe('Evaluation page (general audience)', () => {
       expect(screen.getByRole('heading', { level: 2, name: h })).toBeInTheDocument();
     }
     expect(screen.getByText(/across 4 test projects/)).toBeInTheDocument();
-    expect(screen.getByRole('note')).toHaveTextContent(/Synthetic demo — advisory recommendations only/);
+    expect(screen.getByRole('contentinfo')).toHaveTextContent(/Synthetic demo — advisory recommendations only/);
   });
 
   it('derives the headline cards from the evaluation data', async () => {

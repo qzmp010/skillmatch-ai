@@ -12,6 +12,7 @@ import Typography from '@mui/material/Typography';
 import { useState, type ReactNode } from 'react';
 import { useEvaluation, useEvaluationRuns } from '../../api/evaluations';
 import { LoadingState } from '../../components/QueryState';
+import { brand, headingFont } from '../../theme';
 import {
   compare,
   deriveDashboard,
@@ -129,7 +130,7 @@ function SummaryCard({ value, label, detail, tag, icon }: { value: string; label
       )}
       <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
         {icon}
-        <Typography component="p" sx={{ fontSize: { xs: '2.4rem', md: '2.8rem' }, fontWeight: 700, lineHeight: 1.1 }}>
+        <Typography component="p" sx={{ fontFamily: headingFont, fontSize: { xs: '2.25rem', md: '2.6rem' }, fontWeight: 800, lineHeight: 1.1, fontVariantNumeric: 'tabular-nums' }}>
           {value}
         </Typography>
       </Stack>
@@ -185,7 +186,7 @@ function ApproachCard({ strategy, icon, title, text }: { strategy: StrategyKey; 
     <Paper variant="outlined" sx={{ p: 2.5, borderLeft: `4px solid ${color(strategy)}` }}>
       <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', mb: 1 }}>
         <Box sx={{ color: color(strategy), display: 'flex' }}>{icon}</Box>
-        <Typography component="h3" sx={{ fontWeight: 700, fontSize: '1.05rem' }}>
+        <Typography component="h3" sx={{ fontFamily: headingFont, fontWeight: 700, fontSize: '1.05rem' }}>
           {title}
         </Typography>
       </Stack>
@@ -241,7 +242,7 @@ function Stat({ icon, value, label }: { icon: ReactNode; value: number; label: s
     <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
       <Box sx={{ width: 48, height: 48, borderRadius: '50%', bgcolor: '#EEF2FF', color: '#3730A3', display: 'grid', placeItems: 'center', flexShrink: 0 }}>{icon}</Box>
       <Box>
-        <Typography component="p" sx={{ fontSize: '1.8rem', fontWeight: 700, lineHeight: 1.1 }}>
+        <Typography component="p" sx={{ fontFamily: headingFont, fontSize: '1.8rem', fontWeight: 800, lineHeight: 1.1, fontVariantNumeric: 'tabular-nums' }}>
           {value}
         </Typography>
         <Typography variant="body2" color="text.secondary">
@@ -257,7 +258,7 @@ function Steps({ steps, label }: { steps: string[]; label: string }) {
     <Box component="ol" aria-label={label} sx={{ listStyle: 'none', p: 0, m: 0, display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, alignItems: 'stretch', gap: 1 }}>
       {steps.map((s, i) => (
         <Box component="li" key={s} sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, alignItems: 'center', gap: 1, flex: 1 }}>
-          <Box sx={{ flex: 1, width: '100%', p: 1.5, borderRadius: 1.5, bgcolor: '#F8FAFC', border: '1px solid #E2E8F0', textAlign: 'center' }}>
+          <Box sx={{ flex: 1, width: '100%', p: 1.5, borderRadius: 1.5, bgcolor: 'background.default', border: 1, borderColor: 'divider', textAlign: 'center' }}>
             <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700 }}>
               Step {i + 1}
             </Typography>
@@ -302,7 +303,7 @@ function HowWeTested({ d }: { d: Dashboard }) {
 
 function Comparison({ id, title, explanation, children, takeaway }: { id: string; title: string; explanation: string; children: ReactNode; takeaway?: string | null }) {
   return (
-    <Box component="article" aria-labelledby={id} sx={{ p: { xs: 2, md: 2.5 }, borderRadius: 2, border: '1px solid #E2E8F0', bgcolor: '#FFFFFF' }}>
+    <Box component="article" aria-labelledby={id} sx={{ p: { xs: 2, md: 2.5 }, borderRadius: 2, border: 1, borderColor: 'divider', bgcolor: 'background.paper' }}>
       <Typography id={id} variant="h6" component="h3" sx={{ fontWeight: 700 }}>
         {title}
       </Typography>
@@ -334,13 +335,13 @@ function ShortlistExample({ k }: { k: number }) {
         {Array.from({ length: k }, (_, i) => (
           <PersonIcon key={i} sx={{ color: color('hybrid') }} />
         ))}
-        <Typography variant="caption" sx={{ position: 'absolute', top: -10, left: 8, px: 0.5, bgcolor: '#FFFFFF', color: '#115E59', fontWeight: 700 }}>
+        <Typography variant="caption" sx={{ position: 'absolute', top: -10, left: 8, px: 0.5, bgcolor: 'background.paper', color: '#115E59', fontWeight: 700 }}>
           Top-{k === 5 ? 'five' : k} shortlist
         </Typography>
       </Box>
       <Box sx={{ display: 'flex', gap: 0.25, alignItems: 'center' }}>
         {Array.from({ length: suitable - k }, (_, i) => (
-          <PersonIcon key={i} sx={{ color: '#94A3B8' }} />
+          <PersonIcon key={i} sx={{ color: brand.mutedIcon }} />
         ))}
         <Typography variant="caption" color="text.secondary" sx={{ ml: 0.5 }}>
           Not included
@@ -429,8 +430,8 @@ function BestApproach({ d }: { d: Dashboard }) {
 function ExampleEmployee({ name, work }: { name: string; work: string }) {
   return (
     <Paper variant="outlined" sx={{ p: 2, display: 'flex', gap: 1.5, alignItems: 'flex-start' }}>
-      <Box sx={{ width: 44, height: 44, borderRadius: '50%', bgcolor: '#F1F5F9', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
-        <PersonIcon sx={{ color: '#475569' }} />
+      <Box sx={{ width: 44, height: 44, borderRadius: '50%', bgcolor: brand.tint, display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+        <PersonIcon sx={{ color: 'text.secondary' }} />
       </Box>
       <Box>
         <Typography component="h4" sx={{ fontWeight: 700 }}>
@@ -470,7 +471,7 @@ function WhyHybrid({ d }: { d: Dashboard }) {
           <ExampleEmployee name="Employee B" work="Payment systems" />
         </Columns>
         <Columns columns={2}>
-          <Box sx={{ mt: 2, p: 1.5, borderRadius: 1.5, bgcolor: '#F8FAFC', borderLeft: `4px solid ${color('baseline')}` }}>
+          <Box sx={{ mt: 2, p: 1.5, borderRadius: 1.5, bgcolor: 'background.default', borderLeft: `4px solid ${color('baseline')}` }}>
             <Typography variant="body2" sx={{ fontWeight: 700 }}>
               Traditional matching
             </Typography>
@@ -564,7 +565,7 @@ function ByProject({ d }: { d: Dashboard }) {
           </ToggleButtonGroup>
           <Stack spacing={2}>
             {d.projects.map((p) => (
-              <Box key={p.id} component="article" aria-label={p.name} sx={{ pb: 2, borderBottom: '1px solid #E2E8F0', '&:last-child': { borderBottom: 0, pb: 0 } }}>
+              <Box key={p.id} component="article" aria-label={p.name} sx={{ pb: 2, borderBottom: 1, borderColor: 'divider', '&:last-child': { borderBottom: 0, pb: 0 } }}>
                 <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1, mb: 1 }}>
                   <Typography component="h3" sx={{ fontWeight: 600 }}>
                     {p.name}

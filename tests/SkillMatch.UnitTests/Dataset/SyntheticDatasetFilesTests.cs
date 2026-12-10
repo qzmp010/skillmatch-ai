@@ -85,7 +85,7 @@ public sealed class SyntheticDatasetFilesTests
     [Fact]
     public void Labels_cover_every_eligible_test_pair_and_the_sample_and_are_all_owner_reviewed()
     {
-        // State after the owner's independent review was imported (commit a76493a, 2026-12-08): all 148 rows reviewed.
+        // State after the owner's independent review was imported (commit a76493a): all 148 rows reviewed.
         // Asserts structure only; no grade values are inspected or compared here.
         var report = LabelsValidator.Validate(Labels, Data, Split, Sample);
         Assert.True(report.IsValid, string.Join("\n", report.Problems));

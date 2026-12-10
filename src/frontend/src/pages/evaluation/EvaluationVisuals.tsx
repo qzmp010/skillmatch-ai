@@ -4,6 +4,7 @@ import SvgIcon, { type SvgIconProps } from '@mui/material/SvgIcon';
 import Typography from '@mui/material/Typography';
 import type { ReactNode } from 'react';
 import type { Outcome } from './evaluationView';
+import { brand } from '../../theme';
 
 // Small presentational building blocks for the Evaluation page (D94). Lightweight inline SVG only; no charting library.
 // Meaning is never carried by colour alone: every bar has a visible label and value, every outcome a symbol and a word.
@@ -31,7 +32,7 @@ export const ChevronIcon = icon('M7.4 8.6L12 13.2l4.6-4.6L18 10l-6 6-6-6 1.4-1.4
 export function Section({ id, title, children, intro }: { id: string; title: string; intro?: ReactNode; children: ReactNode }) {
   return (
     <Paper variant="outlined" component="section" aria-labelledby={id} sx={{ p: { xs: 2.5, md: 3.5 } }}>
-      <Typography id={id} variant="h5" component="h2" sx={{ fontWeight: 600, mb: intro ? 1 : 2.5 }}>
+      <Typography id={id} variant="h5" component="h2" sx={{ mb: intro ? 1 : 2.5 }}>
         {title}
       </Typography>
       {intro && (
@@ -79,7 +80,7 @@ export function StrategyBars({ rows, label, dense = false, labelWidth }: { rows:
           <Typography variant="body2" sx={{ fontWeight: 600, gridArea: 'label' }}>
             {r.label}
           </Typography>
-          <Box aria-hidden sx={{ gridArea: 'bar', height: dense ? 10 : 16, borderRadius: 8, bgcolor: '#E2E8F0', overflow: 'hidden' }}>
+          <Box aria-hidden sx={{ gridArea: 'bar', height: dense ? 10 : 16, borderRadius: 8, bgcolor: 'divider', overflow: 'hidden' }}>
             {r.value !== null && <Box sx={{ width: `${Math.max(0, Math.min(1, r.value)) * 100}%`, height: '100%', bgcolor: r.color, borderRadius: 8 }} />}
           </Box>
           <Typography variant="body2" sx={{ gridArea: 'value', fontWeight: 700, textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>
@@ -93,7 +94,7 @@ export function StrategyBars({ rows, label, dense = false, labelWidth }: { rows:
 
 const outcomeStyle: Record<Outcome, { symbol: string; word: string; bg: string; fg: string }> = {
   improved: { symbol: '▲', word: 'Improved', bg: '#CCFBF1', fg: '#115E59' },
-  unchanged: { symbol: '=', word: 'Unchanged', bg: '#F1F5F9', fg: '#334155' },
+  unchanged: { symbol: '=', word: 'Unchanged', bg: brand.footer, fg: brand.text },
   worse: { symbol: '▼', word: 'Worse', bg: '#FEE2E2', fg: '#991B1B' },
 };
 

@@ -173,7 +173,7 @@ export function ComparePage() {
     <Stack spacing={3}>
       <div>
         <Typography variant="h4" component="h1">
-          Compare Matches
+          Compare matches
         </Typography>
         <Typography color="text.secondary">
           Compare the deterministic structured baseline with hybrid semantic ranking for one project. Advisory only, fictional data.
@@ -197,7 +197,7 @@ export function ComparePage() {
             value={projectId}
             onChange={(e) => select({ projectId: e.target.value })}
             slotProps={{ select: { native: true }, inputLabel: { shrink: true } }}
-            sx={{ minWidth: 360 }}
+            sx={{ minWidth: { md: 360 }, width: { xs: '100%', md: 'auto' } }}
             disabled={projects.isPending}
             helperText={locked.size > 0 ? 'Held-out test projects are locked for interactive ranking (evaluation integrity).' : undefined}
           >

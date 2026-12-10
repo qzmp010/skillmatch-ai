@@ -1,3 +1,4 @@
+import Box from '@mui/material/Box';
 import Alert from '@mui/material/Alert';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
@@ -87,26 +88,28 @@ export function EmployeeDetailPage() {
         {e.skills.length === 0 ? (
           <Typography color="text.secondary">No skills recorded.</Typography>
         ) : (
-          <Table size="small" aria-label="Confirmed skills">
-            <TableHead>
-              <TableRow>
-                <TableCell>Skill</TableCell>
-                <TableCell>Proficiency</TableCell>
-                <TableCell>Years</TableCell>
-                <TableCell>Evidence</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {e.skills.map((s) => (
-                <TableRow key={s.skillId}>
-                  <TableCell>{s.skillName}</TableCell>
-                  <TableCell>{s.proficiency === null ? 'Not stated' : `${s.proficiency} / 4`}</TableCell>
-                  <TableCell>{s.years === null ? 'Not stated' : s.years}</TableCell>
-                  <TableCell>{s.evidence ?? '—'}</TableCell>
+          <Box sx={{ overflowX: 'auto' }}>
+            <Table size="small" aria-label="Confirmed skills">
+              <TableHead>
+                <TableRow>
+                  <TableCell>Skill</TableCell>
+                  <TableCell>Proficiency</TableCell>
+                  <TableCell>Years</TableCell>
+                  <TableCell>Evidence</TableCell>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+              </TableHead>
+              <TableBody>
+                {e.skills.map((s) => (
+                  <TableRow key={s.skillId}>
+                    <TableCell>{s.skillName}</TableCell>
+                    <TableCell>{s.proficiency === null ? 'Not stated' : `${s.proficiency} / 4`}</TableCell>
+                    <TableCell>{s.years === null ? 'Not stated' : s.years}</TableCell>
+                    <TableCell>{s.evidence ?? '—'}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </Box>
         )}
       </Paper>
 
