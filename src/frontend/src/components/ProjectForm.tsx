@@ -12,6 +12,8 @@ import { useState, type FormEvent } from 'react';
 import { errorMessage } from '../api/client';
 import { limits, projectStatusValues, type ProjectStatus } from '../api/limits';
 import type { Project, ProjectInput } from '../api/projects';
+import { isEvidenceInSource } from './extraction/evidence';
+import { SkillExtractionPanel } from './extraction/SkillExtractionPanel';
 import { fieldErrorsOf, first, optionalNumber } from './formUtils';
 import { ProjectSkillsEditor, type ProjectSkillRow } from './ProjectSkillsEditor';
 import { TextFieldWithCounter } from './TextFieldWithCounter';
@@ -71,9 +73,13 @@ interface Props {
   error: unknown;
   onSubmit: (input: ProjectInput) => void;
   onCancel: () => void;
+  /** Existing project ID (edit mode), sent with extraction requests for the held-out guard. */
+  projectId?: string;
+  /** Held-out test project: AI extraction is disabled. */
+  extractionLocked?: boolean;
 }
 
-export function ProjectForm({ initial, submitLabel, saving, error, onSubmit, onCancel }: Props) {
+export function ProjectForm({ initial, submitLabel, saving, error, onSubmit, onCancel, projectId, extractionLocked = false }: Props) {
   const [values, setValues] = useState(initial);
   const errors = fieldErrorsOf(error);
   const set = <K extends keyof ProjectFormValues>(key: K, value: ProjectFormValues[K]) => setValues((v) => ({ ...v, [key]: value }));
@@ -81,8 +87,14 @@ export function ProjectForm({ initial, submitLabel, saving, error, onSubmit, onC
   const overLimit = values.name.length > limits.projectName || values.description.length > limits.projectDescription;
   const noRequired = !values.skills.some((s) => s.kind === 'Required');
 
+  // Unsaved AI-accepted rows whose evidence no longer appears in the description need reconfirmation or removal.
+  const staleIds = new Set(values.skills.filter((s) => s.aiEvidence !== undefined && !isEvidenceInSource(s.aiEvidence, values.description)).map((s) => s.skillId));
+
   const submit = (event: FormEvent) => {
     event.preventDefault();
+    if (staleIds.size > 0) {
+      return;
+    }
     onSubmit(valuesToProjectInput(values));
   };
 
@@ -155,6 +167,23 @@ export function ProjectForm({ initial, submitLabel, saving, error, onSubmit, onC
           </Stack>
         </Paper>
 
+        <SkillExtractionPanel
+          type="project"
+          sourceText={values.description}
+          sourceLabel="Description"
+          maxLength={limits.projectDescription}
+          projectId={projectId}
+          locked={extractionLocked}
+          existing={values.skills.map((s) => ({ skillId: s.skillId, kind: s.kind }))}
+          onAccept={(a) =>
+            setValues((v) =>
+              a.kind === undefined || v.skills.some((s) => s.skillId === a.skillId)
+                ? v // one row per skill: an existing Required/Preferred entry is never replaced
+                : { ...v, skills: [...v.skills, { skillId: a.skillId, skillName: a.skillName, kind: a.kind, aiEvidence: a.evidence }] },
+            )
+          }
+        />
+
         <Paper variant="outlined" sx={{ p: 3 }}>
           <Typography variant="h6" component="h2" gutterBottom>
             Skills
@@ -164,11 +193,18 @@ export function ProjectForm({ initial, submitLabel, saving, error, onSubmit, onC
               No required skills: this is valid, but every active employee will pass the skill gate.
             </Alert>
           )}
-          <ProjectSkillsEditor rows={values.skills} onChange={(rows) => set('skills', rows)} errors={errors} />
+          <ProjectSkillsEditor rows={values.skills} onChange={(rows) => set('skills', rows)} errors={errors} staleIds={staleIds} />
         </Paper>
 
+        {staleIds.size > 0 && (
+          <Alert severity="warning">
+            {staleIds.size} AI-suggested skill{staleIds.size === 1 ? ' has' : 's have'} evidence that is no longer in the description. Before saving,
+            remove {staleIds.size === 1 ? 'it' : 'them'}, re-run extraction, or keep {staleIds.size === 1 ? 'it' : 'them'} as a manual requirement (the AI
+            evidence is dropped; project skills store no AI provenance).
+          </Alert>
+        )}
         <Stack direction="row" spacing={2}>
-          <Button type="submit" variant="contained" disabled={saving || overLimit || datesInvalid}>
+          <Button type="submit" variant="contained" disabled={saving || overLimit || datesInvalid || staleIds.size > 0}>
             {saving ? 'Saving…' : submitLabel}
           </Button>
           <Button onClick={onCancel} disabled={saving}>

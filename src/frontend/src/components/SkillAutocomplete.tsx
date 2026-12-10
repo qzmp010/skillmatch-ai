@@ -9,6 +9,8 @@ import { useDebouncedValue } from '../hooks/useDebouncedValue';
 export interface SelectedSkill {
   id: string;
   name: string;
+  /** Catalog aliases, when known (used to re-check AI evidence against an edited skill choice). */
+  aliases?: string[];
 }
 
 type Option = { kind: 'skill'; skill: Skill } | { kind: 'create'; name: string };
@@ -49,19 +51,19 @@ export function SkillAutocomplete({ label, excludeIds, onSelect, disabledReason,
       return;
     }
     if (option.kind === 'skill') {
-      onSelect({ id: option.skill.id, name: option.skill.canonicalName });
+      onSelect({ id: option.skill.id, name: option.skill.canonicalName, aliases: option.skill.aliases });
       setInput('');
       return;
     }
     setCreating(true);
     try {
       const created = await createSkill(option.name);
-      onSelect({ id: created.id, name: created.canonicalName });
+      onSelect({ id: created.id, name: created.canonicalName, aliases: created.aliases });
       setInput('');
     } catch (e) {
       if (e instanceof ApiError && e.status === 409 && e.existingSkillId) {
         const existing = (search.data ?? []).find((s) => s.id === e.existingSkillId);
-        onSelect({ id: e.existingSkillId, name: existing?.canonicalName ?? option.name });
+        onSelect({ id: e.existingSkillId, name: existing?.canonicalName ?? option.name, aliases: existing?.aliases ?? [] });
         setInput('');
       } else {
         setError(errorMessage(e));

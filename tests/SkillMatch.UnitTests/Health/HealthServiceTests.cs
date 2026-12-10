@@ -120,15 +120,16 @@ public sealed class HealthServiceTests : IDisposable
     }
 
     [Theory]
-    [InlineData(null, false)]
-    [InlineData("", false)]
-    [InlineData("   ", false)]
-    [InlineData("test-placeholder-not-a-real-key", true)]
-    public async Task Claude_configured_reflects_key_presence_without_exposing_it(string? key, bool expected)
+    [InlineData(null, "claude-haiku-5-5", false)]
+    [InlineData("", "claude-haiku-5-5", false)]
+    [InlineData("   ", "claude-haiku-5-5", false)]
+    [InlineData("test-placeholder-not-a-real-key", "claude-haiku-5-5", true)]
+    [InlineData("test-placeholder-not-a-real-key", "", false)] // SM-05: a model ID is also required
+    public async Task Claude_configured_reflects_key_and_model_presence_without_exposing_the_key(string? key, string model, bool expected)
     {
         var ct = TestContext.Current.CancellationToken;
         await _verifier.VerifyAsync(ct);
-        var anthropic = new AnthropicOptions { ApiKey = key };
+        var anthropic = new AnthropicOptions { ApiKey = key, Model = model };
 
         var report = await Create(anthropic: anthropic).CheckAsync(ct);
 

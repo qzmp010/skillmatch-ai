@@ -10,12 +10,16 @@ export interface ProjectSkillRow {
   skillId: string;
   skillName: string;
   kind: SkillKind;
+  /** Verified excerpt when the row was accepted from an AI suggestion and is not saved yet (UI-only; never sent). */
+  aiEvidence?: string;
 }
 
 interface Props {
   rows: ProjectSkillRow[];
   onChange: (rows: ProjectSkillRow[]) => void;
   errors: Record<string, string[]>;
+  /** Skill IDs of unsaved AI-accepted rows whose evidence is no longer in the description. */
+  staleIds?: ReadonlySet<string>;
 }
 
 const otherKind = (kind: SkillKind): SkillKind => (kind === 'Required' ? 'Preferred' : 'Required');
@@ -24,7 +28,7 @@ const otherKind = (kind: SkillKind): SkillKind => (kind === 'Required' ? 'Prefer
  * Required and preferred skill lists. A skill can be in only one list (one row per skill): it is disabled in
  * the other list's search and must be moved explicitly.
  */
-export function ProjectSkillsEditor({ rows, onChange, errors }: Props) {
+export function ProjectSkillsEditor({ rows, onChange, errors, staleIds }: Props) {
   const section = (kind: SkillKind, description: string) => {
     const items = rows.filter((r) => r.kind === kind);
     return (
@@ -54,9 +58,18 @@ export function ProjectSkillsEditor({ rows, onChange, errors }: Props) {
               <Stack key={row.skillId} direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
                 <Chip
                   label={row.skillName}
-                  color={error ? 'error' : kind === 'Required' ? 'primary' : 'default'}
+                  color={error ? 'error' : staleIds?.has(row.skillId) ? 'warning' : kind === 'Required' ? 'primary' : 'default'}
                   onDelete={() => onChange(rows.filter((r) => r.skillId !== row.skillId))}
                 />
+                {row.aiEvidence !== undefined && !staleIds?.has(row.skillId) && <Chip size="small" variant="outlined" color="primary" label="AI-suggested · not saved yet" />}
+                {staleIds?.has(row.skillId) && (
+                  <Chip
+                    size="small"
+                    color="warning"
+                    label="Evidence no longer in description — keep as manual requirement (no AI evidence)"
+                    onClick={() => onChange(rows.map((r) => (r.skillId === row.skillId ? { skillId: r.skillId, skillName: r.skillName, kind: r.kind } : r)))}
+                  />
+                )}
                 <Chip
                   variant="outlined"
                   size="small"

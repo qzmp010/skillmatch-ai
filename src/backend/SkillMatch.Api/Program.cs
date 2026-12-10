@@ -1,4 +1,5 @@
 using SkillMatch.Api.Endpoints;
+using SkillMatch.Infrastructure.Extraction;
 using SkillMatch.Infrastructure.Health;
 using SkillMatch.Infrastructure.Matching;
 using SkillMatch.Infrastructure.Persistence;
@@ -22,6 +23,8 @@ builder.Services.AddOpenApi();
 builder.Services.AddSkillMatchPersistence(connectionString);
 builder.Services.AddSkillMatchHealth(builder.Configuration);
 builder.Services.AddSkillMatchMatching(builder.Configuration);
+// Claude skill extraction (SM-05): suggestion-only; a missing API key never prevents startup.
+builder.Services.AddSkillMatchExtraction();
 
 var app = builder.Build();
 
@@ -43,7 +46,8 @@ app.MapGroup("/api")
     .MapProjectEndpoints()
     .MapSkillEndpoints()
     .MapMatchEndpoints()
-    .MapEmbeddingEndpoints();
+    .MapEmbeddingEndpoints()
+    .MapExtractionEndpoints();
 
 app.Run();
 

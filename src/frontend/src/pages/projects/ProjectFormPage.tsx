@@ -1,6 +1,7 @@
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { useNavigate, useParams } from 'react-router';
+import { useMatchOptions } from '../../api/matches';
 import { useProject, useSaveProject } from '../../api/projects';
 import { ProjectForm, emptyProject, projectToValues } from '../../components/ProjectForm';
 import { ErrorState, LoadingState } from '../../components/QueryState';
@@ -11,6 +12,9 @@ export function ProjectFormPage() {
   const existing = useProject(id);
   const save = useSaveProject(id);
   const editing = Boolean(id);
+  // Held-out test projects are locked for extraction (the server enforces this too).
+  const options = useMatchOptions();
+  const locked = id !== undefined && (options.data?.heldOutGuard.lockedProjectIds ?? []).includes(id);
 
   if (editing && existing.isPending) {
     return <LoadingState label="Loading project…" />;
@@ -31,6 +35,8 @@ export function ProjectFormPage() {
         submitLabel={editing ? 'Save changes' : 'Create project'}
         saving={save.isPending}
         error={save.error}
+        projectId={id}
+        extractionLocked={locked}
         onCancel={() => navigate(editing ? `/projects/${id}` : '/projects')}
         onSubmit={(input) =>
           save.mutate(input, {

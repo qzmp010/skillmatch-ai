@@ -5,21 +5,34 @@ export class ApiError extends Error {
   readonly status: number;
   readonly fieldErrors: Record<string, string[]>;
   readonly existingSkillId?: string;
+  /** Machine-readable ProblemDetails `code` extension, when the server sends one. */
+  readonly code?: string;
+  /** The full ProblemDetails body (for extensions such as `retryAfterSeconds`, `usage`, `cost`). */
+  readonly problem: ProblemDetails;
 
-  constructor(status: number, message: string, fieldErrors: Record<string, string[]> = {}, existingSkillId?: string) {
+  constructor(status: number, message: string, fieldErrors: Record<string, string[]> = {}, existingSkillId?: string, problem: ProblemDetails = {}) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
     this.fieldErrors = fieldErrors;
     this.existingSkillId = existingSkillId;
+    this.code = typeof problem.code === 'string' ? problem.code : undefined;
+    this.problem = problem;
   }
 }
 
-interface ProblemDetails {
+export interface ProblemDetails {
   title?: string;
   detail?: string;
   errors?: Record<string, string[]>;
   existingSkillId?: string;
+  code?: string;
+  [extension: string]: unknown;
+}
+
+/** True when the request was aborted by the caller (AbortController); such errors must not update UI state. */
+export function isAbortError(error: unknown): boolean {
+  return error instanceof DOMException ? error.name === 'AbortError' : error instanceof Error && error.name === 'AbortError';
 }
 
 export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
@@ -32,7 +45,10 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
   let response: Response;
   try {
     response = await fetch(path, { ...init, headers });
-  } catch {
+  } catch (error) {
+    if (isAbortError(error) || init.signal?.aborted) {
+      throw error;
+    }
     throw new ApiError(0, 'The API could not be reached. Is the backend running?');
   }
 
@@ -54,7 +70,7 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
   }
 
   const message = problem.title ?? `Request failed (HTTP ${response.status}).`;
-  throw new ApiError(response.status, message, problem.errors ?? {}, problem.existingSkillId);
+  throw new ApiError(response.status, message, problem.errors ?? {}, problem.existingSkillId, problem);
 }
 
 export function errorMessage(error: unknown): string {

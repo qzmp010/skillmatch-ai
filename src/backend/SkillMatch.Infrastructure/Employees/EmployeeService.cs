@@ -108,6 +108,7 @@ public sealed class EmployeeService(SkillMatchDbContext db, TimeProvider time)
         if (errors.IsValid)
         {
             await SkillReferences.CheckAsync(db, n.Skills!.Select(s => s.SkillId).ToList(), errors, cancellationToken);
+            await SkillReferences.CheckAiEvidenceAsync(db, n.Skills!, errors, cancellationToken);
         }
 
         if (!errors.IsValid)
@@ -141,6 +142,7 @@ public sealed class EmployeeService(SkillMatchDbContext db, TimeProvider time)
         if (errors.IsValid)
         {
             await SkillReferences.CheckAsync(db, n.Skills!.Select(s => s.SkillId).ToList(), errors, cancellationToken);
+            await SkillReferences.CheckAiEvidenceAsync(db, n.Skills!, errors, cancellationToken);
         }
 
         if (!errors.IsValid)

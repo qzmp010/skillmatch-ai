@@ -1,3 +1,4 @@
+using SkillMatch.Core.Extraction;
 using SkillMatch.Core.Domain;
 
 namespace SkillMatch.Core.Validation;
@@ -54,6 +55,20 @@ public static class EntityValidators
             errors.Years($"{path}.years", s.Years, FieldLimits.MaxYears);
             errors.MaxLength($"{path}.evidence", s.Evidence, FieldLimits.Evidence);
             errors.OneOf($"{path}.source", s.Source, SkillSource.All, required: false);
+            if (s.Source == SkillSource.AiConfirmed)
+            {
+                // SM-05 (D83): an AI-confirmed skill keeps an evidence excerpt that is still in the current experience text
+                // (whitespace-normalized, case-sensitive). Whether it names the skill is checked against the catalog
+                // (SkillReferences.CheckAiEvidenceAsync). This checks consistency, not that Claude produced the suggestion.
+                if (string.IsNullOrWhiteSpace(s.Evidence))
+                {
+                    errors.Add($"{path}.evidence", "An AI-confirmed skill needs its evidence excerpt. Use source 'manual' for a skill without evidence.");
+                }
+                else if (!EvidenceText.IsInSource(s.Evidence, input.ExperienceText ?? string.Empty))
+                {
+                    errors.Add($"{path}.evidence", "The evidence of an AI-confirmed skill must appear in the current experience text. Re-run extraction, remove the skill, or make it manual.");
+                }
+            }
         }
 
         var certifications = input.Certifications ?? [];
