@@ -1,351 +1,604 @@
+import Accordion from '@mui/material/Accordion';
+import AccordionDetails from '@mui/material/AccordionDetails';
+import AccordionSummary from '@mui/material/AccordionSummary';
 import Alert from '@mui/material/Alert';
-import Chip from '@mui/material/Chip';
-import CircularProgress from '@mui/material/CircularProgress';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
-import Table from '@mui/material/Table';
-import TableBody from '@mui/material/TableBody';
-import TableCell from '@mui/material/TableCell';
-import TableHead from '@mui/material/TableHead';
-import TableRow from '@mui/material/TableRow';
+import ToggleButton from '@mui/material/ToggleButton';
+import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Typography from '@mui/material/Typography';
-import type { ReactNode } from 'react';
-import { errorMessage } from '../../api/client';
+import { useState, type ReactNode } from 'react';
+import { useEvaluation, useEvaluationRuns } from '../../api/evaluations';
+import { LoadingState } from '../../components/QueryState';
 import {
-  useEvaluation,
-  useEvaluationRuns,
-  useExtractionSmoke,
-  type DifferenceSummary,
-  type EvaluationRunListItem,
-  type EvaluationSummary,
-  type LatencyStat,
-  type MacroValue,
-  type StrategyEvaluation,
-} from '../../api/evaluations';
-
-const strategyLabel: Record<string, string> = { baseline: 'Baseline (structured)', semantic: 'Semantic only (diagnostic)', hybrid: 'Hybrid (w = 0.60)' };
-const metricLabel: Record<string, string> = { precisionAt5: 'P@5', recallAt5: 'R@5', ndcgAt5: 'NDCG@5' };
-
-const fmt = (v: number | null | undefined, digits = 3) => (v === null || v === undefined ? 'undefined' : v.toFixed(digits));
-const signed = (v: number | null) => (v === null ? 'undefined' : `${v >= 0 ? '+' : ''}${v.toFixed(3)}`);
-const macro = (m: MacroValue) => `${fmt(m.mean)} (n = ${m.defined}${m.undefined > 0 ? `, ${m.undefined} undefined` : ''})`;
-const short = (sha: string | null | undefined) => (sha ? sha.slice(0, 12) : '—');
-const ms = (s: LatencyStat | null) =>
-  s ? `median ${s.medianMs.toFixed(1)} ms · P95 ${s.p95Ms.toFixed(1)} ms (n = ${s.samples} from ${s.projects} project${s.projects === 1 ? '' : 's'})` : 'not measured';
-
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <Paper variant="outlined" sx={{ p: 3 }} component="section" aria-label={title}>
-      <Typography variant="h6" component="h2" gutterBottom>
-        {title}
-      </Typography>
-      {children}
-    </Paper>
-  );
-}
-
-function KindChip({ run }: { run: Pick<EvaluationRunListItem, 'kind' | 'status'> }) {
-  if (run.status === 'failed') return <Chip size="small" color="error" label={`${run.kind} · failed`} />;
-  if (run.kind === 'development') return <Chip size="small" label="development smoke run — not a result" />;
-  if (run.kind === 'reproduction') return <Chip size="small" color="info" label="reproduction (reused frozen vectors)" />;
-  return <Chip size="small" color="success" label="formal held-out run" />;
-}
+  compare,
+  deriveDashboard,
+  formatMeasure,
+  formatPercent,
+  formatScore,
+  MEASURES,
+  STRATEGIES,
+  type Dashboard,
+  type MeasureKey,
+  type Outcome,
+  type StrategyKey,
+} from './evaluationView';
+import {
+  ChecklistIcon,
+  ChevronIcon,
+  Columns,
+  FolderIcon,
+  MergeIcon,
+  OutcomeBadge,
+  OutcomeTile,
+  PersonIcon,
+  ReviewedIcon,
+  Section,
+  ShieldIcon,
+  SparkleIcon,
+  StrategyBars,
+  type BarRow,
+} from './EvaluationVisuals';
 
 /**
- * Read-only Evaluation page (UI_SPEC; SM-06, D89). Shows only validated, persisted run artifacts. Before a completed formal
- * run exists it shows a labeled pending state with the CLI procedure; it never runs an evaluation and never shows sample numbers.
+ * Read-only Evaluation page for a general audience (UI_SPEC; D94). It shows the latest completed formal run only, derived
+ * entirely from the persisted summary. Technical provenance, latency and cost stay in the repository (docs/EVALUATION_RESULTS.md
+ * and artifacts/evaluation/); nothing here runs, changes or reruns an evaluation.
  */
 export function EvaluationPage() {
   const runs = useEvaluationRuns();
-  const list = runs.data ?? [];
-  const formal = list.filter((r) => r.kind === 'formal');
-  const displayed = formal.find((r) => r.status === 'completed');
+  const displayed = runs.data?.find((r) => r.kind === 'formal' && r.status === 'completed');
   const detail = useEvaluation(displayed?.runId);
-  const failedFormal = formal.filter((r) => r.status === 'failed');
+  const dashboard = detail.data ? deriveDashboard(detail.data) : null;
+
+  let body: ReactNode;
+  if (runs.isLoading || (displayed && detail.isLoading)) {
+    body = <LoadingState label="Loading evaluation results…" />;
+  } else if (runs.isError || detail.isError) {
+    body = (
+      <Alert
+        severity="error"
+        action={
+          <Button color="inherit" size="small" onClick={() => void (runs.isError ? runs.refetch() : detail.refetch())}>
+            Try again
+          </Button>
+        }
+      >
+        Evaluation results couldn’t be loaded right now. Please try again in a moment.
+      </Alert>
+    );
+  } else if (!displayed || !dashboard) {
+    body = (
+      <Paper variant="outlined" sx={{ p: 4, textAlign: 'center' }}>
+        <Typography variant="h6" component="p">
+          Evaluation results are not available yet.
+        </Typography>
+        <Typography color="text.secondary">Results appear here once a final evaluation has been completed.</Typography>
+      </Paper>
+    );
+  } else {
+    body = <Results d={dashboard} />;
+  }
 
   return (
     <Stack spacing={3}>
-      <Typography variant="h4" component="h1">
-        Evaluation
-      </Typography>
-      <Typography color="text.secondary">
-        Read-only results of the held-out ranking experiment (baseline vs hybrid), loaded from persisted run artifacts. Nothing on this page runs or
-        changes the experiment.
-      </Typography>
-
-      {runs.isLoading && <CircularProgress aria-label="Loading evaluation runs" />}
-      {runs.isError && <Alert severity="error">Evaluation runs could not be loaded: {errorMessage(runs.error)}</Alert>}
-
-      {runs.isSuccess && !displayed && (
-        <Alert severity="info" variant="outlined">
-          <Typography sx={{ fontWeight: 600 }}>Pending — no completed formal evaluation run exists yet.</Typography>
-          <Typography variant="body2">
-            No metrics are shown until the freeze-gated runner has completed a formal held-out run. The run is executed only from the command line after
-            separate owner approval: commit the implementation, run <code>skillmatch evaluate freeze --commit &lt;sha&gt;</code>, commit the manifest alone,
-            then run <code>skillmatch evaluate run --split test --confirm-held-out-evaluation</code> (see README).
-          </Typography>
-        </Alert>
-      )}
-
-      {failedFormal.length > 0 && (
-        <Alert severity="error">
-          {failedFormal.length} formal run{failedFormal.length === 1 ? '' : 's'} failed and produced no results ({failedFormal.map((r) => r.runId).join(', ')}). Failed runs are
-          kept for disclosure.
-        </Alert>
-      )}
-
-      {list.length > 0 && (
-        <Section title="Runs found">
-          <Stack component="ul" spacing={1} sx={{ listStyle: 'none', p: 0, m: 0 }}>
-            {list.map((r) => (
-              <Stack component="li" key={r.runId} direction="row" spacing={1} sx={{ alignItems: 'center', flexWrap: 'wrap', rowGap: 1 }}>
-                <Typography variant="body2" sx={{ fontFamily: 'monospace' }}>
-                  {r.runId}
-                </Typography>
-                <KindChip run={r} />
-                {r.runId === displayed?.runId && <Chip size="small" variant="outlined" label="displayed below" />}
-              </Stack>
-            ))}
-          </Stack>
-        </Section>
-      )}
-
-      {detail.isLoading && displayed && <CircularProgress aria-label="Loading evaluation run" />}
-      {detail.isError && <Alert severity="error">The run could not be loaded: {errorMessage(detail.error)}</Alert>}
-      {detail.data && <RunDetail s={detail.data} />}
-
-      <CostSection />
-      <MethodologySection />
+      <Box>
+        <Typography variant="overline" component="h1" color="text.secondary" sx={{ fontSize: '0.85rem', letterSpacing: 1.2 }}>
+          Evaluation Results
+        </Typography>
+        <Typography variant="h3" component="h2" sx={{ fontWeight: 700, fontSize: { xs: '1.9rem', md: '2.6rem' } }}>
+          Does AI improve project matching?
+        </Typography>
+        <Typography color="text.secondary" sx={{ mt: 1, maxWidth: 720, fontSize: '1.1rem' }}>
+          See how traditional matching, AI-powered matching and a combination of both performed across{' '}
+          {dashboard ? `${dashboard.projectCount} test projects` : 'our test projects'}.
+        </Typography>
+      </Box>
+      {body}
     </Stack>
   );
 }
 
-function RunDetail({ s }: { s: EvaluationSummary }) {
-  const a = s.aggregate;
-  const strategy = (p: EvaluationSummary['projects'][number], name: string) => p.strategies.find((x) => x.strategy === name) as StrategyEvaluation;
+const color = (key: StrategyKey) => STRATEGIES.find((s) => s.key === key)!.color;
+const rows = (values: Record<StrategyKey, number | null>, measure: MeasureKey): BarRow[] =>
+  STRATEGIES.map((s) => ({ label: s.label, color: s.color, value: values[s.key], display: formatMeasure(measure, values[s.key]) }));
+
+function Results({ d }: { d: Dashboard }) {
   return (
     <>
-      <Section title="Run and freeze">
-        <Stack spacing={0.5}>
-          <Typography variant="body2">
-            Run <code>{s.runId}</code> <KindChip run={s} /> · finished {new Date(s.finishedAt).toLocaleString()}
-          </Typography>
-          <Typography variant="body2">
-            Implementation commit (C) <code>{short(s.identity.implementationCommit)}</code> · freeze commit (F) <code>{short(s.identity.freezeCommit)}</code> ·
-            manifest SHA-256 <code>{short(s.identity.manifestSha256)}</code> · rankings SHA-256 <code>{short(s.rankingsSha256)}</code>
-          </Typography>
-          <Typography variant="body2">
-            {s.configuration.eligibilityVersion} · {s.configuration.scoringVersion} · {s.configuration.metricsVersion} · K = {s.configuration.k} · relevant = grade ≥{' '}
-            {s.configuration.relevantGrade} · hybrid w = {s.configuration.structuredWeight.toFixed(2)} · {s.configuration.modelId} (
-            <code>{short(s.configuration.modelDigest.replace('sha256:', ''))}</code>), {s.configuration.templateVersion}, {s.configuration.dimensions} dimensions
-          </Typography>
-          <Typography variant="body2">
-            Dataset {s.dataset.version} ({s.dataset.employees} employees, {s.dataset.projects} projects) · labels SHA-256 <code>{short(s.dataset.labelsSha256)}</code>
-          </Typography>
-        </Stack>
-      </Section>
-
-      {s.status === 'failed' && (
-        <Alert severity="error">
-          This run failed; it has no results. {s.failures.join(' ')}
-        </Alert>
-      )}
-
-      {a && (
-        <Section title="Aggregate metrics (macro averages over primary-metric projects)">
-          <Typography variant="body2" color="text.secondary" gutterBottom>
-            {a.primaryProjects} held-out projects are in the primary metrics. Undefined values (no relevant candidate for R@5, ideal DCG of zero for NDCG@5) are
-            excluded from averages and shown as “undefined”, never as zero.
-          </Typography>
-          <Table size="small" aria-label="Aggregate metrics">
-            <TableHead>
-              <TableRow>
-                <TableCell>Strategy</TableCell>
-                <TableCell>P@5</TableCell>
-                <TableCell>R@5</TableCell>
-                <TableCell>NDCG@5</TableCell>
-                <TableCell>Tie-aware P@5</TableCell>
-                <TableCell>Tie-aware R@5</TableCell>
-                <TableCell>Tie-aware NDCG@5</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {a.strategies.map((x) => (
-                <TableRow key={x.strategy}>
-                  <TableCell>{strategyLabel[x.strategy] ?? x.strategy}</TableCell>
-                  <TableCell>{macro(x.precisionAtK)}</TableCell>
-                  <TableCell>{macro(x.recallAtK)}</TableCell>
-                  <TableCell>{macro(x.ndcgAtK)}</TableCell>
-                  <TableCell>{macro(x.expectedPrecisionAtK)}</TableCell>
-                  <TableCell>{macro(x.expectedRecallAtK)}</TableCell>
-                  <TableCell>{macro(x.expectedNdcgAtK)}</TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-          <DifferenceTable title="Hybrid − baseline (deterministic UUID-ordered baseline)" rows={a.hybridMinusBaseline} />
-          <DifferenceTable title="Hybrid − tie-aware expected baseline" rows={a.hybridMinusExpectedBaseline} />
-          <Typography variant="body2" sx={{ mt: 2 }}>
-            Required-skill violations: {a.requiredSkillViolations} of {a.resultsReturned} returned results. Baseline ties: {a.baselineTies.projectsWithTies} of{' '}
-            {a.primaryProjects} projects have tied baseline scores ({a.baselineTies.tiedCandidates} of {a.baselineTies.eligibleCandidates} eligible candidates are in a
-            tie); {a.baselineTies.projectsWithStraddlingTie} have a tie crossing rank 5.
-          </Typography>
-          <Typography variant="body2">
-            Sampled ineligible candidates graded relevant: {a.ineligibleSampledGradedRelevant} of {a.ineligibleSampled} sampled (a sample finding, not a population
-            rate; never part of the ranking metrics).
-          </Typography>
-        </Section>
-      )}
-
-      {a && (
-        <Section title="Per-project comparison">
-          <Table size="small" aria-label="Per-project comparison">
-            <TableHead>
-              <TableRow>
-                <TableCell>Project</TableCell>
-                <TableCell>Eligible (labels)</TableCell>
-                <TableCell>Baseline P / R / NDCG</TableCell>
-                <TableCell>Hybrid P / R / NDCG</TableCell>
-                <TableCell>Semantic P / R / NDCG</TableCell>
-                <TableCell>Baseline ties (crossing rank 5)</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {s.projects.map((p) => {
-                const b = strategy(p, 'baseline');
-                const h = strategy(p, 'hybrid');
-                const se = strategy(p, 'semantic');
-                const triple = (x: StrategyEvaluation) =>
-                  x.deterministic ? `${fmt(x.deterministic.precisionAtK)} / ${fmt(x.deterministic.recallAtK)} / ${fmt(x.deterministic.ndcgAtK)}` : 'excluded';
-                return (
-                  <TableRow key={p.projectId}>
-                    <TableCell>
-                      {p.key}
-                      {p.experienceSaturated ? ' (E = 1: minimum years)' : ''}
-                      {!p.inPrimaryMetrics && p.exclusionReason ? ` — excluded: ${p.exclusionReason}` : ''}
-                    </TableCell>
-                    <TableCell>
-                      {p.eligibleCount} ({p.reviewedEligibleLabels}/{p.eligibleCount} reviewed)
-                    </TableCell>
-                    <TableCell>{triple(b)}</TableCell>
-                    <TableCell>{triple(h)}</TableCell>
-                    <TableCell>{triple(se)}</TableCell>
-                    <TableCell>
-                      {b.tieGroupCount} ({b.straddlingGroups.length})
-                    </TableCell>
-                  </TableRow>
-                );
-              })}
-            </TableBody>
-          </Table>
-        </Section>
-      )}
-
-      {s.timing && (
-        <Section title="Latency (local hardware)">
-          <Stack spacing={0.5}>
-            <Typography variant="body2">Baseline computation, all projects: {ms(s.timing.baseline)}</Typography>
-            <Typography variant="body2">Baseline computation, matched projects: {ms(s.timing.baselineMatched)}</Typography>
-            <Typography variant="body2">Semantic + hybrid computation (zero-eligible projects excluded): {ms(s.timing.semanticHybridTotal)}</Typography>
-            <Typography variant="body2">
-              of which embedding-cache verification {ms(s.timing.semanticHybridEmbeddingCheck)}; retrieval {ms(s.timing.semanticHybridRetrieval)}; scoring{' '}
-              {ms(s.timing.semanticHybridScoring)}
-            </Typography>
-            <Typography variant="body2">
-              Cold held-out query generation: {s.timing.coldQueryGeneration.length} project
-              {s.timing.coldQueryGeneration.length === 1 ? '' : 's'}
-              {s.timing.coldQueryGeneration.length > 0
-                ? ` (${Math.min(...s.timing.coldQueryGeneration.map((c) => c.totalMs)).toFixed(0)}–${Math.max(...s.timing.coldQueryGeneration.map((c) => c.totalMs)).toFixed(0)} ms each)`
-                : ' (not part of this run)'}
-            </Typography>
-            <Typography variant="caption" color="text.secondary">
-              {s.timing.method}. {s.embeddings?.policy}
-            </Typography>
-          </Stack>
-        </Section>
-      )}
+      <Headline d={d} />
+      <HowItWorks d={d} />
+      <HowWeTested d={d} />
+      <BestApproach d={d} />
+      <WhyHybrid d={d} />
+      <ByProject d={d} />
+      <Conclusion d={d} />
     </>
   );
 }
 
-function DifferenceTable({ title, rows }: { title: string; rows: { metric: string; summary: DifferenceSummary }[] }) {
+function SummaryCard({ value, label, detail, tag, icon }: { value: string; label: string; detail: string; tag?: string; icon?: ReactNode }) {
   return (
-    <>
-      <Typography variant="subtitle2" sx={{ mt: 2 }}>
-        {title}
-      </Typography>
-      <Table size="small" aria-label={title}>
-        <TableHead>
-          <TableRow>
-            <TableCell>Metric</TableCell>
-            <TableCell>Mean difference</TableCell>
-            <TableCell>Better / equal / worse (projects)</TableCell>
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          {rows.map((r) => (
-            <TableRow key={r.metric}>
-              <TableCell>{metricLabel[r.metric] ?? r.metric}</TableCell>
-              <TableCell>{signed(r.summary.meanDifference)}</TableCell>
-              <TableCell>
-                {r.summary.better} / {r.summary.equal} / {r.summary.worse} of {r.summary.projects}
-              </TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </>
-  );
-}
-
-function CostSection() {
-  const smoke = useExtractionSmoke();
-  return (
-    <Section title="Cost">
-      <Typography variant="body2">Ranking experiment: $0 provider fee (local Ollama and PostgreSQL; no Claude calls). This is not a total computational cost.</Typography>
-      {smoke.data ? (
-        <Typography variant="body2">
-          Separate SM-05 extraction smoke test ({smoke.data.model}): {smoke.data.agentRequests} agent requests, {smoke.data.successfulRequests} successful; known estimated
-          cost ${smoke.data.knownEstimatedUsd.toFixed(6)} (estimate from reported tokens, prices as of {smoke.data.pricingAsOf}, not billing).{' '}
-          {smoke.data.unknownCostNote}
+    <Paper variant="outlined" sx={{ p: 3, borderTop: `4px solid ${color('hybrid')}`, display: 'flex', flexDirection: 'column', gap: 0.5 }}>
+      {tag && (
+        <Typography variant="caption" sx={{ color: '#115E59', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 0.6 }}>
+          {tag}
         </Typography>
-      ) : (
-        <Typography variant="body2">Separate extraction smoke test: no record found.</Typography>
       )}
-    </Section>
-  );
-}
-
-function MethodologySection() {
-  return (
-    <Section title="Method and limitations">
-      <Stack component="ul" spacing={0.5} sx={{ m: 0, pl: 2.5 }}>
-        <Typography component="li" variant="body2">
-          Deterministic metrics use the actual system order (ties broken by employee UUID). Tie-aware metrics give the expected value when tied candidates are
-          ordered at random; a hybrid gain over the deterministic baseline that disappears against the tie-aware baseline may only reflect S breaking arbitrary
-          ties.
-        </Typography>
-        <Typography component="li" variant="body2">
-          Effective hybrid weights: without a positive minimum-experience gate H = 0.27 + 0.24·P + 0.09·E + 0.40·S; with one (E = 1 for every eligible candidate) H =
-          0.36 + 0.24·P + 0.40·S. The nominal “60/40” overstates the structured share.
-        </Typography>
-        <Typography component="li" variant="body2">
-          Synthetic, AI-assisted (Claude Code) employee and project data and provisional labels; one human reviewer, who was partially exposed to the aggregate
-          provisional grade distribution and one provisional judgment before the blind review.
-        </Typography>
-        <Typography component="li" variant="body2">
-          Small sample (10 held-out projects): differences are reported without statistical-significance claims. Shorter synthetic texts may favor structured
-          matching.
-        </Typography>
-        <Typography component="li" variant="body2">
-          Semantic similarity uses floating-point vectors (deterministic on one machine, not guaranteed bit-identical elsewhere); S compresses the cosine range.
-          Latency depends on local hardware.
-        </Typography>
-        <Typography component="li" variant="body2">
-          Both strategies share the same hard eligibility gates; relevant people excluded by a gate are estimated only from a small sample. No claim is made about
-          real-world staffing effectiveness; recommendations are advisory and fictional.
+      <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+        {icon}
+        <Typography component="p" sx={{ fontSize: { xs: '2.4rem', md: '2.8rem' }, fontWeight: 700, lineHeight: 1.1 }}>
+          {value}
         </Typography>
       </Stack>
+      <Typography component="p" sx={{ fontWeight: 600, fontSize: '1.05rem' }}>
+        {label}
+      </Typography>
+      <Typography variant="body2" color="text.secondary">
+        {detail}
+      </Typography>
+    </Paper>
+  );
+}
+
+function trend(hybrid: number | null, traditional: number | null, fmt: (v: number | null) => string): string {
+  const o = compare(hybrid, traditional);
+  if (o === 'improved') return `Up from ${fmt(traditional)} with traditional matching`;
+  if (o === 'worse') return `Down from ${fmt(traditional)} with traditional matching`;
+  if (o === 'unchanged') return `The same as traditional matching`;
+  return 'No comparison with traditional matching available';
+}
+
+function Headline({ d }: { d: Dashboard }) {
+  const r = d.rankingVsTraditional;
+  return (
+    <Box component="section" aria-label="Key results">
+      <Columns>
+        <SummaryCard
+          tag="Hybrid vs. traditional"
+          value={formatPercent(d.averages.suitable.hybrid)}
+          label="Suitable recommendations"
+          detail={trend(d.averages.suitable.hybrid, d.averages.suitable.baseline, formatPercent)}
+        />
+        <SummaryCard
+          tag="Hybrid vs. traditional"
+          value={r ? `${r.better} of ${r.projects}` : 'Not available'}
+          label="Projects ranked better"
+          detail={r ? `${r.equal} unchanged, ${r.worse === 0 ? 'none' : r.worse} worse` : 'No project comparison available'}
+        />
+        <SummaryCard
+          tag="All approaches"
+          icon={<ShieldIcon sx={{ color: color('hybrid'), fontSize: 36 }} />}
+          value={String(d.violations.count)}
+          label="Recommendations missing required skills"
+          detail={`Across ${d.violations.recommendations} recommendations`}
+        />
+      </Columns>
+    </Box>
+  );
+}
+
+function ApproachCard({ strategy, icon, title, text }: { strategy: StrategyKey; icon: ReactNode; title: string; text: string }) {
+  return (
+    <Paper variant="outlined" sx={{ p: 2.5, borderLeft: `4px solid ${color(strategy)}` }}>
+      <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', mb: 1 }}>
+        <Box sx={{ color: color(strategy), display: 'flex' }}>{icon}</Box>
+        <Typography component="h3" sx={{ fontWeight: 700, fontSize: '1.05rem' }}>
+          {title}
+        </Typography>
+      </Stack>
+      <Typography variant="body2" color="text.secondary">
+        {text}
+      </Typography>
+    </Paper>
+  );
+}
+
+function HowItWorks({ d }: { d: Dashboard }) {
+  const pct = (w: number) => `${Math.round(w * 100)}%`;
+  return (
+    <Section id="eval-how-it-works" title="How matching works">
+      <Columns>
+        <ApproachCard strategy="baseline" icon={<ChecklistIcon fontSize="large" />} title="Traditional matching" text="Matches listed skills and years of experience." />
+        <ApproachCard strategy="semantic" icon={<SparkleIcon fontSize="large" />} title="AI-powered matching" text="Compares the meaning of previous work with project requirements." />
+        <ApproachCard strategy="hybrid" icon={<MergeIcon fontSize="large" />} title="Hybrid matching" text="Combines traditional qualifications with AI-powered matching." />
+      </Columns>
+      <Box
+        role="img"
+        aria-label={`Hybrid matching combines ${pct(d.weights.structured)} traditional matching with ${pct(d.weights.semantic)} AI-powered matching.`}
+        sx={{ mt: 3, maxWidth: 640, mx: 'auto' }}
+      >
+        <Box sx={{ display: 'flex', gap: 0.5 }}>
+          <Box sx={{ width: `${d.weights.structured * 100}%`, height: 18, bgcolor: color('baseline'), borderRadius: '9px 0 0 9px' }} />
+          <Box sx={{ width: `${d.weights.semantic * 100}%`, height: 18, bgcolor: color('semantic'), borderRadius: '0 9px 9px 0' }} />
+        </Box>
+        <Box sx={{ display: 'flex', gap: 0.5, mt: 0.75 }} aria-hidden>
+          <Typography variant="body2" sx={{ width: `${d.weights.structured * 100}%`, fontWeight: 600 }}>
+            {pct(d.weights.structured)} Traditional
+          </Typography>
+          <Typography variant="body2" sx={{ width: `${d.weights.semantic * 100}%`, fontWeight: 600 }}>
+            + {pct(d.weights.semantic)} AI-powered
+          </Typography>
+        </Box>
+        <Typography aria-hidden sx={{ textAlign: 'center', fontSize: '1.4rem', lineHeight: 1.2, color: 'text.secondary' }}>
+          ↓
+        </Typography>
+        <Box sx={{ mx: 'auto', width: 'fit-content', px: 2.5, py: 0.75, borderRadius: 5, border: `2px solid ${color('hybrid')}`, color: '#115E59', fontWeight: 700 }} aria-hidden>
+          Hybrid matching
+        </Box>
+      </Box>
+      <Typography variant="body2" color="text.secondary" sx={{ mt: 2.5, textAlign: 'center' }}>
+        All three approaches require employees to meet mandatory qualifications first.
+      </Typography>
     </Section>
+  );
+}
+
+function Stat({ icon, value, label }: { icon: ReactNode; value: number; label: string }) {
+  return (
+    <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
+      <Box sx={{ width: 48, height: 48, borderRadius: '50%', bgcolor: '#EEF2FF', color: '#3730A3', display: 'grid', placeItems: 'center', flexShrink: 0 }}>{icon}</Box>
+      <Box>
+        <Typography component="p" sx={{ fontSize: '1.8rem', fontWeight: 700, lineHeight: 1.1 }}>
+          {value}
+        </Typography>
+        <Typography variant="body2" color="text.secondary">
+          {label}
+        </Typography>
+      </Box>
+    </Stack>
+  );
+}
+
+function Steps({ steps, label }: { steps: string[]; label: string }) {
+  return (
+    <Box component="ol" aria-label={label} sx={{ listStyle: 'none', p: 0, m: 0, display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, alignItems: 'stretch', gap: 1 }}>
+      {steps.map((s, i) => (
+        <Box component="li" key={s} sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, alignItems: 'center', gap: 1, flex: 1 }}>
+          <Box sx={{ flex: 1, width: '100%', p: 1.5, borderRadius: 1.5, bgcolor: '#F8FAFC', border: '1px solid #E2E8F0', textAlign: 'center' }}>
+            <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700 }}>
+              Step {i + 1}
+            </Typography>
+            <Typography variant="body2" sx={{ fontWeight: 600 }}>
+              {s}
+            </Typography>
+          </Box>
+          {i < steps.length - 1 && (
+            <Typography aria-hidden color="text.secondary" sx={{ fontSize: '1.3rem', transform: { xs: 'rotate(90deg)', sm: 'none' } }}>
+              →
+            </Typography>
+          )}
+        </Box>
+      ))}
+    </Box>
+  );
+}
+
+function HowWeTested({ d }: { d: Dashboard }) {
+  return (
+    <Section id="eval-how-tested" title="How we tested it">
+      <Columns>
+        <Stat icon={<PersonIcon />} value={d.employees} label="fictional employees" />
+        <Stat icon={<FolderIcon />} value={d.projectCount} label="final test projects" />
+        <Stat icon={<ReviewedIcon />} value={d.reviewedCombinations} label="human-reviewed employee–project combinations" />
+      </Columns>
+      <Box sx={{ mt: 3 }}>
+        <Steps
+          label="How the test worked"
+          steps={[`Recommend ${d.k === 5 ? 'five' : d.k} employees per project`, 'Compare with human judgments', 'Measure recommendation quality']}
+        />
+      </Box>
+      <Typography variant="body2" sx={{ mt: 2.5 }}>
+        We tested all three approaches on the same projects and compared their recommendations against human-reviewed judgments.
+      </Typography>
+      <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+        The matching rules were fixed before the final test.
+      </Typography>
+    </Section>
+  );
+}
+
+function Comparison({ id, title, explanation, children, takeaway }: { id: string; title: string; explanation: string; children: ReactNode; takeaway?: string | null }) {
+  return (
+    <Box component="article" aria-labelledby={id} sx={{ p: { xs: 2, md: 2.5 }, borderRadius: 2, border: '1px solid #E2E8F0', bgcolor: '#FFFFFF' }}>
+      <Typography id={id} variant="h6" component="h3" sx={{ fontWeight: 700 }}>
+        {title}
+      </Typography>
+      <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+        {explanation}
+      </Typography>
+      {children}
+      {takeaway && (
+        <Typography variant="body2" sx={{ mt: 2, pl: 1.5, borderLeft: `3px solid ${color('hybrid')}`, fontWeight: 600 }}>
+          {takeaway}
+        </Typography>
+      )}
+    </Box>
+  );
+}
+
+function ShortlistExample({ k }: { k: number }) {
+  const suitable = k + 3;
+  return (
+    <Box
+      role="img"
+      aria-label={`Example: ${suitable} suitable employees, but a ${k}-person shortlist can include only ${k} of them; ${suitable - k} are not included.`}
+      sx={{ mt: 2.5, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1.5 }}
+    >
+      <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, width: '100%' }}>
+        Example
+      </Typography>
+      <Box sx={{ display: 'flex', gap: 0.25, p: 1, borderRadius: 1.5, border: `2px solid ${color('hybrid')}`, position: 'relative' }}>
+        {Array.from({ length: k }, (_, i) => (
+          <PersonIcon key={i} sx={{ color: color('hybrid') }} />
+        ))}
+        <Typography variant="caption" sx={{ position: 'absolute', top: -10, left: 8, px: 0.5, bgcolor: '#FFFFFF', color: '#115E59', fontWeight: 700 }}>
+          Top-{k === 5 ? 'five' : k} shortlist
+        </Typography>
+      </Box>
+      <Box sx={{ display: 'flex', gap: 0.25, alignItems: 'center' }}>
+        {Array.from({ length: suitable - k }, (_, i) => (
+          <PersonIcon key={i} sx={{ color: '#94A3B8' }} />
+        ))}
+        <Typography variant="caption" color="text.secondary" sx={{ ml: 0.5 }}>
+          Not included
+        </Typography>
+      </Box>
+      <Typography variant="body2" color="text.secondary" sx={{ width: '100%' }}>
+        When more than {k === 5 ? 'five' : k} employees are suitable, a {k === 5 ? 'five' : k}-person shortlist cannot include everyone.
+      </Typography>
+    </Box>
+  );
+}
+
+function OrderingExample() {
+  const list = (title: string, items: string[]) => (
+    <Box>
+      <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700 }}>
+        {title}
+      </Typography>
+      <Box component="ol" sx={{ m: 0, pl: 2.5 }}>
+        {items.map((x, i) => (
+          <Typography component="li" variant="body2" key={i} sx={{ fontWeight: x.startsWith('Excellent') ? 700 : 400 }}>
+            {x}
+          </Typography>
+        ))}
+      </Box>
+    </Box>
+  );
+  return (
+    <Box sx={{ mt: 2.5 }}>
+      <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700 }}>
+        Example — same people, different order
+      </Typography>
+      <Box sx={{ display: 'flex', gap: 4, flexWrap: 'wrap', mt: 0.5 }}>
+        {list('Less useful ordering', ['Good match', 'Good match', 'Excellent match'])}
+        {list('More useful ordering', ['Excellent match', 'Good match', 'Good match'])}
+      </Box>
+    </Box>
+  );
+}
+
+function BestApproach({ d }: { d: Dashboard }) {
+  const r = d.rankingVsTraditional;
+  const suitableTakeaway = d.suitable
+    ? `Hybrid matching found ${d.suitable.counts.hybrid} suitable recommendations out of ${d.suitable.slots}, compared with ${d.suitable.counts.baseline} for traditional matching.`
+    : null;
+  const foundTakeaway = d.hybridMaxFound
+    ? `Hybrid matching found the maximum possible number of suitable employees in ${d.hybridMaxFound.achieved} of ${d.hybridMaxFound.projects} projects.`
+    : null;
+  const rankingTakeaway = r
+    ? `Hybrid matching improved ranking quality in ${r.better} of ${r.projects} projects${r.worse > 0 ? ` and was lower in ${r.worse}` : ''}.`
+    : null;
+  return (
+    <Section id="eval-best" title="Which approach performed best?">
+      <Stack spacing={2.5}>
+        <Comparison
+          id="eval-cmp-suitable"
+          title="How many recommendations were suitable?"
+          explanation={`Of the ${d.k === 5 ? 'five' : d.k} employees recommended for each project, how many were considered suitable?`}
+          takeaway={suitableTakeaway}
+        >
+          <StrategyBars label="Suitable recommendations by approach" rows={rows(d.averages.suitable, 'suitable')} />
+        </Comparison>
+        <Comparison
+          id="eval-cmp-found"
+          title="How many suitable employees did we find?"
+          explanation={`The share of suitable, eligible employees included in the top ${d.k === 5 ? 'five' : d.k} recommendations.`}
+          takeaway={foundTakeaway}
+        >
+          <StrategyBars label="Suitable employees found by approach" rows={rows(d.averages.found, 'found')} />
+          <ShortlistExample k={d.k} />
+        </Comparison>
+        <Comparison
+          id="eval-cmp-ranking"
+          title="Were the strongest matches listed first?"
+          explanation="Measures how well the strongest matches are placed at the top of the recommendation list. Shown as a ranking-quality score out of 100."
+          takeaway={rankingTakeaway}
+        >
+          <StrategyBars label="Ranking quality by approach" rows={rows(d.averages.ranking, 'ranking')} />
+          <OrderingExample />
+        </Comparison>
+      </Stack>
+    </Section>
+  );
+}
+
+function ExampleEmployee({ name, work }: { name: string; work: string }) {
+  return (
+    <Paper variant="outlined" sx={{ p: 2, display: 'flex', gap: 1.5, alignItems: 'flex-start' }}>
+      <Box sx={{ width: 44, height: 44, borderRadius: '50%', bgcolor: '#F1F5F9', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+        <PersonIcon sx={{ color: '#475569' }} />
+      </Box>
+      <Box>
+        <Typography component="h4" sx={{ fontWeight: 700 }}>
+          {name}
+        </Typography>
+        <Typography variant="body2">Python</Typography>
+        <Typography variant="body2">5 years of experience</Typography>
+        <Typography variant="body2" color="text.secondary">
+          Previous work: {work}
+        </Typography>
+      </Box>
+    </Paper>
+  );
+}
+
+function WhyHybrid({ d }: { d: Dashboard }) {
+  const tie = d.tieAwareBaselineRanking;
+  const hybrid = d.averages.ranking.hybrid;
+  const outcome = compare(hybrid, tie);
+  const tieTakeaway =
+    outcome === 'improved'
+      ? 'Hybrid matching still achieved better overall ranking quality after accounting for identical scores.'
+      : outcome === 'unchanged'
+        ? 'After accounting for identical scores, hybrid and traditional matching had the same overall ranking quality.'
+        : outcome === 'worse'
+          ? 'After accounting for identical scores, traditional matching had better overall ranking quality.'
+          : null;
+  return (
+    <Section id="eval-why" title="Why hybrid matching helps">
+      <Box component="figure" sx={{ m: 0 }}>
+        <Typography variant="caption" component="figcaption" sx={{ fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase', letterSpacing: 0.6 }}>
+          Illustrative example — not an evaluation record
+        </Typography>
+        <Typography sx={{ fontWeight: 600, mb: 1.5 }}>Project: Building an online payment system</Typography>
+        <Columns columns={2}>
+          <ExampleEmployee name="Employee A" work="Data analytics" />
+          <ExampleEmployee name="Employee B" work="Payment systems" />
+        </Columns>
+        <Columns columns={2}>
+          <Box sx={{ mt: 2, p: 1.5, borderRadius: 1.5, bgcolor: '#F8FAFC', borderLeft: `4px solid ${color('baseline')}` }}>
+            <Typography variant="body2" sx={{ fontWeight: 700 }}>
+              Traditional matching
+            </Typography>
+            <Typography variant="body2">Both employees may receive the same score.</Typography>
+          </Box>
+          <Box sx={{ mt: { xs: 0, md: 2 }, p: 1.5, borderRadius: 1.5, bgcolor: '#F0FDFA', borderLeft: `4px solid ${color('hybrid')}` }}>
+            <Typography variant="body2" sx={{ fontWeight: 700 }}>
+              Hybrid matching
+            </Typography>
+            <Typography variant="body2">Employee B may rank higher because their previous work is more closely related to the project.</Typography>
+          </Box>
+        </Columns>
+      </Box>
+
+      <Box component="article" aria-labelledby="eval-ties" sx={{ mt: 3 }}>
+        <Typography id="eval-ties" variant="h6" component="h3" sx={{ fontWeight: 700 }}>
+          Accounting for identical scores
+        </Typography>
+        <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+          Traditional matching sometimes gives employees identical scores. We also accounted for different possible orderings of those employees to make the
+          comparison fairer.
+        </Typography>
+        <StrategyBars
+          labelWidth={220}
+          label="Ranking quality after accounting for identical scores"
+          rows={[
+            { label: 'Traditional, accounting for ties', color: color('baseline'), value: tie, display: formatScore(tie) },
+            { label: 'Hybrid', color: color('hybrid'), value: hybrid, display: formatScore(hybrid) },
+          ]}
+        />
+        {tieTakeaway && (
+          <Typography variant="body2" sx={{ mt: 2, pl: 1.5, borderLeft: `3px solid ${color('hybrid')}`, fontWeight: 600 }}>
+            {tieTakeaway}
+          </Typography>
+        )}
+      </Box>
+    </Section>
+  );
+}
+
+function ByProject({ d }: { d: Dashboard }) {
+  const [measure, setMeasure] = useState<MeasureKey>('ranking');
+  const included = d.projects.filter((p) => p.included);
+  const outcomes = included
+    .map((p) => ({ p, o: compare(p.values.ranking.hybrid, p.values.ranking.baseline) }))
+    .filter((x): x is { p: (typeof included)[number]; o: Outcome } => x.o !== null);
+  const count = (o: Outcome) => outcomes.filter((x) => x.o === o).length;
+  const improved = count('improved');
+  const unchanged = count('unchanged');
+  const worse = count('worse');
+  const summary =
+    worse === 0
+      ? `Hybrid matching improved ranking quality in ${improved} project${improved === 1 ? '' : 's'} and matched traditional performance in the remaining ${unchanged}.`
+      : `Hybrid matching improved ranking quality in ${improved}, matched traditional performance in ${unchanged} and was lower in ${worse} project${worse === 1 ? '' : 's'}.`;
+
+  return (
+    <Section id="eval-by-project" title="Results by project">
+      <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
+        Ranking quality, hybrid compared with traditional matching:
+      </Typography>
+      <Box component="ul" aria-label="Ranking quality by project, hybrid compared with traditional" sx={{ listStyle: 'none', p: 0, m: 0, display: 'flex', flexWrap: 'wrap', gap: 1 }}>
+        {outcomes.map(({ p, o }) => (
+          <OutcomeTile key={p.id} outcome={o} title={p.name} />
+        ))}
+      </Box>
+      <Typography sx={{ mt: 1.5, fontWeight: 700 }}>
+        {improved} Improved | {unchanged} Unchanged | {worse} Worse
+      </Typography>
+      <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5, mb: 2.5 }}>
+        {summary}
+      </Typography>
+
+      <Accordion disableGutters variant="outlined" slotProps={{ transition: { unmountOnExit: true } }}>
+        <AccordionSummary expandIcon={<ChevronIcon />} aria-controls="eval-projects-content" id="eval-projects-header">
+          <Typography sx={{ fontWeight: 600 }}>View individual project results</Typography>
+        </AccordionSummary>
+        <AccordionDetails id="eval-projects-content">
+          <ToggleButtonGroup
+            exclusive
+            size="small"
+            value={measure}
+            onChange={(_, v: MeasureKey | null) => v && setMeasure(v)}
+            aria-label="Measurement"
+            sx={{ mb: 2.5, flexWrap: 'wrap' }}
+          >
+            {MEASURES.map((m) => (
+              <ToggleButton key={m.key} value={m.key} sx={{ textTransform: 'none' }}>
+                {m.label}
+              </ToggleButton>
+            ))}
+          </ToggleButtonGroup>
+          <Stack spacing={2}>
+            {d.projects.map((p) => (
+              <Box key={p.id} component="article" aria-label={p.name} sx={{ pb: 2, borderBottom: '1px solid #E2E8F0', '&:last-child': { borderBottom: 0, pb: 0 } }}>
+                <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1, mb: 1 }}>
+                  <Typography component="h3" sx={{ fontWeight: 600 }}>
+                    {p.name}
+                  </Typography>
+                  {p.included ? (
+                    <OutcomeBadge outcome={compare(p.values[measure].hybrid, p.values[measure].baseline)} />
+                  ) : (
+                    <Typography variant="body2" color="text.secondary">
+                      Not included in the results
+                    </Typography>
+                  )}
+                </Stack>
+                {p.included && <StrategyBars dense label={`${p.name}: ${MEASURES.find((m) => m.key === measure)!.label}`} rows={rows(p.values[measure], measure)} />}
+              </Box>
+            ))}
+          </Stack>
+        </AccordionDetails>
+      </Accordion>
+    </Section>
+  );
+}
+
+function Conclusion({ d }: { d: Dashboard }) {
+  const better =
+    compare(d.averages.suitable.hybrid, d.averages.suitable.baseline) === 'improved' &&
+    compare(d.averages.ranking.hybrid, d.averages.ranking.baseline) === 'improved' &&
+    d.violations.count === 0;
+  return (
+    <Paper component="section" aria-label="Conclusion" elevation={0} sx={{ p: { xs: 2.5, md: 3.5 }, bgcolor: '#F0FDFA', border: `1px solid ${color('hybrid')}55` }}>
+      <Typography sx={{ fontSize: '1.15rem', fontWeight: 600 }}>
+        {better
+          ? 'Combining traditional skill matching with AI produced more suitable recommendations and better ordering while preserving mandatory skill requirements in our fictional test scenarios.'
+          : 'In our fictional test scenarios, combining traditional skill matching with AI gave mixed results; see the comparisons above for where it helped and where it did not.'}
+      </Typography>
+    </Paper>
   );
 }
