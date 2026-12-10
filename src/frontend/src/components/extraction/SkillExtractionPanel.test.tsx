@@ -571,7 +571,7 @@ describe('AI skill extraction (project)', () => {
       [`GET /api/projects/${project.id}`]: () => jsonResponse(project),
     });
     renderApp(`/projects/${project.id}/edit`);
-    expect(await screen.findByText('Extraction is disabled for held-out test projects (evaluation integrity).')).toBeInTheDocument();
+    expect(await screen.findByText('Skill extraction isn’t available for projects reserved for evaluation.')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Extract skills' })).toBeDisabled();
     expect(extractCalls(fetchMock)).toHaveLength(0);
   });

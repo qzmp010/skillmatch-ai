@@ -6,7 +6,7 @@ test('traditional and hybrid matching for a development project respect mandator
   await page.getByLabel('Project').selectOption(DEV_PORTAL.id);
   await page.getByRole('button', { name: 'Run matching' }).click();
 
-  for (const column of ['Baseline (structured)', 'Hybrid (0.60 structured + 0.40 semantic)']) {
+  for (const column of ['Traditional', 'Hybrid (60% traditional + 40% AI-powered)']) {
     const list = page.getByRole('list', { name: `Ranked candidates — ${column}` });
     await expect(list.getByRole('listitem').first()).toBeVisible({ timeout: 45_000 });
     const rows = list.locator(':scope > li');
@@ -19,7 +19,7 @@ test('traditional and hybrid matching for a development project respect mandator
   // Hybrid really ran: no fallback or unavailable notice.
   await expect(page.getByText(/Unavailable\./)).toHaveCount(0);
 
-  const first = page.getByRole('list', { name: 'Ranked candidates — Hybrid (0.60 structured + 0.40 semantic)' }).locator(':scope > li').first();
+  const first = page.getByRole('list', { name: 'Ranked candidates — Hybrid (60% traditional + 40% AI-powered)' }).locator(':scope > li').first();
   await first.getByRole('button', { name: 'Show score explanation' }).click();
   await expect(first.getByRole('table').first()).toBeVisible();
   await expectFooterNotice(page);
@@ -30,10 +30,10 @@ test('held-out projects stay locked for interactive matching', async ({ page, re
   await page.goto('/compare');
   const option = page.locator(`option[value="${HELD_OUT.id}"]`);
   await expect(option).toBeDisabled();
-  await expect(option).toContainText('held-out, locked');
+  await expect(option).toContainText('reserved for testing');
 
   await page.goto(`/compare?projectId=${HELD_OUT.id}`);
-  await expect(page.getByText(/This is a held-out test project/)).toBeVisible();
+  await expect(page.getByText('This project is reserved for evaluation and can’t be used for matching.')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Run matching' })).toBeDisabled();
 
   // The backend refuses as well, for every strategy.

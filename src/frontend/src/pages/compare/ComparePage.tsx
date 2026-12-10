@@ -17,6 +17,8 @@ import { useProject, type ProjectListItem } from '../../api/projects';
 import { MatchSummary, StrategyResultsColumn } from '../../components/matching/StrategyResultsColumn';
 import { ErrorState, LoadingState } from '../../components/QueryState';
 
+const RESERVED_PROJECT_MESSAGE = 'This project is reserved for evaluation and can’t be used for matching.';
+
 const TOP_K_CHOICES = [5, 10, 20];
 
 /** All non-archived projects, any status (matching accepts Draft, Active and Completed; only archived is refused). */
@@ -79,8 +81,8 @@ function StrategyNotes({ options }: { options: MatchOptions }) {
   const e = options.embedding;
   return (
     <Typography variant="body2" color="text.secondary">
-      Runs baseline ({options.scoringVersion}) and hybrid side by side on the same eligible pool
-      {e ? `; hybrid = ${e.structuredWeight} × structured + ${(1 - e.structuredWeight).toFixed(2)} × semantic (fixed). Embeddings: ${e.model}, ${e.templateVersion}, ${e.dimensions} dims, startup verification ${e.verificationStatus}.` : '.'}
+      Runs traditional ({options.scoringVersion}) and hybrid matching side by side on the same eligible employees
+      {e ? `; hybrid = ${e.structuredWeight} × traditional + ${(1 - e.structuredWeight).toFixed(2)} × AI-powered (fixed). Embeddings: ${e.model}, ${e.templateVersion}, ${e.dimensions} dims, startup verification ${e.verificationStatus}.` : '.'}
     </Typography>
   );
 }
@@ -90,8 +92,8 @@ function FallbackBanner({ response }: { response: MatchResponse }) {
   const categories = [...new Set(failures.map((f) => f.category))].join(', ');
   return (
     <Alert severity="warning" role="alert">
-      <strong>Semantic and hybrid rankings are unavailable for this run.</strong> {failures.length} embedding(s) could not be completed
-      {categories ? ` (${categories})` : ''}. Only the structured baseline is shown; it is not presented as a hybrid result. Baseline matching does not
+      <strong>AI-powered and hybrid rankings are unavailable for this run.</strong> {failures.length} embedding(s) could not be completed
+      {categories ? ` (${categories})` : ''}. Only traditional matching results are shown; they are not presented as hybrid results. Traditional matching does not
       need Ollama.
     </Alert>
   );
@@ -176,15 +178,14 @@ export function ComparePage() {
           Compare matches
         </Typography>
         <Typography color="text.secondary">
-          Compare the deterministic structured baseline with hybrid semantic ranking for one project. Advisory only, fictional data.
+          Compare traditional and hybrid matching for one project.
         </Typography>
       </div>
 
       {options.isError && <ErrorState title="Could not load matching options." error={options.error} onRetry={() => void options.refetch()} />}
       {guardInvalid && (
         <Alert severity="error">
-          Matching is unavailable: the held-out evaluation guard configuration is invalid, so all matching is refused (fail closed). Check the API
-          log.
+          Matching is unavailable: the list of projects reserved for testing could not be loaded, so all matching is refused. Check the API log.
         </Alert>
       )}
       {projects.isError && <ErrorState title="Could not load projects." error={projects.error} onRetry={() => void projects.refetch()} />}
@@ -199,12 +200,12 @@ export function ComparePage() {
             slotProps={{ select: { native: true }, inputLabel: { shrink: true } }}
             sx={{ minWidth: { md: 360 }, width: { xs: '100%', md: 'auto' } }}
             disabled={projects.isPending}
-            helperText={locked.size > 0 ? 'Held-out test projects are locked for interactive ranking (evaluation integrity).' : undefined}
+            helperText={locked.size > 0 ? 'Projects reserved for testing can’t be used for matching.' : undefined}
           >
             <option value="">{projects.isPending ? 'Loading projects…' : 'Select a project'}</option>
             {(projects.data ?? []).map((p) => (
               <option key={p.id} value={p.id} disabled={locked.has(p.id)}>
-                {p.name} ({p.status}){locked.has(p.id) ? ' — held-out, locked' : ''}
+                {p.name} ({p.status}){locked.has(p.id) ? ' — reserved for testing' : ''}
               </option>
             ))}
           </TextField>
@@ -239,12 +240,12 @@ export function ComparePage() {
         <FormControlLabel
           sx={{ mt: 1 }}
           control={<Switch checked={showSemantic} onChange={(e) => setShowSemantic(e.target.checked)} />}
-          label="Show semantic-only diagnostic column"
+          label="Show AI-powered matching column"
         />
       </Paper>
 
       {projectId && !selectedLocked && <RequirementsSummary projectId={projectId} />}
-      {selectedLocked && <Alert severity="info">This is a held-out test project. Interactive ranking is locked until the evaluation freeze.</Alert>}
+      {selectedLocked && <Alert severity="info">{RESERVED_PROJECT_MESSAGE}</Alert>}
 
       {state.status === 'idle' && projectId && !selectedLocked && (
         <Typography color="text.secondary">Select “Run matching” to rank candidates. Nothing runs automatically.</Typography>
@@ -254,7 +255,7 @@ export function ComparePage() {
       )}
       {state.status === 'error' &&
         (state.error instanceof ApiError && state.error.status === 409 ? (
-          <Alert severity="info">{errorMessage(state.error)}</Alert>
+          <Alert severity="info">{state.error.code === 'heldOutProjectLocked' ? RESERVED_PROJECT_MESSAGE : errorMessage(state.error)}</Alert>
         ) : (
           <ErrorState title="Matching failed." error={state.error} onRetry={() => run(state.request)} />
         ))}

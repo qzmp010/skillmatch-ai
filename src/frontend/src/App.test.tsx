@@ -4,17 +4,17 @@ import { renderApp } from './test/renderApp';
 import { healthFixture, jsonResponse } from './test/healthFixtures';
 import { mockApi, page } from './test/apiMock';
 
-const NOTICE = 'Synthetic demo — advisory recommendations only. Fictional data; no hiring, staffing or other personnel decisions.';
+const NOTICE = 'SkillMatch AI — Demonstration using fictional employee and project data.';
 
 describe('App shell', () => {
-  it('shows the synthetic/advisory notice once, in the shared footer and not in the header', async () => {
+  it('shows the fictional-data notice once, in the shared footer and not in the header', async () => {
     mockApi({ 'GET /api/employees': () => jsonResponse(page([])), 'GET /api/health': () => jsonResponse(healthFixture()) });
     renderApp('/employees');
 
     const footer = await screen.findByRole('contentinfo');
     expect(footer).toHaveTextContent(NOTICE);
     expect(screen.getAllByText(NOTICE)).toHaveLength(1);
-    expect(within(screen.getByRole('banner')).queryByText(/Synthetic demo/)).not.toBeInTheDocument();
+    expect(within(screen.getByRole('banner')).queryByText(/Demonstration using fictional/)).not.toBeInTheDocument();
     expect(screen.queryByRole('note')).not.toBeInTheDocument();
     // Navigation is the first element of the application shell.
     expect(screen.getByRole('banner').parentElement?.firstElementChild).toBe(screen.getByRole('banner'));

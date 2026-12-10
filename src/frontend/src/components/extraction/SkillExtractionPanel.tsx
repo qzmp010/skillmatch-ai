@@ -167,7 +167,7 @@ export function SkillExtractionPanel({ type, sourceText, sourceLabel, maxLength,
   const failureUsage = problem?.['usage'] as ExtractionUsage | undefined;
 
   let unavailableReason: string | null = null;
-  if (locked) unavailableReason = 'Extraction is disabled for held-out test projects (evaluation integrity).';
+  if (locked) unavailableReason = 'Skill extraction isn’t available for projects reserved for evaluation.';
   else if (status.isError) unavailableReason = 'AI extraction status could not be loaded. Add skills manually.';
   else if (status.data && !status.data.configured) unavailableReason = 'AI extraction is not configured on the server. Add skills manually.';
 

@@ -7,9 +7,9 @@ import type { GateCounts, MatchResponse, MatchResult } from '../../api/matches';
 import { MatchResultRow, type RowStrategy } from './MatchResultRow';
 
 const strategyLabels: Record<RowStrategy, string> = {
-  baseline: 'Baseline (structured)',
-  hybrid: 'Hybrid (0.60 structured + 0.40 semantic)',
-  semantic: 'Semantic only (diagnostic)',
+  baseline: 'Traditional',
+  hybrid: 'Hybrid (60% traditional + 40% AI-powered)',
+  semantic: 'AI-powered',
 };
 
 function GateSummary({ gates }: { gates: GateCounts }) {
@@ -45,14 +45,14 @@ export function MatchSummary({ response }: { response: MatchResponse }) {
           <GateSummary gates={response.excludedByGate} />
           <Typography variant="caption" color="text.secondary">
             One employee can fail several gates, so the gate counts can add up to more than the excluded total. Archived employees are not part of
-            the pool. Every strategy ranks this same eligible pool.
+            the pool. All approaches rank the same eligible employees.
           </Typography>
         </>
       )}
       <Typography variant="body2" color="text.secondary">
         {config.scoringVersion} · {config.eligibilityVersion} · weights {config.weights.required} / {config.weights.preferred} /{' '}
         {config.weights.experience} · experience target {config.targetYears} years
-        {config.structuredWeight !== null && ` · hybrid structured weight ${config.structuredWeight} (fixed)`} · top {config.k}
+        {config.structuredWeight !== null && ` · hybrid traditional weight ${config.structuredWeight} (fixed)`} · top {config.k}
       </Typography>
       {embedding && (
         <Typography variant="body2" color="text.secondary">
@@ -97,7 +97,7 @@ export function StrategyResultsColumn({ strategy, status, warnings, results, con
       </Typography>
       {status === 'unavailable' ? (
         <Alert severity="error">
-          <strong>Unavailable.</strong> {warnings.join(' ')} No {strategy} ranking is shown, and baseline results are not substituted.
+          <strong>Unavailable.</strong> {warnings.join(' ')} No ranking is shown for this approach, and traditional results are not substituted.
         </Alert>
       ) : status === 'noEligibleCandidates' ? (
         <Alert severity="info">

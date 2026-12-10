@@ -3,7 +3,7 @@ import { expect, type Page } from '@playwright/test';
 // Shared helpers for the browser smoke tests. Records referenced here come from the canonical synthetic-v1 dataset seeded into
 // the disposable skillmatch_e2e database by scripts/e2e-db-reset.sh.
 
-export const NOTICE = 'Synthetic demo — advisory recommendations only. Fictional data; no hiring, staffing or other personnel decisions.';
+export const NOTICE = 'SkillMatch AI — Demonstration using fictional employee and project data.';
 
 export const ROWAN = { id: '6d790258-be60-88df-8af0-fead8f523fa2', name: 'Rowan Ashgrove' }; // emp-001
 export const DEV_PORTAL = { id: '52059830-daf8-8cd5-972f-c6bfea32a248', name: 'Internal Developer Portal Refresh', required: ['React', 'TypeScript'] }; // prj-dev-01
@@ -24,7 +24,7 @@ export async function expectFooterNotice(page: Page) {
   const footer = page.getByRole('contentinfo');
   await expect(footer).toContainText(NOTICE);
   await expect(page.getByText(NOTICE)).toHaveCount(1);
-  await expect(page.getByRole('banner')).not.toContainText('Synthetic demo');
+  await expect(page.getByRole('banner')).not.toContainText('Demonstration using fictional');
 }
 
 /** No horizontal page overflow, and the footer starts below the page content (never overlapping it). */

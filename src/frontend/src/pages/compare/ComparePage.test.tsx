@@ -168,7 +168,7 @@ async function chooseProject(name: RegExp) {
 }
 
 const region = (name: string) => screen.getByRole('region', { name });
-const hybridRegion = 'Hybrid (0.60 structured + 0.40 semantic) results';
+const hybridRegion = 'Hybrid (60% traditional + 40% AI-powered) results';
 
 describe('Compare Matches (baseline vs hybrid)', () => {
   it('runs one compare request on explicit action and shows baseline and hybrid side by side', async () => {
@@ -180,42 +180,42 @@ describe('Compare Matches (baseline vs hybrid)', () => {
     expect(matchCalls(fetchMock)).toHaveLength(0);
 
     await userEvent.click(screen.getByRole('button', { name: 'Run matching' }));
-    const baseline = await screen.findByRole('region', { name: 'Baseline (structured) results' });
+    const baseline = await screen.findByRole('region', { name: 'Traditional results' });
     const hybrid = region(hybridRegion);
     expect(JSON.parse(String(matchCalls(fetchMock)[0]?.[1]?.body))).toEqual({ projectId: devId, strategy: 'compare', topK: 5 });
 
     expect(within(baseline).getByRole('link', { name: 'Avery Example' })).toHaveAttribute('href', `/employees/${avery}`);
-    expect(within(baseline).getByText('Compatibility 72.5 / 100')).toBeInTheDocument();
+    expect(within(baseline).getByText('Compatibility score 72.5 / 100')).toBeInTheDocument();
     expect(within(baseline).getByText('Tied (2)')).toBeInTheDocument();
-    expect(within(hybrid).getByText('Hybrid 75.5 / 100')).toBeInTheDocument();
-    expect(within(hybrid).getByText('▲ 1 vs baseline')).toBeInTheDocument();
+    expect(within(hybrid).getByText('Hybrid score 75.5 / 100')).toBeInTheDocument();
+    expect(within(hybrid).getByText('▲ 1 vs traditional')).toBeInTheDocument();
     // Casey is not in the displayed baseline list: the actual full-pool rank is shown and labeled, never invented.
-    expect(within(hybrid).getByText('Baseline rank 8 of 13 (outside top 5)')).toBeInTheDocument();
+    expect(within(hybrid).getByText('Traditional rank 8 of 13 (outside top 5)')).toBeInTheDocument();
     expect(within(hybrid).getAllByText('Missing preferred: Apache Kafka').length).toBeGreaterThan(0);
 
     const summary = region('Matching summary');
     expect(within(summary).getByText(/eligible of 4 active employees/)).toHaveTextContent('13 eligible of 4 active employees · 2 excluded by hard gates');
     expect(within(summary).getByText(/can add up to more than the excluded total/)).toBeInTheDocument();
     expect(within(summary).getByText(/generated 0 · reused 14/)).toBeInTheDocument();
-    expect(within(summary).getByText(/hybrid structured weight 0.6 \(fixed\)/)).toBeInTheDocument();
-    expect(screen.getByRole('contentinfo')).toHaveTextContent('Synthetic demo — advisory recommendations only.');
-    expect(screen.queryByRole('region', { name: 'Semantic only (diagnostic) results' })).not.toBeInTheDocument();
+    expect(within(summary).getByText(/hybrid traditional weight 0.6 \(fixed\)/)).toBeInTheDocument();
+    expect(screen.getByRole('contentinfo')).toHaveTextContent('SkillMatch AI — Demonstration using fictional employee and project data.');
+    expect(screen.queryByRole('region', { name: 'AI-powered results' })).not.toBeInTheDocument();
 
     await userEvent.click(within(hybrid).getAllByRole('button', { name: 'Show score explanation' })[0]!);
     const hybridTable = await within(hybrid).findByRole('table', { name: 'Hybrid breakdown for Avery Example' });
     expect(within(hybridTable).getByText('Hybrid (not a probability)')).toBeInTheDocument();
     expect(within(hybridTable).getByText('43.50')).toBeInTheDocument();
     expect(within(hybridTable).getByText('32.00')).toBeInTheDocument();
-    expect(within(hybrid).getByRole('table', { name: 'Score breakdown for Avery Example' })).toHaveTextContent('Structured baseline B');
+    expect(within(hybrid).getByRole('table', { name: 'Score breakdown for Avery Example' })).toHaveTextContent('Traditional compatibility B');
   });
 
-  it('shows the semantic diagnostic column only when toggled', async () => {
+  it('shows the AI-powered column only when toggled', async () => {
     baseRoutes({ 'POST /api/matches': () => jsonResponse(response(devId)) });
     renderApp(`/compare?projectId=${devId}`);
-    await userEvent.click(await screen.findByLabelText('Show semantic-only diagnostic column'));
+    await userEvent.click(await screen.findByLabelText('Show AI-powered matching column'));
     await userEvent.click(screen.getByRole('button', { name: 'Run matching' }));
-    const semantic = await screen.findByRole('region', { name: 'Semantic only (diagnostic) results' });
-    expect(within(semantic).getByText('Semantic 80.0 / 100')).toBeInTheDocument();
+    const semantic = await screen.findByRole('region', { name: 'AI-powered results' });
+    expect(within(semantic).getByText('AI-powered score 80.0 / 100')).toBeInTheDocument();
   });
 
   it('shows a truthful fallback: baseline column only, hybrid and semantic unavailable', async () => {
@@ -242,12 +242,12 @@ describe('Compare Matches (baseline vs hybrid)', () => {
     });
     renderApp(`/compare?projectId=${devId}`);
     await userEvent.click(await screen.findByRole('button', { name: 'Run matching' }));
-    const banner = await screen.findByText(/Semantic and hybrid rankings are unavailable for this run\./);
+    const banner = await screen.findByText(/AI-powered and hybrid rankings are unavailable for this run\./);
     expect(banner.closest('[role="alert"]')).toHaveTextContent('2 embedding(s) could not be completed (ProviderUnavailable)');
     const hybrid = region(hybridRegion);
-    expect(within(hybrid).getByText(/baseline results are not substituted/)).toBeInTheDocument();
+    expect(within(hybrid).getByText(/traditional results are not substituted/)).toBeInTheDocument();
     expect(within(hybrid).queryByRole('link')).not.toBeInTheDocument();
-    expect(within(region('Baseline (structured) results')).getByRole('link', { name: 'Avery Example' })).toBeInTheDocument();
+    expect(within(region('Traditional results')).getByRole('link', { name: 'Avery Example' })).toBeInTheDocument();
   });
 
   it('shows the no-eligible-candidates state with gate counts', async () => {
@@ -292,15 +292,15 @@ describe('Compare Matches (baseline vs hybrid)', () => {
     });
     renderApp('/compare');
     const select = await screen.findByLabelText('Project');
-    expect(await within(select).findByRole('option', { name: /Held Out \(Active\) — held-out, locked/ })).toBeDisabled();
+    expect(await within(select).findByRole('option', { name: /Held Out \(Active\) — reserved for testing/ })).toBeDisabled();
 
     await chooseProject(/Other Dev/);
     await userEvent.click(screen.getByRole('button', { name: 'Run matching' }));
-    expect(await screen.findByText(/held-out test project/)).toBeInTheDocument();
+    expect(await screen.findByText('This project is reserved for evaluation and can’t be used for matching.')).toBeInTheDocument();
     expect(matchCalls(fetchMock)).toHaveLength(1);
 
     renderApp(`/compare?projectId=${lockedId}`);
-    expect(await screen.findByText(/Interactive ranking is locked until the evaluation freeze/)).toBeInTheDocument();
+    expect(await screen.findByText('This project is reserved for evaluation and can’t be used for matching.')).toBeInTheDocument();
   });
 
   it('offers every non-archived project status in the selector, like the API', async () => {
@@ -321,7 +321,7 @@ describe('Compare Matches (baseline vs hybrid)', () => {
   it('refuses to run when the guard configuration is invalid', async () => {
     baseRoutes({}, options({ status: 'invalid', error: 'split file not found', lockedProjectIds: [] }));
     renderApp(`/compare?projectId=${devId}`);
-    expect(await screen.findByText(/held-out evaluation guard configuration is invalid/)).toBeInTheDocument();
+    expect(await screen.findByText(/list of projects reserved for testing could not be loaded/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Run matching' })).toBeDisabled();
   });
 

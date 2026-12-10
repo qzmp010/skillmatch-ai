@@ -4,11 +4,11 @@ import SvgIcon from '@mui/material/SvgIcon';
 import Typography from '@mui/material/Typography';
 import { brand } from '../theme';
 
-/** The exact application-wide disclaimer (UI_SPEC, SECURITY). Shown once, in the shared footer. */
-export const SYNTHETIC_NOTICE = 'Synthetic demo — advisory recommendations only. Fictional data; no hiring, staffing or other personnel decisions.';
+/** The application-wide footer notice (UI_SPEC). Shown once, in the shared footer. */
+export const SYNTHETIC_NOTICE = 'SkillMatch AI — Demonstration using fictional employee and project data.';
 
 /**
- * Shared footer with the synthetic-data and advisory-use notice (D96). It is part of the page flow (never a fixed overlay):
+ * Shared footer with the fictional-data notice (D96). It is part of the page flow (never a fixed overlay):
  * at the bottom of the viewport on short pages and after the content on long pages.
  */
 export function AppFooter() {

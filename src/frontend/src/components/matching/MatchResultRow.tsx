@@ -24,7 +24,7 @@ const formatCosine = (value: number) => value.toFixed(3);
 
 export type RowStrategy = 'baseline' | 'hybrid' | 'semantic';
 
-const scoreLabel: Record<RowStrategy, string> = { baseline: 'Compatibility', hybrid: 'Hybrid', semantic: 'Semantic' };
+const scoreLabel: Record<RowStrategy, string> = { baseline: 'Compatibility score', hybrid: 'Hybrid score', semantic: 'AI-powered score' };
 
 interface MatchResultRowProps {
   result: MatchResult;
@@ -42,12 +42,12 @@ function RankChange({ result, baselineDisplayed, topK }: { result: MatchResult; 
       <Chip
         size="small"
         variant="outlined"
-        label={`Baseline rank ${result.ranks.baseline} of ${result.ranks.poolSize} (outside top ${topK})`}
+        label={`Traditional rank ${result.ranks.baseline} of ${result.ranks.poolSize} (outside top ${topK})`}
       />
     );
   }
   const delta = shown - result.rank;
-  const label = delta > 0 ? `▲ ${delta} vs baseline` : delta < 0 ? `▼ ${-delta} vs baseline` : 'Same rank as baseline';
+  const label = delta > 0 ? `▲ ${delta} vs traditional` : delta < 0 ? `▼ ${-delta} vs traditional` : 'Same rank as traditional';
   return <Chip size="small" variant="outlined" color={delta > 0 ? 'success' : 'default'} label={label} />;
 }
 
@@ -117,7 +117,7 @@ export function MatchResultRow({ result, config, strategy = 'baseline', baseline
               <TableBody>
                 {result.hybrid && (
                   <TableRow>
-                    <TableCell>Structured baseline (B)</TableCell>
+                    <TableCell>Traditional compatibility (B)</TableCell>
                     <TableCell align="right">{formatScore(result.structuredScore)}</TableCell>
                     <TableCell align="right">{result.hybrid.structuredWeight}</TableCell>
                     <TableCell align="right">{formatPoints(result.hybrid.structuredPoints)}</TableCell>
@@ -125,7 +125,7 @@ export function MatchResultRow({ result, config, strategy = 'baseline', baseline
                 )}
                 {result.semantic && (
                   <TableRow>
-                    <TableCell>Semantic similarity (S); cosine {formatCosine(result.semantic.cosineSimilarity)}</TableCell>
+                    <TableCell>AI-powered similarity (S); cosine {formatCosine(result.semantic.cosineSimilarity)}</TableCell>
                     <TableCell align="right">{formatScore(result.semantic.points)}</TableCell>
                     <TableCell align="right">{result.hybrid ? result.hybrid.semanticWeight : '—'}</TableCell>
                     <TableCell align="right">{result.hybrid ? formatPoints(result.hybrid.semanticPoints) : '—'}</TableCell>
@@ -181,7 +181,7 @@ export function MatchResultRow({ result, config, strategy = 'baseline', baseline
                 <TableCell align="right">{formatPoints(c.contributions.experience)}</TableCell>
               </TableRow>
               <TableRow>
-                <TableCell sx={{ fontWeight: 600 }}>{strategy === 'baseline' ? 'Compatibility (not a probability)' : 'Structured baseline B (not a probability)'}</TableCell>
+                <TableCell sx={{ fontWeight: 600 }}>{strategy === 'baseline' ? 'Compatibility score (not a probability)' : 'Traditional compatibility B (not a probability)'}</TableCell>
                 <TableCell />
                 <TableCell />
                 <TableCell align="right" sx={{ fontWeight: 600 }}>

@@ -16,7 +16,7 @@ const pages: { name: string; path: string; ready: (page: Page) => Promise<void> 
     path: `/compare?projectId=${DEV_PORTAL.id}`,
     ready: async (p) => {
       await p.getByRole('button', { name: 'Run matching' }).click();
-      await expect(p.getByRole('list', { name: 'Ranked candidates — Hybrid (0.60 structured + 0.40 semantic)' }).getByRole('listitem').first()).toBeVisible({ timeout: 45_000 });
+      await expect(p.getByRole('list', { name: 'Ranked candidates — Hybrid (60% traditional + 40% AI-powered)' }).getByRole('listitem').first()).toBeVisible({ timeout: 45_000 });
     },
   },
   { name: 'evaluation', path: '/evaluation', ready: (p) => expect(p.getByRole('region', { name: 'Key results' })).toBeVisible() },
