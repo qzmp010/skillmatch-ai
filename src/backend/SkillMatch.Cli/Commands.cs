@@ -39,6 +39,16 @@ public static class Commands
           labels export-comparison [--out F]
                                           Post-review comparison CSV (proposed vs owner grades).
 
+        Evaluation (SM-06; isolated database skillmatch_eval, derived from ConnectionStrings:SkillMatch):
+          evaluate db prepare             Migrate and seed skillmatch_eval (refuses a divergent database; never repairs),
+                                          verify it strictly, and prepare employee + development-project vectors.
+          evaluate db verify              Strict database verification, vector status and label coverage counts.
+          evaluate freeze --commit <sha>  Write data/evaluation/v1/freeze-manifest.json at the clean committed
+                                          implementation (commit it alone afterwards). Separate owner approval.
+          evaluate run --split dev        Development smoke run (unlabeled; artifacts/evaluation/dev/, gitignored).
+          evaluate run --split test --confirm-held-out-evaluation [--reproduce <run-id>]
+                                          Freeze-gated held-out evaluation. Separate owner approval.
+
         Global: --repo <path> (repository root; default: search upward for SkillMatch.slnx)
         """;
 
@@ -60,8 +70,25 @@ public static class Commands
             "labels export-review" => ExportReview(options, output),
             "labels import-review" => ImportReview(options, output, error),
             "labels export-comparison" => ExportComparison(options, output),
+            "evaluate db prepare" => await EvaluateCommands.PrepareAsync(options, output, error),
+            "evaluate db verify" => await EvaluateCommands.VerifyAsync(options, output, error),
+            "evaluate freeze" => await EvaluateCommands.FreezeAsync(options, output, error),
+            "evaluate run" => await EvaluateCommands.RunAsync(options, output, error),
             _ => throw new CliUsageException($"Unknown command '{command}'."),
         };
+    }
+
+    /// <summary>Ordinary commands never operate on the isolated evaluation database (D87); use `evaluate ...`.</summary>
+    private static void RejectEvaluationDatabase(string connectionString)
+    {
+        try
+        {
+            SkillMatch.Infrastructure.Evaluation.EvaluationDatabaseGuard.RejectForOrdinaryUse(connectionString);
+        }
+        catch (SkillMatch.Infrastructure.Evaluation.EvaluationSafetyException ex)
+        {
+            throw new CliUsageException(ex.Message);
+        }
     }
 
     private static int Print(TextWriter w, string text, int code)
@@ -82,6 +109,7 @@ public static class Commands
             throw new CliUsageException("ConnectionStrings:SkillMatch is not configured (dotnet user-secrets; see README).");
         }
 
+        RejectEvaluationDatabase(connectionString);
         var services = new ServiceCollection();
         services.AddSkillMatchPersistence(connectionString);
         return services.BuildServiceProvider();
@@ -101,6 +129,7 @@ public static class Commands
             throw new CliUsageException("ConnectionStrings:SkillMatch is not configured (dotnet user-secrets; see README).");
         }
 
+        RejectEvaluationDatabase(connectionString);
         var services = new ServiceCollection();
         services.AddLogging();
         services.AddSingleton<IHostEnvironment>(new HostingEnvironment { ContentRootPath = paths.Root, EnvironmentName = "Cli", ApplicationName = "skillmatch" });

@@ -6,7 +6,13 @@ namespace SkillMatch.Core.Dataset;
 /// <summary>Structural and content validation of the synthetic dataset. Returns human-readable problems.</summary>
 public static class DatasetValidator
 {
-    public static IReadOnlyList<string> Validate(SyntheticDataset dataset, int currentYear)
+    public static IReadOnlyList<string> Validate(SyntheticDataset dataset, int currentYear) => Validate(dataset, currentYear, requireCanonicalSize: true);
+
+    /// <summary>
+    /// <paramref name="requireCanonicalSize"/> = false skips only the 80-employee/15-project size rule. It exists for
+    /// independent SM-06 integration fixtures (D87); the seed command and the evaluation always require the canonical size.
+    /// </summary>
+    internal static IReadOnlyList<string> Validate(SyntheticDataset dataset, int currentYear, bool requireCanonicalSize)
     {
         ArgumentNullException.ThrowIfNull(dataset);
         var problems = new List<string>();
@@ -16,12 +22,12 @@ public static class DatasetValidator
             problems.Add($"All dataset files must declare datasetVersion '{SyntheticDataset.CurrentVersion}'.");
         }
 
-        if (dataset.Employees.Count != SyntheticDataset.ExpectedEmployees)
+        if (requireCanonicalSize && dataset.Employees.Count != SyntheticDataset.ExpectedEmployees)
         {
             problems.Add($"Expected {SyntheticDataset.ExpectedEmployees} employees, found {dataset.Employees.Count}.");
         }
 
-        if (dataset.Projects.Count != SyntheticDataset.ExpectedProjects)
+        if (requireCanonicalSize && dataset.Projects.Count != SyntheticDataset.ExpectedProjects)
         {
             problems.Add($"Expected {SyntheticDataset.ExpectedProjects} projects, found {dataset.Projects.Count}.");
         }

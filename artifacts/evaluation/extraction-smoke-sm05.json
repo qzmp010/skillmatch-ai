@@ -1,0 +1,15 @@
+{
+  "source": "docs/PROGRESS.md, SM-05 live Anthropic verification and retry (2026-12-09)",
+  "model": "claude-haiku-5-5",
+  "agentRequests": 4,
+  "successfulRequests": 3,
+  "failedRequests": 1,
+  "knownEstimatedUsd": 0.000680,
+  "unknownCostNote": "The first, rate-limited request (HTTP 429) reported no usage; its cost is unknown and is not assumed to be zero. Owner browser-verification requests were not recorded by the agent and are not included.",
+  "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "pricingAsOf": "2026-12-08",
+  "notes": [
+    "Estimates from reported tokens and dated standard prices; not Anthropic billing.",
+    "Separate from the ranking experiment, which makes no Claude calls."
+  ]
+}

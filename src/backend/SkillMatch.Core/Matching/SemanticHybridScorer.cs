@@ -73,6 +73,17 @@ public static class SemanticHybridScorer
             .ToList();
     }
 
+    /// <summary>
+    /// The exact hybrid comparison value H = 3/5·B + 2/5·S (B exact, S converted losslessly from its double). Ordering and
+    /// tie grouping use this value; the SM-06 evaluation runner reuses it to rebuild hybrid tie groups (D86, O4).
+    /// </summary>
+    public static ExactRational ExactHybrid(BaselineResult baseline, SemanticResult semantic)
+    {
+        ArgumentNullException.ThrowIfNull(baseline);
+        ArgumentNullException.ThrowIfNull(semantic);
+        return (StructuredFraction * baseline.ExactScore) + (SemanticFraction * ExactRational.FromDouble(semantic.Score));
+    }
+
     public static IReadOnlyList<HybridResult> RankHybrid(BaselineRanking baseline, IReadOnlyList<SemanticResult> semantic)
     {
         ArgumentNullException.ThrowIfNull(baseline);
@@ -88,7 +99,7 @@ public static class SemanticHybridScorer
             var s = semanticById[b.EmployeeId];
             var structured = StructuredFraction * b.ExactScore;
             var semanticPart = SemanticFraction * ExactRational.FromDouble(s.Score);
-            return (Baseline: b, Semantic: s, Structured: structured, SemanticPart: semanticPart, Hybrid: structured + semanticPart);
+            return (Baseline: b, Semantic: s, Structured: structured, SemanticPart: semanticPart, Hybrid: ExactHybrid(b, s));
         }).ToList();
 
         var ties = scored.GroupBy(x => x.Hybrid).ToDictionary(g => g.Key, g => g.Count());

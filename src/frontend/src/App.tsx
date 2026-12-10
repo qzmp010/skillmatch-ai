@@ -4,6 +4,7 @@ import { ComparePage } from './pages/compare/ComparePage';
 import { EmployeeDetailPage } from './pages/employees/EmployeeDetailPage';
 import { EmployeeFormPage } from './pages/employees/EmployeeFormPage';
 import { EmployeeListPage } from './pages/employees/EmployeeListPage';
+import { EvaluationPage } from './pages/evaluation/EvaluationPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
 import { ProjectDetailPage } from './pages/projects/ProjectDetailPage';
 import { ProjectFormPage } from './pages/projects/ProjectFormPage';
@@ -24,7 +25,7 @@ export function App() {
         <Route path="projects/:id" element={<ProjectDetailPage />} />
         <Route path="projects/:id/edit" element={<ProjectFormPage />} />
         <Route path="compare" element={<ComparePage />} />
-        <Route path="evaluation" element={<PlaceholderPage title="Evaluation" milestone="SM-06" />} />
+        <Route path="evaluation" element={<EvaluationPage />} />
         <Route path="status" element={<StatusPage />} />
         <Route path="*" element={<PlaceholderPage title="Page not found" milestone="no milestone" />} />
       </Route>

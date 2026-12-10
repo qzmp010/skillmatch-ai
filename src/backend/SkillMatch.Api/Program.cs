@@ -1,4 +1,5 @@
 using SkillMatch.Api.Endpoints;
+using SkillMatch.Infrastructure.Evaluation;
 using SkillMatch.Infrastructure.Extraction;
 using SkillMatch.Infrastructure.Health;
 using SkillMatch.Infrastructure.Matching;
@@ -14,6 +15,9 @@ if (string.IsNullOrWhiteSpace(connectionString))
         "ConnectionStrings:SkillMatch is not configured. Set it with dotnet user-secrets (see README).");
 }
 
+// The isolated evaluation database (SM-06, D87) is never the application's ordinary database.
+EvaluationDatabaseGuard.RejectForOrdinaryUse(connectionString);
+
 // Bounded request bodies (SECURITY): the largest valid payload is far below this.
 builder.WebHost.ConfigureKestrel(options => options.Limits.MaxRequestBodySize = 1_000_000);
 builder.Services.AddProblemDetails();
@@ -25,6 +29,11 @@ builder.Services.AddSkillMatchHealth(builder.Configuration);
 builder.Services.AddSkillMatchMatching(builder.Configuration);
 // Claude skill extraction (SM-05): suggestion-only; a missing API key never prevents startup.
 builder.Services.AddSkillMatchExtraction();
+// Read-only evaluation results (SM-06): artifacts/evaluation under the repository root. Evaluation:ResultsRoot (optional,
+// trusted backend configuration; must be an existing absolute directory, D92) only relocates the folder that is read; the
+// runner, freeze and held-out evaluation path are not registered here.
+var resultsRoot = builder.Configuration["Evaluation:ResultsRoot"] is { Length: > 0 } configuredRoot ? configuredRoot : FindRepositoryRoot(builder.Environment.ContentRootPath);
+builder.Services.AddSingleton(new EvaluationResultsReader(resultsRoot));
 
 var app = builder.Build();
 
@@ -47,9 +56,26 @@ app.MapGroup("/api")
     .MapSkillEndpoints()
     .MapMatchEndpoints()
     .MapEmbeddingEndpoints()
-    .MapExtractionEndpoints();
+    .MapExtractionEndpoints()
+    .MapEvaluationEndpoints();
 
 app.Run();
+
+static string FindRepositoryRoot(string start)
+{
+    foreach (var origin in new[] { start, AppContext.BaseDirectory })
+    {
+        for (var dir = new DirectoryInfo(origin); dir is not null; dir = dir.Parent)
+        {
+            if (File.Exists(Path.Combine(dir.FullName, "SkillMatch.slnx")))
+            {
+                return dir.FullName;
+            }
+        }
+    }
+
+    return start;
+}
 
 /// <summary>Entry point marker for WebApplicationFactory in integration tests.</summary>
 public partial class Program;
