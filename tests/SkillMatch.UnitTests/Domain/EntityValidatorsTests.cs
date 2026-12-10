@@ -158,4 +158,26 @@ public sealed class EntityValidatorsTests
         Assert.True(EntityValidators.ValidateAlias(new SkillAliasInput(null)).Has("alias"));
         Assert.True(EntityValidators.ValidateSkill(new SkillInput("Rust", "Programming language")).IsValid);
     }
+
+    [Theory]
+    [InlineData(null, false)]
+    [InlineData("  ", false)]
+    [InlineData("Built Java services.", true)]
+    [InlineData("built   Java\n services.", false)] // case-sensitive
+    [InlineData("Built  Java\n services.", true)] // whitespace-normalized
+    [InlineData("Built Java services for years.", false)] // not in the current text
+    public void Ai_confirmed_evidence_must_be_present_in_the_current_experience_text(string? evidence, bool valid)
+    {
+        var skills = new[] { new EmployeeSkillInput(SkillA, null, null, evidence, SkillSource.AiConfirmed) };
+        var errors = EntityValidators.ValidateEmployee(Employee(experience: "Fixture. Built Java services. Ran clusters.", skills: skills), Year);
+        Assert.Equal(valid, errors.IsValid);
+        Assert.Equal(!valid, errors.Has("skills[0].evidence"));
+    }
+
+    [Fact]
+    public void Manual_evidence_is_free_text_and_not_checked_against_the_experience_text()
+    {
+        var skills = new[] { new EmployeeSkillInput(SkillA, null, null, "Any note.", SkillSource.Manual) };
+        Assert.True(EntityValidators.ValidateEmployee(Employee(skills: skills), Year).IsValid);
+    }
 }

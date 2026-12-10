@@ -10,6 +10,8 @@ import { errorMessage } from '../api/client';
 import type { Employee, EmployeeInput } from '../api/employees';
 import { availabilityValues, limits, type Availability } from '../api/limits';
 import { CertificationRowsEditor, type CertificationRow } from './CertificationRowsEditor';
+import { isEvidenceInSource } from './extraction/evidence';
+import { SkillExtractionPanel } from './extraction/SkillExtractionPanel';
 import { EmployeeSkillsEditor, type EmployeeSkillRow } from './EmployeeSkillsEditor';
 import { fieldErrorsOf, first, optionalNumber } from './formUtils';
 import { TextFieldWithCounter } from './TextFieldWithCounter';
@@ -99,8 +101,15 @@ export function EmployeeForm({ initial, submitLabel, saving, error, onSubmit, on
     values.displayName.length > limits.displayName ||
     values.title.length > limits.title;
 
+  // AI-confirmed rows (saved or not) whose evidence is no longer in the current experience text cannot be saved as
+  // AI-confirmed (D83; the server enforces the same rule and also checks that the evidence names the skill).
+  const staleIds = new Set(values.skills.filter((s) => s.source === 'ai_confirmed' && !isEvidenceInSource(s.evidence, values.experienceText)).map((s) => s.skillId));
+
   const submit = (event: FormEvent) => {
     event.preventDefault();
+    if (staleIds.size > 0) {
+      return;
+    }
     onSubmit(valuesToInput(values));
   };
 
@@ -154,11 +163,32 @@ export function EmployeeForm({ initial, submitLabel, saving, error, onSubmit, on
           </Stack>
         </Paper>
 
+        <SkillExtractionPanel
+          type="employee"
+          sourceText={values.experienceText}
+          sourceLabel="Experience (free text)"
+          maxLength={limits.experienceText}
+          // A stale AI-confirmed row can receive fresh evidence from a new extraction; any other existing row is kept as is.
+          existing={values.skills.filter((s) => !staleIds.has(s.skillId)).map((s) => ({ skillId: s.skillId }))}
+          onAccept={(a) =>
+            setValues((v) => {
+              const current = v.skills.find((s) => s.skillId === a.skillId);
+              if (current === undefined) {
+                return { ...v, skills: [...v.skills, { skillId: a.skillId, skillName: a.skillName, proficiency: '', years: '', evidence: a.evidence, source: 'ai_confirmed', aiPending: true }] };
+              }
+              const refreshable = current.source === 'ai_confirmed' && !isEvidenceInSource(current.evidence, v.experienceText) && isEvidenceInSource(a.evidence, v.experienceText);
+              return refreshable
+                ? { ...v, skills: v.skills.map((s) => (s.skillId === a.skillId ? { ...s, evidence: a.evidence, aiPending: true } : s)) }
+                : v; // an existing valid row is never replaced
+            })
+          }
+        />
+
         <Paper variant="outlined" sx={{ p: 3 }}>
           <Typography variant="h6" component="h2" gutterBottom>
             Confirmed skills
           </Typography>
-          <EmployeeSkillsEditor rows={values.skills} onChange={(rows) => set('skills', rows)} errors={errors} />
+          <EmployeeSkillsEditor rows={values.skills} onChange={(rows) => set('skills', rows)} errors={errors} staleIds={staleIds} />
         </Paper>
 
         <Paper variant="outlined" sx={{ p: 3 }}>
@@ -168,8 +198,14 @@ export function EmployeeForm({ initial, submitLabel, saving, error, onSubmit, on
           <CertificationRowsEditor rows={values.certifications} onChange={(rows) => set('certifications', rows)} errors={errors} />
         </Paper>
 
+        {staleIds.size > 0 && (
+          <Alert severity="warning">
+            {staleIds.size} AI-confirmed skill{staleIds.size === 1 ? ' has' : 's have'} evidence that is no longer in the Experience text. Before saving,
+            remove {staleIds.size === 1 ? 'it' : 'them'}, re-run extraction to get valid evidence, or convert to manual (clears the evidence).
+          </Alert>
+        )}
         <Stack direction="row" spacing={2}>
-          <Button type="submit" variant="contained" disabled={saving || overLimit}>
+          <Button type="submit" variant="contained" disabled={saving || overLimit || staleIds.size > 0}>
             {saving ? 'Saving…' : submitLabel}
           </Button>
           <Button onClick={onCancel} disabled={saving}>

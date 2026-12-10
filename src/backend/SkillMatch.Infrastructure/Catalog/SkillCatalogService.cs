@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using SkillMatch.Core.Domain;
+using SkillMatch.Core.Extraction;
 using SkillMatch.Core.Skills;
 using SkillMatch.Core.Validation;
 using SkillMatch.Infrastructure.Common;
@@ -131,6 +132,23 @@ public sealed class SkillCatalogService(SkillMatchDbContext db)
             .Join(db.Skills, a => a.SkillId, s => s.Id, (a, s) => new { s.Id, s.CanonicalName })
             .FirstOrDefaultAsync(cancellationToken);
         return byAlias is null ? null : (byAlias.Id, byAlias.CanonicalName);
+    }
+
+    /// <summary>
+    /// Exact name-or-alias resolution for extraction suggestions (<see cref="SkillNameNormalizer.Normalize"/> equality only;
+    /// no fuzzy or substring matching). Returns the canonical skill with its aliases, or null. Read-only.
+    /// </summary>
+    public async Task<CatalogSkill?> ResolveExactAsync(string name, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(name);
+        var found = await FindByNameOrAliasAsync(SkillNameNormalizer.Normalize(name), cancellationToken);
+        if (found is null)
+        {
+            return null;
+        }
+
+        var aliases = await db.SkillAliases.AsNoTracking().Where(a => a.SkillId == found.Value.Id).Select(a => a.Alias).ToListAsync(cancellationToken);
+        return new CatalogSkill(found.Value.Id, found.Value.Name, aliases.Order(StringComparer.OrdinalIgnoreCase).ToList());
     }
 
     private static int Rank(Skill s, string nq)

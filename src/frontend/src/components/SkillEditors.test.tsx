@@ -60,7 +60,7 @@ describe('SkillAutocomplete', () => {
     await userEvent.clear(screen.getByRole('combobox', { name: 'Add skill' }));
     await userEvent.type(screen.getByRole('combobox', { name: 'Add skill' }), 'Zig');
     await userEvent.click(await screen.findByRole('option', { name: /Add “Zig” as a new skill/ }));
-    await waitFor(() => expect(selected).toEqual([{ id: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc', name: 'Zig' }]));
+    await waitFor(() => expect(selected).toEqual([{ id: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc', name: 'Zig', aliases: [] }]));
     expect(created).toEqual({ name: 'Zig', category: null });
   });
 
