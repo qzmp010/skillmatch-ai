@@ -48,7 +48,7 @@ describe('Projects', () => {
   it('rejects an end date before the start date and warns about no required skills', async () => {
     mockApi({});
     renderApp('/projects/new');
-    expect(screen.getByText(/No required skills: this is valid/)).toBeInTheDocument();
+    expect(await screen.findByText(/No required skills: this is valid/)).toBeInTheDocument();
     await userEvent.type(screen.getByLabelText(/Start date/), '2027-06-01');
     await userEvent.type(screen.getByLabelText(/End date/), '2027-05-01');
     expect(screen.getByText('End date must be on or after the start date.')).toBeInTheDocument();
@@ -58,7 +58,7 @@ describe('Projects', () => {
   it('sends availability and minimum experience and shows server errors', async () => {
     const fetchMock = mockApi({ 'POST /api/projects': () => problem(400, 'Invalid', { minimumYears: ['Must be at most 40.'] }) });
     renderApp('/projects/new');
-    await userEvent.type(screen.getByLabelText(/Project name/), 'New project');
+    await userEvent.type(await screen.findByLabelText(/Project name/), 'New project');
     await userEvent.type(screen.getByLabelText(/^Description/), 'Something fictional');
     await userEvent.type(screen.getByLabelText(/Minimum total years/), '41');
     await userEvent.click(screen.getByLabelText('Availability required'));

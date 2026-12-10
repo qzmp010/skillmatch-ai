@@ -1,15 +1,18 @@
+import { lazy } from 'react';
 import { Navigate, Route, Routes } from 'react-router';
 import { AppLayout } from './components/AppLayout';
-import { ComparePage } from './pages/compare/ComparePage';
-import { EmployeeDetailPage } from './pages/employees/EmployeeDetailPage';
-import { EmployeeFormPage } from './pages/employees/EmployeeFormPage';
-import { EmployeeListPage } from './pages/employees/EmployeeListPage';
-import { EvaluationPage } from './pages/evaluation/EvaluationPage';
-import { PlaceholderPage } from './pages/PlaceholderPage';
-import { ProjectDetailPage } from './pages/projects/ProjectDetailPage';
-import { ProjectFormPage } from './pages/projects/ProjectFormPage';
-import { ProjectListPage } from './pages/projects/ProjectListPage';
-import { StatusPage } from './pages/StatusPage';
+
+// Route-level code splitting (D46, D96): each page loads on first visit; the shared layout (header, footer) stays mounted.
+const EmployeeListPage = lazy(() => import('./pages/employees/EmployeeListPage').then((m) => ({ default: m.EmployeeListPage })));
+const EmployeeDetailPage = lazy(() => import('./pages/employees/EmployeeDetailPage').then((m) => ({ default: m.EmployeeDetailPage })));
+const EmployeeFormPage = lazy(() => import('./pages/employees/EmployeeFormPage').then((m) => ({ default: m.EmployeeFormPage })));
+const ProjectListPage = lazy(() => import('./pages/projects/ProjectListPage').then((m) => ({ default: m.ProjectListPage })));
+const ProjectDetailPage = lazy(() => import('./pages/projects/ProjectDetailPage').then((m) => ({ default: m.ProjectDetailPage })));
+const ProjectFormPage = lazy(() => import('./pages/projects/ProjectFormPage').then((m) => ({ default: m.ProjectFormPage })));
+const ComparePage = lazy(() => import('./pages/compare/ComparePage').then((m) => ({ default: m.ComparePage })));
+const EvaluationPage = lazy(() => import('./pages/evaluation/EvaluationPage').then((m) => ({ default: m.EvaluationPage })));
+const StatusPage = lazy(() => import('./pages/StatusPage').then((m) => ({ default: m.StatusPage })));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
 
 export function App() {
   return (
@@ -27,7 +30,7 @@ export function App() {
         <Route path="compare" element={<ComparePage />} />
         <Route path="evaluation" element={<EvaluationPage />} />
         <Route path="status" element={<StatusPage />} />
-        <Route path="*" element={<PlaceholderPage title="Page not found" milestone="no milestone" />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
   );

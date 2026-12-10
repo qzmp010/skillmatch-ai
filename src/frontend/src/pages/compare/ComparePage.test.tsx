@@ -198,7 +198,7 @@ describe('Compare Matches (baseline vs hybrid)', () => {
     expect(within(summary).getByText(/can add up to more than the excluded total/)).toBeInTheDocument();
     expect(within(summary).getByText(/generated 0 · reused 14/)).toBeInTheDocument();
     expect(within(summary).getByText(/hybrid structured weight 0.6 \(fixed\)/)).toBeInTheDocument();
-    expect(screen.getByRole('note')).toHaveTextContent('Synthetic demo — advisory recommendations only.');
+    expect(screen.getByRole('contentinfo')).toHaveTextContent('Synthetic demo — advisory recommendations only.');
     expect(screen.queryByRole('region', { name: 'Semantic only (diagnostic) results' })).not.toBeInTheDocument();
 
     await userEvent.click(within(hybrid).getAllByRole('button', { name: 'Show score explanation' })[0]!);

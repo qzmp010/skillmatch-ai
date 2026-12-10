@@ -1,4 +1,5 @@
 import Alert from '@mui/material/Alert';
+import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
 import Paper from '@mui/material/Paper';
@@ -14,14 +15,9 @@ import { fetchHealth, type HealthReport } from '../api/health';
 
 type CheckState = 'pass' | 'warn' | 'fail' | 'info';
 
-const stateLabel: Record<CheckState, string> = { pass: 'OK', warn: 'Warning', fail: 'Failed', info: 'Info' };
+const stateLabel: Record<CheckState, string> = { pass: 'Available', warn: 'Limited', fail: 'Unavailable', info: 'Optional' };
 const stateSymbol: Record<CheckState, string> = { pass: '✓', warn: '!', fail: '✕', info: 'i' };
-const stateColor: Record<CheckState, string> = {
-  pass: 'success.main',
-  warn: 'warning.dark',
-  fail: 'error.main',
-  info: 'info.main',
-};
+const stateColor: Record<CheckState, string> = { pass: 'success.dark', warn: 'warning.dark', fail: 'error.main', info: 'info.dark' };
 
 interface CheckRow {
   name: string;
@@ -29,72 +25,87 @@ interface CheckRow {
   detail: string;
 }
 
+type Readiness = 'ready' | 'partial' | 'unavailable';
+
+const verdictText: Record<Readiness, { title: string; detail: string; severity: 'success' | 'warning' | 'error' }> = {
+  ready: { title: 'Ready', detail: 'All core features are available.', severity: 'success' },
+  partial: {
+    title: 'Partly available',
+    detail: 'Employees, projects and traditional matching work. AI-powered matching is limited until local AI is available; hybrid matching then shows traditional results instead.',
+    severity: 'warning',
+  },
+  unavailable: { title: 'Not available', detail: 'The database is not ready, so the application cannot work normally.', severity: 'error' },
+};
+
+function databaseReady(r: HealthReport) {
+  return r.database.reachable && r.database.vectorExtensionInstalled && r.database.pendingMigrations === 0;
+}
+
+function localAiReady(r: HealthReport) {
+  return r.ollama.reachable && r.ollama.modelInstalled && r.ollama.digestMatches && r.embeddingVerification.status === 'ok';
+}
+
+function readiness(r: HealthReport): Readiness {
+  if (!databaseReady(r)) return 'unavailable';
+  return localAiReady(r) ? 'ready' : 'partial';
+}
+
 function rows(report: HealthReport): CheckRow[] {
   const { database: db, ollama, embeddingVerification: ev, claude } = report;
-  return [
-    {
-      name: 'Database',
-      state: db.reachable ? 'pass' : 'fail',
-      detail: db.reachable ? 'PostgreSQL reachable' : `Unreachable (${db.errorCategory ?? 'unknown error'})`,
-    },
-    {
-      name: 'pgvector extension',
-      state: db.vectorExtensionInstalled ? 'pass' : db.reachable ? 'warn' : 'fail',
-      detail: db.vectorExtensionInstalled ? `Installed (v${db.vectorExtensionVersion})` : 'Not installed — run migrations',
-    },
-    {
-      name: 'Migrations',
-      state: db.pendingMigrations === 0 ? 'pass' : db.reachable ? 'warn' : 'fail',
-      detail: db.pendingMigrations === null ? 'Unknown' : `${db.pendingMigrations} pending`,
-    },
-    {
-      name: 'Ollama',
-      state: ollama.reachable && ollama.modelInstalled && ollama.digestMatches ? 'pass' : 'warn',
-      detail: !ollama.reachable
-        ? `Unreachable (${ollama.errorCategory ?? 'unknown error'})`
-        : !ollama.modelInstalled
-          ? `${ollama.model} not installed`
-          : ollama.digestMatches
-            ? `${ollama.model}, digest matches pinned configuration`
-            : `${ollama.model}, digest does NOT match pinned configuration`,
-    },
-    {
-      name: 'Embedding verification (cached)',
-      state: ev.status === 'ok' ? 'pass' : ev.status === 'pending' ? 'warn' : 'fail',
-      detail:
-        ev.status === 'ok'
-          ? `${ev.dimensions} dimensions, verified ${ev.verifiedAt ? new Date(ev.verifiedAt).toLocaleString() : ''}`
-          : ev.status === 'pending'
-            ? 'Startup probe not finished yet'
-            : `Failed (${ev.errorCategory ?? 'unknown error'})`,
-    },
-    {
-      name: 'Claude API',
-      state: 'info',
-      detail: claude.configured
-        ? `Key configured${claude.model ? `, model ${claude.model}` : ', model not set'} (no call made)`
-        : 'Not configured (no call made)',
-    },
-  ];
+  const database: CheckRow = !db.reachable
+    ? { name: 'Database', state: 'fail', detail: 'The database cannot be reached.' }
+    : !db.vectorExtensionInstalled
+      ? { name: 'Database', state: 'fail', detail: 'The database is reachable, but vector search is not installed.' }
+      : db.pendingMigrations !== 0
+        ? { name: 'Database', state: 'warn', detail: db.pendingMigrations === null ? 'Database updates could not be checked.' : `${db.pendingMigrations} database update(s) still need to be applied.` }
+        : { name: 'Database', state: 'pass', detail: `PostgreSQL with vector search (pgvector ${db.vectorExtensionVersion ?? ''}); the database is up to date.` };
+
+  const verified = ev.verifiedAt ? new Date(ev.verifiedAt).toLocaleString() : null;
+  const localAi: CheckRow = !ollama.reachable
+    ? { name: 'Local AI matching', state: 'warn', detail: 'The local AI service (Ollama) cannot be reached.' }
+    : !ollama.modelInstalled
+      ? { name: 'Local AI matching', state: 'warn', detail: `The embedding model ${ollama.model} is not installed.` }
+      : !ollama.digestMatches
+        ? { name: 'Local AI matching', state: 'warn', detail: `The installed ${ollama.model} is not the pinned version, so it is not used.` }
+        : ev.status === 'pending'
+          ? { name: 'Local AI matching', state: 'warn', detail: 'The startup model check has not finished yet.' }
+          : ev.status === 'failed'
+            ? { name: 'Local AI matching', state: 'warn', detail: 'The startup model check failed.' }
+            : {
+                name: 'Local AI matching',
+                state: 'pass',
+                detail: `${ollama.model} (pinned version, ${ev.dimensions ?? ev.expectedDimensions} dimensions). Model checked when the service started${verified ? ` (${verified})` : ''}.`,
+              };
+
+  const claudeRow: CheckRow = {
+    name: 'AI skill extraction (Claude)',
+    state: 'info',
+    detail: claude.configured
+      ? `An API key is configured${claude.model ? ` for ${claude.model}` : ''}. It has not been tested here; no request was made.`
+      : 'Not configured. Skill extraction suggestions are unavailable; everything else works.',
+  };
+
+  return [database, localAi, claudeRow];
 }
 
 export function StatusPage() {
   const health = useQuery({ queryKey: ['health'], queryFn: ({ signal }) => fetchHealth(signal), retry: false });
+  const verdict = health.data ? verdictText[readiness(health.data)] : null;
 
   return (
     <Stack spacing={3}>
       <Typography variant="h4" component="h1">
-        System Status
+        System status
       </Typography>
       <Typography color="text.secondary">
-        Backend connectivity check. Polling uses cheap checks only; the embedding verification is a cached
-        startup probe.
+        Checks run when this page opens and when you select Refresh. They never generate embeddings or call Claude; local AI matching shows the result
+        of the model check made when the service started.
       </Typography>
 
       {health.isPending && (
         <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }} role="status">
           <CircularProgress size={20} aria-hidden />
-          <Typography>Checking backend…</Typography>
+          <Typography>Checking the application…</Typography>
         </Stack>
       )}
 
@@ -107,41 +118,48 @@ export function StatusPage() {
             </Button>
           }
         >
-          Backend unreachable. Start the API on 127.0.0.1:5080 (see README). ({health.error.message})
+          The application service isn’t responding. Check that it is running, then try again.
         </Alert>
       )}
 
-      {health.data && (
+      {health.data && verdict && (
         <Paper variant="outlined">
-          <Stack direction="row" spacing={2} sx={{ p: 2, alignItems: 'center', justifyContent: 'space-between' }}>
-            <Typography variant="h6" component="h2">
-              Overall: <span data-testid="overall-status">{health.data.status}</span>
-            </Typography>
-            <Button variant="outlined" onClick={() => void health.refetch()} disabled={health.isFetching}>
-              Refresh
-            </Button>
+          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ p: 2, alignItems: { sm: 'center' }, justifyContent: 'space-between' }}>
+            <Alert severity={verdict.severity} variant="outlined" sx={{ flex: 1 }}>
+              <Typography component="h2" sx={{ fontWeight: 700 }} data-testid="overall-status">
+                {verdict.title}
+              </Typography>
+              <Typography variant="body2">{verdict.detail}</Typography>
+            </Alert>
+            <Box>
+              <Button variant="outlined" onClick={() => void health.refetch()} disabled={health.isFetching}>
+                Refresh
+              </Button>
+            </Box>
           </Stack>
-          <Table size="small" aria-label="Health checks">
-            <TableHead>
-              <TableRow>
-                <TableCell component="th" scope="col">Check</TableCell>
-                <TableCell component="th" scope="col">State</TableCell>
-                <TableCell component="th" scope="col">Detail</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {rows(health.data).map((row) => (
-                <TableRow key={row.name}>
-                  <TableCell component="th" scope="row">{row.name}</TableCell>
-                  <TableCell sx={{ color: stateColor[row.state], fontWeight: 600, whiteSpace: 'nowrap' }}>
-                    <span aria-hidden>{stateSymbol[row.state]} </span>
-                    {stateLabel[row.state]}
-                  </TableCell>
-                  <TableCell>{row.detail}</TableCell>
+          <Box sx={{ overflowX: 'auto' }}>
+            <Table size="small" aria-label="Health checks">
+              <TableHead>
+                <TableRow>
+                  <TableCell component="th" scope="col">Service</TableCell>
+                  <TableCell component="th" scope="col">State</TableCell>
+                  <TableCell component="th" scope="col">Detail</TableCell>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+              </TableHead>
+              <TableBody>
+                {rows(health.data).map((row) => (
+                  <TableRow key={row.name}>
+                    <TableCell component="th" scope="row">{row.name}</TableCell>
+                    <TableCell sx={{ color: stateColor[row.state], fontWeight: 600, whiteSpace: 'nowrap' }}>
+                      <span aria-hidden>{stateSymbol[row.state]} </span>
+                      {stateLabel[row.state]}
+                    </TableCell>
+                    <TableCell>{row.detail}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </Box>
         </Paper>
       )}
     </Stack>
