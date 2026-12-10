@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Pgvector;
 using SkillMatch.Core.Embeddings;
 using SkillMatch.Infrastructure.Common;
+using SkillMatch.Infrastructure.Evaluation;
 using SkillMatch.Infrastructure.Matching;
 using SkillMatch.Infrastructure.Persistence;
 
@@ -101,6 +102,30 @@ public sealed class EmbeddingService(
             {
                 throw new InvalidOperationException("Embedding refresh refused: held-out project or invalid guard configuration.");
             }
+        }
+
+        return await RefreshCoreAsync(targets.EmployeeIds.Distinct().ToList(), targets.ProjectIds.Distinct().ToList(), cancellationToken, verifyIdentityWhenCurrent: true);
+    }
+
+    /// <summary>
+    /// Freeze-gated variant for the SM-06 evaluation runner only (D71, D86). A held-out project target is accepted only
+    /// when <paramref name="authorization"/> permits it on the exact connected database; every other project still
+    /// needs the ordinary guard's approval, and an invalid guard refuses everything. Not reachable from the API.
+    /// </summary>
+    internal async Task<EmbeddingRefreshReport> EnsureCurrentAsync(EmbeddingTargets targets, FrozenEvaluationAuthorization authorization, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(targets);
+        ArgumentNullException.ThrowIfNull(authorization);
+        var database = db.Database.GetDbConnection().Database;
+        foreach (var projectId in targets.ProjectIds)
+        {
+            var decision = guard.Check(projectId);
+            if (decision == HeldOutDecision.Allowed || (decision == HeldOutDecision.Locked && authorization.Permits(projectId, database)))
+            {
+                continue;
+            }
+
+            throw new InvalidOperationException("Embedding refresh refused: the project is not covered by the verified evaluation authorization, or the guard configuration is invalid.");
         }
 
         return await RefreshCoreAsync(targets.EmployeeIds.Distinct().ToList(), targets.ProjectIds.Distinct().ToList(), cancellationToken, verifyIdentityWhenCurrent: true);

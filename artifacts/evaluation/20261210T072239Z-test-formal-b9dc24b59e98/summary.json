@@ -1,0 +1,1905 @@
+{
+  "format": "eval-summary-v1",
+  "runId": "20261210T072239Z-test-formal-b9dc24b59e98",
+  "kind": "formal",
+  "split": "test",
+  "status": "completed",
+  "startedAt": "2026-12-10T07:22:39.993031+00:00",
+  "finishedAt": "2026-12-10T07:22:48.911639+00:00",
+  "identity": {
+    "headCommit": "b9dc24b59e986b634c9dac330fb58abba90b5bd2",
+    "buildCommit": "b9dc24b59e986b634c9dac330fb58abba90b5bd2",
+    "implementationCommit": "328bbe54692d1ef82cf1d81931266493231b2766",
+    "freezeCommit": "b9dc24b59e986b634c9dac330fb58abba90b5bd2",
+    "manifestSha256": "2124cffda1beca15d90a1f988be2927ecc0b7776ed3337165fcb5b910e66e498",
+    "reproducesRunId": null
+  },
+  "configuration": {
+    "eligibilityVersion": "eligibility-v1",
+    "scoringVersion": "scoring-v1",
+    "metricsVersion": "metrics-v1",
+    "runnerVersion": "eval-runner-v1",
+    "k": 5,
+    "relevantGrade": 2,
+    "structuredWeight": 0.60,
+    "semanticWeight": 0.40,
+    "modelId": "embeddinggemma:latest",
+    "modelDigest": "sha256:85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
+    "templateVersion": "tmpl-v1",
+    "dimensions": 768,
+    "warmRepetitions": 5,
+    "database": "skillmatch_eval",
+    "effectiveWeights": [
+      "No positive minimum-experience gate: H = 0.27 + 0.24·P + 0.09·E + 0.40·S (R = 1 for every eligible candidate).",
+      "Positive minimum-experience gate (E = 1 for every eligible candidate): H = 0.36 + 0.24·P + 0.40·S."
+    ]
+  },
+  "dataset": {
+    "version": "synthetic-v1",
+    "sha256": "c04b78f02faa21030096e35dc4d63f2d44eb8b34cd19206af1ea16f06356fe84",
+    "employees": 80,
+    "projects": 15,
+    "labelsSha256": "78fdcdba6aafd0694673190960548181fd2f331bc4baf4c250f6c7e8d235154c",
+    "splitSha256": "034d69fb51a7864a4baaeb08fc056181f78b8c46b02522a6a97ad810d5880d89",
+    "ineligibleSampleSha256": "537470e27d4c5754dfdd260ebd0df3fdb2a4f24f9c7eadca24666ef9c8f447b3"
+  },
+  "projects": [
+    {
+      "projectId": "dd123216-d7fe-8893-b09c-fdae07acec19",
+      "key": "prj-test-01",
+      "name": "Payments Ledger API",
+      "split": "test",
+      "candidateCount": 80,
+      "eligibleCount": 11,
+      "excludedCount": 69,
+      "minimumYears": 4,
+      "experienceSaturated": true,
+      "reviewedEligibleLabels": 11,
+      "coverageComplete": true,
+      "inPrimaryMetrics": true,
+      "exclusionReason": null,
+      "strategies": [
+        {
+          "strategy": "baseline",
+          "topK": [
+            "521d3b6e-bedb-86d8-9b94-83d5daf2a03a",
+            "64917c67-9a18-8a87-a5d4-3eccc9c250ec",
+            "6d790258-be60-88df-8af0-fead8f523fa2",
+            "cfa0b405-e4bd-86cb-af09-694708d4ed15",
+            "2b31f83f-a115-8bdc-925a-d9872c46d9e0"
+          ],
+          "tieGroupCount": 3,
+          "tiedCandidates": 10,
+          "straddlingGroups": [
+            {
+              "startRank": 5,
+              "endRank": 8,
+              "size": 4
+            }
+          ],
+          "requiredSkillViolations": 0,
+          "deterministic": {
+            "poolSize": 11,
+            "returned": 5,
+            "relevantInTopK": 5,
+            "relevantInPool": 8,
+            "precisionAtK": 1,
+            "recallAtK": 0.625,
+            "dcgAtK": 19.09180260321758,
+            "idealDcgAtK": 20.639213832155747,
+            "ndcgAtK": 0.9250256699929476
+          },
+          "expected": {
+            "expectedRelevantInTopK": 4.5,
+            "precisionAtK": 0.9,
+            "recallAtK": 0.5625,
+            "dcgAtK": 19.09180260321758,
+            "ndcgAtK": 0.9250256699929476,
+            "tieGroupCount": 3,
+            "tiedCandidates": 10,
+            "straddlingGroups": [
+              {
+                "startRank": 5,
+                "endRank": 8,
+                "size": 4
+              }
+            ]
+          }
+        },
+        {
+          "strategy": "semantic",
+          "topK": [
+            "6d790258-be60-88df-8af0-fead8f523fa2",
+            "521d3b6e-bedb-86d8-9b94-83d5daf2a03a",
+            "cfa0b405-e4bd-86cb-af09-694708d4ed15",
+            "64917c67-9a18-8a87-a5d4-3eccc9c250ec",
+            "dbcd0028-4353-81ae-b2c5-5bd657ef0848"
+          ],
+          "tieGroupCount": 0,
+          "tiedCandidates": 0,
+          "straddlingGroups": [],
+          "requiredSkillViolations": 0,
+          "deterministic": {
+            "poolSize": 11,
+            "returned": 5,
+            "relevantInTopK": 5,
+            "relevantInPool": 8,
+            "precisionAtK": 1,
+            "recallAtK": 0.625,
+            "dcgAtK": 20.639213832155747,
+            "idealDcgAtK": 20.639213832155747,
+            "ndcgAtK": 1
+          },
+          "expected": {
+            "expectedRelevantInTopK": 5,
+            "precisionAtK": 1,
+            "recallAtK": 0.625,
+            "dcgAtK": 20.639213832155747,
+            "ndcgAtK": 1,
+            "tieGroupCount": 0,
+            "tiedCandidates": 0,
+            "straddlingGroups": []
+          }
+        },
+        {
+          "strategy": "hybrid",
+          "topK": [
+            "6d790258-be60-88df-8af0-fead8f523fa2",
+            "521d3b6e-bedb-86d8-9b94-83d5daf2a03a",
+            "64917c67-9a18-8a87-a5d4-3eccc9c250ec",
+            "cfa0b405-e4bd-86cb-af09-694708d4ed15",
+            "dbcd0028-4353-81ae-b2c5-5bd657ef0848"
+          ],
+          "tieGroupCount": 0,
+          "tiedCandidates": 0,
+          "straddlingGroups": [],
+          "requiredSkillViolations": 0,
+          "deterministic": {
+            "poolSize": 11,
+            "returned": 5,
+            "relevantInTopK": 5,
+            "relevantInPool": 8,
+            "precisionAtK": 1,
+            "recallAtK": 0.625,
+            "dcgAtK": 20.639213832155747,
+            "idealDcgAtK": 20.639213832155747,
+            "ndcgAtK": 1
+          },
+          "expected": {
+            "expectedRelevantInTopK": 5,
+            "precisionAtK": 1,
+            "recallAtK": 0.625,
+            "dcgAtK": 20.639213832155747,
+            "ndcgAtK": 1,
+            "tieGroupCount": 0,
+            "tiedCandidates": 0,
+            "straddlingGroups": []
+          }
+        }
+      ],
+      "ineligibleSample": {
+        "sampled": 5,
+        "gradedRelevant": 0,
+        "stillIneligible": 5
+      },
+      "semanticSpread": {
+        "minS": 0.7316906637500352,
+        "medianS": 0.7702034502615187,
+        "maxS": 0.8581836134730794
+      }
+    },
+    {
+      "projectId": "c0a1a946-8ab6-8f7d-8917-893743ed59e4",
+      "key": "prj-test-02",
+      "name": "Customer Self-Service Web App",
+      "split": "test",
+      "candidateCount": 80,
+      "eligibleCount": 11,
+      "excludedCount": 69,
+      "minimumYears": null,
+      "experienceSaturated": false,
+      "reviewedEligibleLabels": 11,
+      "coverageComplete": true,
+      "inPrimaryMetrics": true,
+      "exclusionReason": null,
+      "strategies": [
+        {
+          "strategy": "baseline",
+          "topK": [
+            "0f64fedf-1f8f-8abe-9961-5122394d2bfe",
+            "93067160-0f6d-831f-acc4-4679f75f6c3b",
+            "c455bc65-6c76-86ec-b173-b29434f0047d",
+            "150ae691-0d81-8d48-b8e5-1dc214f43715",
+            "b0140691-a7fb-8535-a78c-e5c59a343b20"
+          ],
+          "tieGroupCount": 3,
+          "tiedCandidates": 7,
+          "straddlingGroups": [
+            {
+              "startRank": 4,
+              "endRank": 6,
+              "size": 3
+            }
+          ],
+          "requiredSkillViolations": 0,
+          "deterministic": {
+            "poolSize": 11,
+            "returned": 5,
+            "relevantInTopK": 4,
+            "relevantInPool": 10,
+            "precisionAtK": 0.8,
+            "recallAtK": 0.4,
+            "dcgAtK": 15.916507599862173,
+            "idealDcgAtK": 17.369096370924005,
+            "ndcgAtK": 0.9163693527837478
+          },
+          "expected": {
+            "expectedRelevantInTopK": 4,
+            "precisionAtK": 0.8,
+            "recallAtK": 0.4,
+            "dcgAtK": 15.459135524667918,
+            "ndcgAtK": 0.8900368329204865,
+            "tieGroupCount": 3,
+            "tiedCandidates": 7,
+            "straddlingGroups": [
+              {
+                "startRank": 4,
+                "endRank": 6,
+                "size": 3
+              }
+            ]
+          }
+        },
+        {
+          "strategy": "semantic",
+          "topK": [
+            "93067160-0f6d-831f-acc4-4679f75f6c3b",
+            "0f64fedf-1f8f-8abe-9961-5122394d2bfe",
+            "c455bc65-6c76-86ec-b173-b29434f0047d",
+            "b0140691-a7fb-8535-a78c-e5c59a343b20",
+            "f9ec4b74-d645-85ed-9525-a2713b53e739"
+          ],
+          "tieGroupCount": 0,
+          "tiedCandidates": 0,
+          "straddlingGroups": [],
+          "requiredSkillViolations": 0,
+          "deterministic": {
+            "poolSize": 11,
+            "returned": 5,
+            "relevantInTopK": 4,
+            "relevantInPool": 10,
+            "precisionAtK": 0.8,
+            "recallAtK": 0.4,
+            "dcgAtK": 16.09180260321758,
+            "idealDcgAtK": 17.369096370924005,
+            "ndcgAtK": 0.9264617029908001
+          },
+          "expected": {
+            "expectedRelevantInTopK": 4,
+            "precisionAtK": 0.8,
+            "recallAtK": 0.4,
+            "dcgAtK": 16.09180260321758,
+            "ndcgAtK": 0.9264617029908001,
+            "tieGroupCount": 0,
+            "tiedCandidates": 0,
+            "straddlingGroups": []
+          }
+        },
+        {
+          "strategy": "hybrid",
+          "topK": [
+            "93067160-0f6d-831f-acc4-4679f75f6c3b",
+            "0f64fedf-1f8f-8abe-9961-5122394d2bfe",
+            "c455bc65-6c76-86ec-b173-b29434f0047d",
+            "b0140691-a7fb-8535-a78c-e5c59a343b20",
+            "f9ec4b74-d645-85ed-9525-a2713b53e739"
+          ],
+          "tieGroupCount": 0,
+          "tiedCandidates": 0,
+          "straddlingGroups": [],
+          "requiredSkillViolations": 0,
+          "deterministic": {
+            "poolSize": 11,
+            "returned": 5,
+            "relevantInTopK": 4,
+            "relevantInPool": 10,
+            "precisionAtK": 0.8,
+            "recallAtK": 0.4,
+            "dcgAtK": 16.09180260321758,
+            "idealDcgAtK": 17.369096370924005,
+            "ndcgAtK": 0.9264617029908001
+          },
+          "expected": {
+            "expectedRelevantInTopK": 4,
+            "precisionAtK": 0.8,
+            "recallAtK": 0.4,
+            "dcgAtK": 16.09180260321758,
+            "ndcgAtK": 0.9264617029908001,
+            "tieGroupCount": 0,
+            "tiedCandidates": 0,
+            "straddlingGroups": []
+          }
+        }
+      ],
+      "ineligibleSample": {
+        "sampled": 5,
+        "gradedRelevant": 0,
+        "stillIneligible": 5
+      },
+      "semanticSpread": {
+        "minS": 0.7405295079630911,
+        "medianS": 0.769267501743736,
+        "maxS": 0.8348629474639893
+      }
+    },
+    {
+      "projectId": "9ef4c05a-08cf-88c3-84fb-0b173931f44d",
+      "key": "prj-test-03",
+      "name": "Cloud Landing Zone with Terraform",
+      "split": "test",
+      "candidateCount": 80,
+      "eligibleCount": 9,
+      "excludedCount": 71,
+      "minimumYears": 3,
+      "experienceSaturated": true,
+      "reviewedEligibleLabels": 9,
+      "coverageComplete": true,
+      "inPrimaryMetrics": true,
+      "exclusionReason": null,
+      "strategies": [
+        {
+          "strategy": "baseline",
+          "topK": [
+            "16f8c8d1-3a82-820e-a33f-fe1249dffb47",
+            "d7c33b5a-aa8b-83b7-8410-2ee173ee3f27",
+            "13cb2e5d-3633-8611-baf4-f6ae4f1aa43c",
+            "e8e6d355-4575-8840-a498-ce8d897adae5",
+            "0c88d8f0-d685-871b-8aa7-42ac3bbfb4ea"
+          ],
+          "tieGroupCount": 2,
+          "tiedCandidates": 6,
+          "straddlingGroups": [
+            {
+              "startRank": 5,
+              "endRank": 8,
+              "size": 4
+            }
+          ],
+          "requiredSkillViolations": 0,
+          "deterministic": {
+            "poolSize": 9,
+            "returned": 5,
+            "relevantInTopK": 4,
+            "relevantInPool": 7,
+            "precisionAtK": 0.8,
+            "recallAtK": 0.5714285714285714,
+            "dcgAtK": 15.306224081788834,
+            "idealDcgAtK": 19.09180260321758,
+            "ndcgAtK": 0.8017170719756574
+          },
+          "expected": {
+            "expectedRelevantInTopK": 4,
+            "precisionAtK": 0.8,
+            "recallAtK": 0.5714285714285714,
+            "dcgAtK": 15.693076889023375,
+            "ndcgAtK": 0.8219798420908977,
+            "tieGroupCount": 2,
+            "tiedCandidates": 6,
+            "straddlingGroups": [
+              {
+                "startRank": 5,
+                "endRank": 8,
+                "size": 4
+              }
+            ]
+          }
+        },
+        {
+          "strategy": "semantic",
+          "topK": [
+            "16f8c8d1-3a82-820e-a33f-fe1249dffb47",
+            "96648c79-4078-8164-acb4-e472e4769344",
+            "d7c33b5a-aa8b-83b7-8410-2ee173ee3f27",
+            "f7baad7e-1acf-885f-8ccc-6c2715be6a9f",
+            "13cb2e5d-3633-8611-baf4-f6ae4f1aa43c"
+          ],
+          "tieGroupCount": 0,
+          "tiedCandidates": 0,
+          "straddlingGroups": [],
+          "requiredSkillViolations": 0,
+          "deterministic": {
+            "poolSize": 9,
+            "returned": 5,
+            "relevantInTopK": 4,
+            "relevantInPool": 7,
+            "precisionAtK": 0.8,
+            "recallAtK": 0.5714285714285714,
+            "dcgAtK": 15.916507599862173,
+            "idealDcgAtK": 19.09180260321758,
+            "ndcgAtK": 0.8336828077815833
+          },
+          "expected": {
+            "expectedRelevantInTopK": 4,
+            "precisionAtK": 0.8,
+            "recallAtK": 0.5714285714285714,
+            "dcgAtK": 15.916507599862173,
+            "ndcgAtK": 0.8336828077815833,
+            "tieGroupCount": 0,
+            "tiedCandidates": 0,
+            "straddlingGroups": []
+          }
+        },
+        {
+          "strategy": "hybrid",
+          "topK": [
+            "16f8c8d1-3a82-820e-a33f-fe1249dffb47",
+            "d7c33b5a-aa8b-83b7-8410-2ee173ee3f27",
+            "13cb2e5d-3633-8611-baf4-f6ae4f1aa43c",
+            "e8e6d355-4575-8840-a498-ce8d897adae5",
+            "96648c79-4078-8164-acb4-e472e4769344"
+          ],
+          "tieGroupCount": 0,
+          "tiedCandidates": 0,
+          "straddlingGroups": [],
+          "requiredSkillViolations": 0,
+          "deterministic": {
+            "poolSize": 9,
+            "returned": 5,
+            "relevantInTopK": 4,
+            "relevantInPool": 7,
+            "precisionAtK": 0.8,
+            "recallAtK": 0.5714285714285714,
+            "dcgAtK": 16.853635310727,
+            "idealDcgAtK": 19.09180260321758,
+            "ndcgAtK": 0.8827681524366181
+          },
+          "expected": {
+            "expectedRelevantInTopK": 4,
+            "precisionAtK": 0.8,
+            "recallAtK": 0.5714285714285714,
+            "dcgAtK": 16.853635310727,
+            "ndcgAtK": 0.8827681524366181,
+            "tieGroupCount": 0,
+            "tiedCandidates": 0,
+            "straddlingGroups": []
+          }
+        }
+      ],
+      "ineligibleSample": {
+        "sampled": 5,
+        "gradedRelevant": 1,
+        "stillIneligible": 5
+      },
+      "semanticSpread": {
+        "minS": 0.7390417780776553,
+        "medianS": 0.772371568569074,
+        "maxS": 0.8251286774413571
+      }
+    },
+    {
+      "projectId": "2a1c1129-db82-8b2d-abda-b60cb52ebfa3",
+      "key": "prj-test-04",
+      "name": "Kubernetes Platform Migration",
+      "split": "test",
+      "candidateCount": 80,
+      "eligibleCount": 14,
+      "excludedCount": 66,
+      "minimumYears": null,
+      "experienceSaturated": false,
+      "reviewedEligibleLabels": 14,
+      "coverageComplete": true,
+      "inPrimaryMetrics": true,
+      "exclusionReason": null,
+      "strategies": [
+        {
+          "strategy": "baseline",
+          "topK": [
+            "fe5e9543-b78c-81bd-b924-d7c62adddcc0",
+            "5c8ebc6f-f9dd-8e2e-828c-8e2ea02c91e8",
+            "d448e34f-8f4f-8141-8257-041d1d200ce1",
+            "e8e6d355-4575-8840-a498-ce8d897adae5",
+            "d8e9d042-71d1-838b-8b2f-a4fbf9f7541c"
+          ],
+          "tieGroupCount": 3,
+          "tiedCandidates": 8,
+          "straddlingGroups": [],
+          "requiredSkillViolations": 0,
+          "deterministic": {
+            "poolSize": 14,
+            "returned": 5,
+            "relevantInTopK": 5,
+            "relevantInPool": 12,
+            "precisionAtK": 1,
+            "recallAtK": 0.4166666666666667,
+            "dcgAtK": 20.639213832155747,
+            "idealDcgAtK": 20.639213832155747,
+            "ndcgAtK": 1
+          },
+          "expected": {
+            "expectedRelevantInTopK": 5,
+            "precisionAtK": 1,
+            "recallAtK": 0.4166666666666667,
+            "dcgAtK": 20.639213832155747,
+            "ndcgAtK": 1,
+            "tieGroupCount": 3,
+            "tiedCandidates": 8,
+            "straddlingGroups": []
+          }
+        },
+        {
+          "strategy": "semantic",
+          "topK": [
+            "d8e9d042-71d1-838b-8b2f-a4fbf9f7541c",
+            "e8e6d355-4575-8840-a498-ce8d897adae5",
+            "5c8ebc6f-f9dd-8e2e-828c-8e2ea02c91e8",
+            "6b9a4be2-cab9-8f85-963a-8c31eae8d44c",
+            "b394e7e2-0a7f-8d73-8c90-525b4cb1692e"
+          ],
+          "tieGroupCount": 0,
+          "tiedCandidates": 0,
+          "straddlingGroups": [],
+          "requiredSkillViolations": 0,
+          "deterministic": {
+            "poolSize": 14,
+            "returned": 5,
+            "relevantInTopK": 4,
+            "relevantInPool": 12,
+            "precisionAtK": 0.8,
+            "recallAtK": 0.3333333333333333,
+            "dcgAtK": 16.595390756454925,
+            "idealDcgAtK": 20.639213832155747,
+            "ndcgAtK": 0.8040708765078748
+          },
+          "expected": {
+            "expectedRelevantInTopK": 4,
+            "precisionAtK": 0.8,
+            "recallAtK": 0.3333333333333333,
+            "dcgAtK": 16.595390756454925,
+            "ndcgAtK": 0.8040708765078748,
+            "tieGroupCount": 0,
+            "tiedCandidates": 0,
+            "straddlingGroups": []
+          }
+        },
+        {
+          "strategy": "hybrid",
+          "topK": [
+            "fe5e9543-b78c-81bd-b924-d7c62adddcc0",
+            "e8e6d355-4575-8840-a498-ce8d897adae5",
+            "5c8ebc6f-f9dd-8e2e-828c-8e2ea02c91e8",
+            "d8e9d042-71d1-838b-8b2f-a4fbf9f7541c",
+            "d448e34f-8f4f-8141-8257-041d1d200ce1"
+          ],
+          "tieGroupCount": 0,
+          "tiedCandidates": 0,
+          "straddlingGroups": [],
+          "requiredSkillViolations": 0,
+          "deterministic": {
+            "poolSize": 14,
+            "returned": 5,
+            "relevantInTopK": 5,
+            "relevantInPool": 12,
+            "precisionAtK": 1,
+            "recallAtK": 0.4166666666666667,
+            "dcgAtK": 20.639213832155747,
+            "idealDcgAtK": 20.639213832155747,
+            "ndcgAtK": 1
+          },
+          "expected": {
+            "expectedRelevantInTopK": 5,
+            "precisionAtK": 1,
+            "recallAtK": 0.4166666666666667,
+            "dcgAtK": 20.639213832155747,
+            "ndcgAtK": 1,
+            "tieGroupCount": 0,
+            "tiedCandidates": 0,
+            "straddlingGroups": []
+          }
+        }
+      ],
+      "ineligibleSample": {
+        "sampled": 5,
+        "gradedRelevant": 0,
+        "stillIneligible": 5
+      },
+      "semanticSpread": {
+        "minS": 0.7444275809563541,
+        "medianS": 0.7993378161003225,
+        "maxS": 0.8552009263043131
+      }
+    },
+    {
+      "projectId": "88bc70c4-e529-82d3-9f2c-149d671ecf87",
+      "key": "prj-test-05",
+      "name": "Security Incident Response Modernization",
+      "split": "test",
+      "candidateCount": 80,
+      "eligibleCount": 9,
+      "excludedCount": 71,
+      "minimumYears": 2,
+      "experienceSaturated": true,
+      "reviewedEligibleLabels": 9,
+      "coverageComplete": true,
+      "inPrimaryMetrics": true,
+      "exclusionReason": null,
+      "strategies": [
+        {
+          "strategy": "baseline",
+          "topK": [
+            "2ee1de20-79ba-8563-921a-fe929c0d098b",
+            "08b53c96-3f84-84ad-a31c-cf64d7e2e454",
+            "a08635a6-a881-84ed-b6b9-25b7b343dbe9",
+            "13cb2e5d-3633-8611-baf4-f6ae4f1aa43c",
+            "2de7c28f-a850-8242-84f5-40d5437bcb92"
+          ],
+          "tieGroupCount": 3,
+          "tiedCandidates": 8,
+          "straddlingGroups": [
+            {
+              "startRank": 4,
+              "endRank": 7,
+              "size": 4
+            }
+          ],
+          "requiredSkillViolations": 0,
+          "deterministic": {
+            "poolSize": 9,
+            "returned": 5,
+            "relevantInTopK": 4,
+            "relevantInPool": 6,
+            "precisionAtK": 0.8,
+            "recallAtK": 0.6666666666666666,
+            "dcgAtK": 13.794377974462666,
+            "idealDcgAtK": 19.09180260321758,
+            "ndcgAtK": 0.7225288392693664
+          },
+          "expected": {
+            "expectedRelevantInTopK": 4.5,
+            "precisionAtK": 0.9,
+            "recallAtK": 0.75,
+            "dcgAtK": 14.889200769908015,
+            "ndcgAtK": 0.7798740160553885,
+            "tieGroupCount": 3,
+            "tiedCandidates": 8,
+            "straddlingGroups": [
+              {
+                "startRank": 4,
+                "endRank": 7,
+                "size": 4
+              }
+            ]
+          }
+        },
+        {
+          "strategy": "semantic",
+          "topK": [
+            "2ee1de20-79ba-8563-921a-fe929c0d098b",
+            "a08635a6-a881-84ed-b6b9-25b7b343dbe9",
+            "39bca12a-a273-8e9e-b95e-5fdfc5073c7d",
+            "08b53c96-3f84-84ad-a31c-cf64d7e2e454",
+            "13cb2e5d-3633-8611-baf4-f6ae4f1aa43c"
+          ],
+          "tieGroupCount": 0,
+          "tiedCandidates": 0,
+          "straddlingGroups": [],
+          "requiredSkillViolations": 0,
+          "deterministic": {
+            "poolSize": 9,
+            "returned": 5,
+            "relevantInTopK": 5,
+            "relevantInPool": 6,
+            "precisionAtK": 1,
+            "recallAtK": 0.8333333333333334,
+            "dcgAtK": 16.392788585576344,
+            "idealDcgAtK": 19.09180260321758,
+            "ndcgAtK": 0.8586296918245757
+          },
+          "expected": {
+            "expectedRelevantInTopK": 5,
+            "precisionAtK": 1,
+            "recallAtK": 0.8333333333333334,
+            "dcgAtK": 16.392788585576344,
+            "ndcgAtK": 0.8586296918245757,
+            "tieGroupCount": 0,
+            "tiedCandidates": 0,
+            "straddlingGroups": []
+          }
+        },
+        {
+          "strategy": "hybrid",
+          "topK": [
+            "2ee1de20-79ba-8563-921a-fe929c0d098b",
+            "a08635a6-a881-84ed-b6b9-25b7b343dbe9",
+            "08b53c96-3f84-84ad-a31c-cf64d7e2e454",
+            "39bca12a-a273-8e9e-b95e-5fdfc5073c7d",
+            "13cb2e5d-3633-8611-baf4-f6ae4f1aa43c"
+          ],
+          "tieGroupCount": 0,
+          "tiedCandidates": 0,
+          "straddlingGroups": [],
+          "requiredSkillViolations": 0,
+          "deterministic": {
+            "poolSize": 9,
+            "returned": 5,
+            "relevantInTopK": 5,
+            "relevantInPool": 6,
+            "precisionAtK": 1,
+            "recallAtK": 0.8333333333333334,
+            "dcgAtK": 16.115494817869916,
+            "idealDcgAtK": 19.09180260321758,
+            "ndcgAtK": 0.8441054599608074
+          },
+          "expected": {
+            "expectedRelevantInTopK": 5,
+            "precisionAtK": 1,
+            "recallAtK": 0.8333333333333334,
+            "dcgAtK": 16.115494817869916,
+            "ndcgAtK": 0.8441054599608074,
+            "tieGroupCount": 0,
+            "tiedCandidates": 0,
+            "straddlingGroups": []
+          }
+        }
+      ],
+      "ineligibleSample": {
+        "sampled": 5,
+        "gradedRelevant": 0,
+        "stillIneligible": 5
+      },
+      "semanticSpread": {
+        "minS": 0.7304143218951495,
+        "medianS": 0.7549386012700573,
+        "maxS": 0.8244786923594594
+      }
+    },
+    {
+      "projectId": "1a03c26d-68bb-86b7-b4ee-d41d2fcc62f8",
+      "key": "prj-test-06",
+      "name": "Customer Churn Model Serving",
+      "split": "test",
+      "candidateCount": 80,
+      "eligibleCount": 9,
+      "excludedCount": 71,
+      "minimumYears": null,
+      "experienceSaturated": false,
+      "reviewedEligibleLabels": 9,
+      "coverageComplete": true,
+      "inPrimaryMetrics": true,
+      "exclusionReason": null,
+      "strategies": [
+        {
+          "strategy": "baseline",
+          "topK": [
+            "ea5d7626-62b0-8e4b-a40b-eefbeaeb2f25",
+            "98ca36a0-d407-8a6e-8645-da0a6e0cedd2",
+            "f16ce879-be00-85e9-80dd-e25f08405f56",
+            "953fc443-aa19-87a5-ab41-15db4e098cd4",
+            "56315b2e-ad47-8d6d-9eba-3be927b06d8b"
+          ],
+          "tieGroupCount": 1,
+          "tiedCandidates": 3,
+          "straddlingGroups": [],
+          "requiredSkillViolations": 0,
+          "deterministic": {
+            "poolSize": 9,
+            "returned": 5,
+            "relevantInTopK": 5,
+            "relevantInPool": 6,
+            "precisionAtK": 1,
+            "recallAtK": 0.8333333333333334,
+            "dcgAtK": 17.369096370924005,
+            "idealDcgAtK": 17.369096370924005,
+            "ndcgAtK": 1
+          },
+          "expected": {
+            "expectedRelevantInTopK": 5,
+            "precisionAtK": 1,
+            "recallAtK": 0.8333333333333334,
+            "dcgAtK": 17.369096370924005,
+            "ndcgAtK": 1,
+            "tieGroupCount": 1,
+            "tiedCandidates": 3,
+            "straddlingGroups": []
+          }
+        },
+        {
+          "strategy": "semantic",
+          "topK": [
+            "ea5d7626-62b0-8e4b-a40b-eefbeaeb2f25",
+            "98ca36a0-d407-8a6e-8645-da0a6e0cedd2",
+            "56315b2e-ad47-8d6d-9eba-3be927b06d8b",
+            "f16ce879-be00-85e9-80dd-e25f08405f56",
+            "953fc443-aa19-87a5-ab41-15db4e098cd4"
+          ],
+          "tieGroupCount": 0,
+          "tiedCandidates": 0,
+          "straddlingGroups": [],
+          "requiredSkillViolations": 0,
+          "deterministic": {
+            "poolSize": 9,
+            "returned": 5,
+            "relevantInTopK": 5,
+            "relevantInPool": 6,
+            "precisionAtK": 1,
+            "recallAtK": 0.8333333333333334,
+            "dcgAtK": 17.09180260321758,
+            "idealDcgAtK": 17.369096370924005,
+            "ndcgAtK": 0.9840352219951628
+          },
+          "expected": {
+            "expectedRelevantInTopK": 5,
+            "precisionAtK": 1,
+            "recallAtK": 0.8333333333333334,
+            "dcgAtK": 17.09180260321758,
+            "ndcgAtK": 0.9840352219951628,
+            "tieGroupCount": 0,
+            "tiedCandidates": 0,
+            "straddlingGroups": []
+          }
+        },
+        {
+          "strategy": "hybrid",
+          "topK": [
+            "ea5d7626-62b0-8e4b-a40b-eefbeaeb2f25",
+            "98ca36a0-d407-8a6e-8645-da0a6e0cedd2",
+            "f16ce879-be00-85e9-80dd-e25f08405f56",
+            "56315b2e-ad47-8d6d-9eba-3be927b06d8b",
+            "953fc443-aa19-87a5-ab41-15db4e098cd4"
+          ],
+          "tieGroupCount": 0,
+          "tiedCandidates": 0,
+          "straddlingGroups": [],
+          "requiredSkillViolations": 0,
+          "deterministic": {
+            "poolSize": 9,
+            "returned": 5,
+            "relevantInTopK": 5,
+            "relevantInPool": 6,
+            "precisionAtK": 1,
+            "recallAtK": 0.8333333333333334,
+            "dcgAtK": 17.369096370924005,
+            "idealDcgAtK": 17.369096370924005,
+            "ndcgAtK": 1
+          },
+          "expected": {
+            "expectedRelevantInTopK": 5,
+            "precisionAtK": 1,
+            "recallAtK": 0.8333333333333334,
+            "dcgAtK": 17.369096370924005,
+            "ndcgAtK": 1,
+            "tieGroupCount": 0,
+            "tiedCandidates": 0,
+            "straddlingGroups": []
+          }
+        }
+      ],
+      "ineligibleSample": {
+        "sampled": 5,
+        "gradedRelevant": 0,
+        "stillIneligible": 5
+      },
+      "semanticSpread": {
+        "minS": 0.6854161327085231,
+        "medianS": 0.75650861781733,
+        "maxS": 0.7999556302945001
+      }
+    },
+    {
+      "projectId": "0aa9e099-fd00-8f12-8982-81090aed95e2",
+      "key": "prj-test-07",
+      "name": "Analytics Warehouse with dbt",
+      "split": "test",
+      "candidateCount": 80,
+      "eligibleCount": 9,
+      "excludedCount": 71,
+      "minimumYears": null,
+      "experienceSaturated": false,
+      "reviewedEligibleLabels": 9,
+      "coverageComplete": true,
+      "inPrimaryMetrics": true,
+      "exclusionReason": null,
+      "strategies": [
+        {
+          "strategy": "baseline",
+          "topK": [
+            "0bf8204a-0a6e-8110-881d-6cf15552c781",
+            "9b75020e-ec74-83ae-ae34-325050fec786",
+            "20f7b113-3ab0-8146-be1b-8f85276830fe",
+            "5b3fdd34-6b7d-856f-98dc-acd9493825c8",
+            "af9d529c-9b18-8e45-b364-329f8d51d8ea"
+          ],
+          "tieGroupCount": 2,
+          "tiedCandidates": 4,
+          "straddlingGroups": [],
+          "requiredSkillViolations": 0,
+          "deterministic": {
+            "poolSize": 9,
+            "returned": 5,
+            "relevantInTopK": 5,
+            "relevantInPool": 7,
+            "precisionAtK": 1,
+            "recallAtK": 0.7142857142857143,
+            "dcgAtK": 18.91650759986217,
+            "idealDcgAtK": 19.09180260321758,
+            "ndcgAtK": 0.9908183105074706
+          },
+          "expected": {
+            "expectedRelevantInTopK": 5,
+            "precisionAtK": 1,
+            "recallAtK": 0.7142857142857143,
+            "dcgAtK": 19.004155101539872,
+            "ndcgAtK": 0.9954091552537351,
+            "tieGroupCount": 2,
+            "tiedCandidates": 4,
+            "straddlingGroups": []
+          }
+        },
+        {
+          "strategy": "semantic",
+          "topK": [
+            "0bf8204a-0a6e-8110-881d-6cf15552c781",
+            "20f7b113-3ab0-8146-be1b-8f85276830fe",
+            "af9d529c-9b18-8e45-b364-329f8d51d8ea",
+            "2972cf5b-a576-84b3-be15-60437665cf32",
+            "9b75020e-ec74-83ae-ae34-325050fec786"
+          ],
+          "tieGroupCount": 0,
+          "tiedCandidates": 0,
+          "straddlingGroups": [],
+          "requiredSkillViolations": 0,
+          "deterministic": {
+            "poolSize": 9,
+            "returned": 5,
+            "relevantInTopK": 5,
+            "relevantInPool": 7,
+            "precisionAtK": 1,
+            "recallAtK": 0.7142857142857143,
+            "dcgAtK": 18.91650759986217,
+            "idealDcgAtK": 19.09180260321758,
+            "ndcgAtK": 0.9908183105074706
+          },
+          "expected": {
+            "expectedRelevantInTopK": 5,
+            "precisionAtK": 1,
+            "recallAtK": 0.7142857142857143,
+            "dcgAtK": 18.91650759986217,
+            "ndcgAtK": 0.9908183105074706,
+            "tieGroupCount": 0,
+            "tiedCandidates": 0,
+            "straddlingGroups": []
+          }
+        },
+        {
+          "strategy": "hybrid",
+          "topK": [
+            "0bf8204a-0a6e-8110-881d-6cf15552c781",
+            "9b75020e-ec74-83ae-ae34-325050fec786",
+            "20f7b113-3ab0-8146-be1b-8f85276830fe",
+            "af9d529c-9b18-8e45-b364-329f8d51d8ea",
+            "5b3fdd34-6b7d-856f-98dc-acd9493825c8"
+          ],
+          "tieGroupCount": 0,
+          "tiedCandidates": 0,
+          "straddlingGroups": [],
+          "requiredSkillViolations": 0,
+          "deterministic": {
+            "poolSize": 9,
+            "returned": 5,
+            "relevantInTopK": 5,
+            "relevantInPool": 7,
+            "precisionAtK": 1,
+            "recallAtK": 0.7142857142857143,
+            "dcgAtK": 19.09180260321758,
+            "idealDcgAtK": 19.09180260321758,
+            "ndcgAtK": 1
+          },
+          "expected": {
+            "expectedRelevantInTopK": 5,
+            "precisionAtK": 1,
+            "recallAtK": 0.7142857142857143,
+            "dcgAtK": 19.09180260321758,
+            "ndcgAtK": 1,
+            "tieGroupCount": 0,
+            "tiedCandidates": 0,
+            "straddlingGroups": []
+          }
+        }
+      ],
+      "ineligibleSample": {
+        "sampled": 5,
+        "gradedRelevant": 0,
+        "stillIneligible": 5
+      },
+      "semanticSpread": {
+        "minS": 0.7173862256449256,
+        "medianS": 0.7776110835936584,
+        "maxS": 0.8540357042189264
+      }
+    },
+    {
+      "projectId": "31240c53-5611-80af-bd32-27824afce926",
+      "key": "prj-test-08",
+      "name": "Internal Knowledge Assistant (RAG)",
+      "split": "test",
+      "candidateCount": 80,
+      "eligibleCount": 9,
+      "excludedCount": 71,
+      "minimumYears": null,
+      "experienceSaturated": false,
+      "reviewedEligibleLabels": 9,
+      "coverageComplete": true,
+      "inPrimaryMetrics": true,
+      "exclusionReason": null,
+      "strategies": [
+        {
+          "strategy": "baseline",
+          "topK": [
+            "9a64dcb6-8865-85d6-aef5-b32b4389b573",
+            "a4d316d3-a876-8dbf-97e6-511156d2196c",
+            "6b4fab47-3792-8012-aab7-f96a31a4be33",
+            "c2ff7656-f6d5-82cf-8cdf-c38adb5ab6f8",
+            "ea5d7626-62b0-8e4b-a40b-eefbeaeb2f25"
+          ],
+          "tieGroupCount": 2,
+          "tiedCandidates": 5,
+          "straddlingGroups": [],
+          "requiredSkillViolations": 0,
+          "deterministic": {
+            "poolSize": 9,
+            "returned": 5,
+            "relevantInTopK": 4,
+            "relevantInPool": 7,
+            "precisionAtK": 0.8,
+            "recallAtK": 0.5714285714285714,
+            "dcgAtK": 14.369096370924007,
+            "idealDcgAtK": 15.369096370924007,
+            "ndcgAtK": 0.9349343659597419
+          },
+          "expected": {
+            "expectedRelevantInTopK": 4,
+            "precisionAtK": 0.8,
+            "recallAtK": 0.5714285714285714,
+            "dcgAtK": 14.369096370924007,
+            "ndcgAtK": 0.9349343659597419,
+            "tieGroupCount": 2,
+            "tiedCandidates": 5,
+            "straddlingGroups": []
+          }
+        },
+        {
+          "strategy": "semantic",
+          "topK": [
+            "9a64dcb6-8865-85d6-aef5-b32b4389b573",
+            "6b4fab47-3792-8012-aab7-f96a31a4be33",
+            "a4d316d3-a876-8dbf-97e6-511156d2196c",
+            "c2ff7656-f6d5-82cf-8cdf-c38adb5ab6f8",
+            "ea5d7626-62b0-8e4b-a40b-eefbeaeb2f25"
+          ],
+          "tieGroupCount": 0,
+          "tiedCandidates": 0,
+          "straddlingGroups": [],
+          "requiredSkillViolations": 0,
+          "deterministic": {
+            "poolSize": 9,
+            "returned": 5,
+            "relevantInTopK": 4,
+            "relevantInPool": 7,
+            "precisionAtK": 0.8,
+            "recallAtK": 0.5714285714285714,
+            "dcgAtK": 13.583517849495262,
+            "idealDcgAtK": 15.369096370924007,
+            "ndcgAtK": 0.8838202013745722
+          },
+          "expected": {
+            "expectedRelevantInTopK": 4,
+            "precisionAtK": 0.8,
+            "recallAtK": 0.5714285714285714,
+            "dcgAtK": 13.583517849495262,
+            "ndcgAtK": 0.8838202013745722,
+            "tieGroupCount": 0,
+            "tiedCandidates": 0,
+            "straddlingGroups": []
+          }
+        },
+        {
+          "strategy": "hybrid",
+          "topK": [
+            "9a64dcb6-8865-85d6-aef5-b32b4389b573",
+            "a4d316d3-a876-8dbf-97e6-511156d2196c",
+            "6b4fab47-3792-8012-aab7-f96a31a4be33",
+            "c2ff7656-f6d5-82cf-8cdf-c38adb5ab6f8",
+            "ea5d7626-62b0-8e4b-a40b-eefbeaeb2f25"
+          ],
+          "tieGroupCount": 0,
+          "tiedCandidates": 0,
+          "straddlingGroups": [],
+          "requiredSkillViolations": 0,
+          "deterministic": {
+            "poolSize": 9,
+            "returned": 5,
+            "relevantInTopK": 4,
+            "relevantInPool": 7,
+            "precisionAtK": 0.8,
+            "recallAtK": 0.5714285714285714,
+            "dcgAtK": 14.369096370924007,
+            "idealDcgAtK": 15.369096370924007,
+            "ndcgAtK": 0.9349343659597419
+          },
+          "expected": {
+            "expectedRelevantInTopK": 4,
+            "precisionAtK": 0.8,
+            "recallAtK": 0.5714285714285714,
+            "dcgAtK": 14.369096370924007,
+            "ndcgAtK": 0.9349343659597419,
+            "tieGroupCount": 0,
+            "tiedCandidates": 0,
+            "straddlingGroups": []
+          }
+        }
+      ],
+      "ineligibleSample": {
+        "sampled": 5,
+        "gradedRelevant": 0,
+        "stillIneligible": 5
+      },
+      "semanticSpread": {
+        "minS": 0.7281896545995188,
+        "medianS": 0.7698594932659749,
+        "maxS": 0.8449059766195938
+      }
+    },
+    {
+      "projectId": "5e2ce1f8-3fb3-849c-8d83-6e8aa9d14f8a",
+      "key": "prj-test-09",
+      "name": "Unified Observability Rollout",
+      "split": "test",
+      "candidateCount": 80,
+      "eligibleCount": 9,
+      "excludedCount": 71,
+      "minimumYears": 3,
+      "experienceSaturated": true,
+      "reviewedEligibleLabels": 9,
+      "coverageComplete": true,
+      "inPrimaryMetrics": true,
+      "exclusionReason": null,
+      "strategies": [
+        {
+          "strategy": "baseline",
+          "topK": [
+            "0c88d8f0-d685-871b-8aa7-42ac3bbfb4ea",
+            "6b9a4be2-cab9-8f85-963a-8c31eae8d44c",
+            "adacb6dd-cde0-804b-a7bc-43c78202da79",
+            "fe5e9543-b78c-81bd-b924-d7c62adddcc0",
+            "5c8ebc6f-f9dd-8e2e-828c-8e2ea02c91e8"
+          ],
+          "tieGroupCount": 2,
+          "tiedCandidates": 8,
+          "straddlingGroups": [
+            {
+              "startRank": 5,
+              "endRank": 9,
+              "size": 5
+            }
+          ],
+          "requiredSkillViolations": 0,
+          "deterministic": {
+            "poolSize": 9,
+            "returned": 5,
+            "relevantInTopK": 5,
+            "relevantInPool": 9,
+            "precisionAtK": 1,
+            "recallAtK": 0.5555555555555556,
+            "dcgAtK": 14.845377356638178,
+            "idealDcgAtK": 19.09180260321758,
+            "ndcgAtK": 0.7775786113636151
+          },
+          "expected": {
+            "expectedRelevantInTopK": 5,
+            "precisionAtK": 1,
+            "recallAtK": 0.5555555555555556,
+            "dcgAtK": 15.546483597073243,
+            "ndcgAtK": 0.8143015052152887,
+            "tieGroupCount": 2,
+            "tiedCandidates": 8,
+            "straddlingGroups": [
+              {
+                "startRank": 5,
+                "endRank": 9,
+                "size": 5
+              }
+            ]
+          }
+        },
+        {
+          "strategy": "semantic",
+          "topK": [
+            "0c88d8f0-d685-871b-8aa7-42ac3bbfb4ea",
+            "fe5e9543-b78c-81bd-b924-d7c62adddcc0",
+            "d8e9d042-71d1-838b-8b2f-a4fbf9f7541c",
+            "adacb6dd-cde0-804b-a7bc-43c78202da79",
+            "e8e6d355-4575-8840-a498-ce8d897adae5"
+          ],
+          "tieGroupCount": 0,
+          "tiedCandidates": 0,
+          "straddlingGroups": [],
+          "requiredSkillViolations": 0,
+          "deterministic": {
+            "poolSize": 9,
+            "returned": 5,
+            "relevantInTopK": 5,
+            "relevantInPool": 9,
+            "precisionAtK": 1,
+            "recallAtK": 0.5555555555555556,
+            "dcgAtK": 18.115494817869916,
+            "idealDcgAtK": 19.09180260321758,
+            "ndcgAtK": 0.9488624617780657
+          },
+          "expected": {
+            "expectedRelevantInTopK": 5,
+            "precisionAtK": 1,
+            "recallAtK": 0.5555555555555556,
+            "dcgAtK": 18.115494817869916,
+            "ndcgAtK": 0.9488624617780657,
+            "tieGroupCount": 0,
+            "tiedCandidates": 0,
+            "straddlingGroups": []
+          }
+        },
+        {
+          "strategy": "hybrid",
+          "topK": [
+            "0c88d8f0-d685-871b-8aa7-42ac3bbfb4ea",
+            "fe5e9543-b78c-81bd-b924-d7c62adddcc0",
+            "adacb6dd-cde0-804b-a7bc-43c78202da79",
+            "6b9a4be2-cab9-8f85-963a-8c31eae8d44c",
+            "d8e9d042-71d1-838b-8b2f-a4fbf9f7541c"
+          ],
+          "tieGroupCount": 0,
+          "tiedCandidates": 0,
+          "straddlingGroups": [],
+          "requiredSkillViolations": 0,
+          "deterministic": {
+            "poolSize": 9,
+            "returned": 5,
+            "relevantInTopK": 5,
+            "relevantInPool": 9,
+            "precisionAtK": 1,
+            "recallAtK": 0.5555555555555556,
+            "dcgAtK": 16.392788585576344,
+            "idealDcgAtK": 19.09180260321758,
+            "ndcgAtK": 0.8586296918245757
+          },
+          "expected": {
+            "expectedRelevantInTopK": 5,
+            "precisionAtK": 1,
+            "recallAtK": 0.5555555555555556,
+            "dcgAtK": 16.392788585576344,
+            "ndcgAtK": 0.8586296918245757,
+            "tieGroupCount": 0,
+            "tiedCandidates": 0,
+            "straddlingGroups": []
+          }
+        }
+      ],
+      "ineligibleSample": {
+        "sampled": 5,
+        "gradedRelevant": 0,
+        "stillIneligible": 5
+      },
+      "semanticSpread": {
+        "minS": 0.7682311949316516,
+        "medianS": 0.7918258109923393,
+        "maxS": 0.8264114376517683
+      }
+    },
+    {
+      "projectId": "bb1a27e7-e082-8201-b47d-405cd9ee0cbe",
+      "key": "prj-test-10",
+      "name": "Single Sign-On Consolidation",
+      "split": "test",
+      "candidateCount": 80,
+      "eligibleCount": 8,
+      "excludedCount": 72,
+      "minimumYears": 4,
+      "experienceSaturated": true,
+      "reviewedEligibleLabels": 8,
+      "coverageComplete": true,
+      "inPrimaryMetrics": true,
+      "exclusionReason": null,
+      "strategies": [
+        {
+          "strategy": "baseline",
+          "topK": [
+            "cc3b03b5-c326-8a7a-9911-1b8b005b1b25",
+            "13cb2e5d-3633-8611-baf4-f6ae4f1aa43c",
+            "521d3b6e-bedb-86d8-9b94-83d5daf2a03a",
+            "d7c33b5a-aa8b-83b7-8410-2ee173ee3f27",
+            "e676f30e-dd71-8a1d-a849-690af317be3c"
+          ],
+          "tieGroupCount": 1,
+          "tiedCandidates": 6,
+          "straddlingGroups": [
+            {
+              "startRank": 2,
+              "endRank": 7,
+              "size": 6
+            }
+          ],
+          "requiredSkillViolations": 0,
+          "deterministic": {
+            "poolSize": 8,
+            "returned": 5,
+            "relevantInTopK": 4,
+            "relevantInPool": 7,
+            "precisionAtK": 0.8,
+            "recallAtK": 0.5714285714285714,
+            "dcgAtK": 13.531435469429558,
+            "idealDcgAtK": 17.369096370924005,
+            "ndcgAtK": 0.7790523571555099
+          },
+          "expected": {
+            "expectedRelevantInTopK": 4.333333333333334,
+            "precisionAtK": 0.8666666666666668,
+            "recallAtK": 0.6190476190476192,
+            "dcgAtK": 14.793836475517569,
+            "ndcgAtK": 0.8517332254706446,
+            "tieGroupCount": 1,
+            "tiedCandidates": 6,
+            "straddlingGroups": [
+              {
+                "startRank": 2,
+                "endRank": 7,
+                "size": 6
+              }
+            ]
+          }
+        },
+        {
+          "strategy": "semantic",
+          "topK": [
+            "cc3b03b5-c326-8a7a-9911-1b8b005b1b25",
+            "fe1370ed-94eb-89ee-b68f-144299ddabec",
+            "fa61fce5-d5c8-8158-9439-c6af60f975ba",
+            "e676f30e-dd71-8a1d-a849-690af317be3c",
+            "521d3b6e-bedb-86d8-9b94-83d5daf2a03a"
+          ],
+          "tieGroupCount": 0,
+          "tiedCandidates": 0,
+          "straddlingGroups": [],
+          "requiredSkillViolations": 0,
+          "deterministic": {
+            "poolSize": 8,
+            "returned": 5,
+            "relevantInTopK": 5,
+            "relevantInPool": 7,
+            "precisionAtK": 1,
+            "recallAtK": 0.7142857142857143,
+            "dcgAtK": 17.09180260321758,
+            "idealDcgAtK": 17.369096370924005,
+            "ndcgAtK": 0.9840352219951628
+          },
+          "expected": {
+            "expectedRelevantInTopK": 5,
+            "precisionAtK": 1,
+            "recallAtK": 0.7142857142857143,
+            "dcgAtK": 17.09180260321758,
+            "ndcgAtK": 0.9840352219951628,
+            "tieGroupCount": 0,
+            "tiedCandidates": 0,
+            "straddlingGroups": []
+          }
+        },
+        {
+          "strategy": "hybrid",
+          "topK": [
+            "cc3b03b5-c326-8a7a-9911-1b8b005b1b25",
+            "fe1370ed-94eb-89ee-b68f-144299ddabec",
+            "fa61fce5-d5c8-8158-9439-c6af60f975ba",
+            "e676f30e-dd71-8a1d-a849-690af317be3c",
+            "521d3b6e-bedb-86d8-9b94-83d5daf2a03a"
+          ],
+          "tieGroupCount": 0,
+          "tiedCandidates": 0,
+          "straddlingGroups": [],
+          "requiredSkillViolations": 0,
+          "deterministic": {
+            "poolSize": 8,
+            "returned": 5,
+            "relevantInTopK": 5,
+            "relevantInPool": 7,
+            "precisionAtK": 1,
+            "recallAtK": 0.7142857142857143,
+            "dcgAtK": 17.09180260321758,
+            "idealDcgAtK": 17.369096370924005,
+            "ndcgAtK": 0.9840352219951628
+          },
+          "expected": {
+            "expectedRelevantInTopK": 5,
+            "precisionAtK": 1,
+            "recallAtK": 0.7142857142857143,
+            "dcgAtK": 17.09180260321758,
+            "ndcgAtK": 0.9840352219951628,
+            "tieGroupCount": 0,
+            "tiedCandidates": 0,
+            "straddlingGroups": []
+          }
+        }
+      ],
+      "ineligibleSample": {
+        "sampled": 5,
+        "gradedRelevant": 1,
+        "stillIneligible": 5
+      },
+      "semanticSpread": {
+        "minS": 0.7430981018929219,
+        "medianS": 0.7764855159336012,
+        "maxS": 0.8343438412808432
+      }
+    }
+  ],
+  "aggregate": {
+    "primaryProjects": 10,
+    "primaryProjectIds": [
+      "dd123216-d7fe-8893-b09c-fdae07acec19",
+      "c0a1a946-8ab6-8f7d-8917-893743ed59e4",
+      "9ef4c05a-08cf-88c3-84fb-0b173931f44d",
+      "2a1c1129-db82-8b2d-abda-b60cb52ebfa3",
+      "88bc70c4-e529-82d3-9f2c-149d671ecf87",
+      "1a03c26d-68bb-86b7-b4ee-d41d2fcc62f8",
+      "0aa9e099-fd00-8f12-8982-81090aed95e2",
+      "31240c53-5611-80af-bd32-27824afce926",
+      "5e2ce1f8-3fb3-849c-8d83-6e8aa9d14f8a",
+      "bb1a27e7-e082-8201-b47d-405cd9ee0cbe"
+    ],
+    "strategies": [
+      {
+        "strategy": "baseline",
+        "precisionAtK": {
+          "mean": 0.9,
+          "defined": 10,
+          "undefined": 0
+        },
+        "recallAtK": {
+          "mean": 0.5925793650793649,
+          "defined": 10,
+          "undefined": 0
+        },
+        "ndcgAtK": {
+          "mean": 0.8848024579008058,
+          "defined": 10,
+          "undefined": 0
+        },
+        "expectedPrecisionAtK": {
+          "mean": 0.9066666666666666,
+          "defined": 10,
+          "undefined": 0
+        },
+        "expectedRecallAtK": {
+          "mean": 0.5994246031746032,
+          "defined": 10,
+          "undefined": 0
+        },
+        "expectedNdcgAtK": {
+          "mean": 0.9013294612959131,
+          "defined": 10,
+          "undefined": 0
+        }
+      },
+      {
+        "strategy": "semantic",
+        "precisionAtK": {
+          "mean": 0.9199999999999999,
+          "defined": 10,
+          "undefined": 0
+        },
+        "recallAtK": {
+          "mean": 0.6151984126984127,
+          "defined": 10,
+          "undefined": 0
+        },
+        "ndcgAtK": {
+          "mean": 0.9214416496755268,
+          "defined": 10,
+          "undefined": 0
+        },
+        "expectedPrecisionAtK": {
+          "mean": 0.9199999999999999,
+          "defined": 10,
+          "undefined": 0
+        },
+        "expectedRecallAtK": {
+          "mean": 0.6151984126984127,
+          "defined": 10,
+          "undefined": 0
+        },
+        "expectedNdcgAtK": {
+          "mean": 0.9214416496755268,
+          "defined": 10,
+          "undefined": 0
+        }
+      },
+      {
+        "strategy": "hybrid",
+        "precisionAtK": {
+          "mean": 0.9399999999999998,
+          "defined": 10,
+          "undefined": 0
+        },
+        "recallAtK": {
+          "mean": 0.623531746031746,
+          "defined": 10,
+          "undefined": 0
+        },
+        "ndcgAtK": {
+          "mean": 0.9430934595167704,
+          "defined": 10,
+          "undefined": 0
+        },
+        "expectedPrecisionAtK": {
+          "mean": 0.9399999999999998,
+          "defined": 10,
+          "undefined": 0
+        },
+        "expectedRecallAtK": {
+          "mean": 0.623531746031746,
+          "defined": 10,
+          "undefined": 0
+        },
+        "expectedNdcgAtK": {
+          "mean": 0.9430934595167704,
+          "defined": 10,
+          "undefined": 0
+        }
+      }
+    ],
+    "hybridMinusBaseline": [
+      {
+        "metric": "precisionAt5",
+        "summary": {
+          "meanDifference": 0.039999999999999994,
+          "projects": 10,
+          "better": 2,
+          "equal": 8,
+          "worse": 0
+        }
+      },
+      {
+        "metric": "recallAt5",
+        "summary": {
+          "meanDifference": 0.030952380952380964,
+          "projects": 10,
+          "better": 2,
+          "equal": 8,
+          "worse": 0
+        }
+      },
+      {
+        "metric": "ndcgAt5",
+        "summary": {
+          "meanDifference": 0.05829100161596494,
+          "projects": 10,
+          "better": 7,
+          "equal": 3,
+          "worse": 0
+        }
+      }
+    ],
+    "hybridMinusExpectedBaseline": [
+      {
+        "metric": "precisionAt5",
+        "summary": {
+          "meanDifference": 0.03333333333333331,
+          "projects": 10,
+          "better": 3,
+          "equal": 7,
+          "worse": 0
+        }
+      },
+      {
+        "metric": "recallAt5",
+        "summary": {
+          "meanDifference": 0.024107142857142848,
+          "projects": 10,
+          "better": 3,
+          "equal": 7,
+          "worse": 0
+        }
+      },
+      {
+        "metric": "ndcgAt5",
+        "summary": {
+          "meanDifference": 0.04176399822085756,
+          "projects": 10,
+          "better": 7,
+          "equal": 3,
+          "worse": 0
+        }
+      }
+    ],
+    "requiredSkillViolations": 0,
+    "resultsReturned": 150,
+    "ineligibleSampled": 50,
+    "ineligibleSampledGradedRelevant": 2,
+    "baselineTies": {
+      "projectsWithTies": 10,
+      "projectsWithStraddlingTie": 6,
+      "tiedCandidates": 65,
+      "eligibleCandidates": 98
+    }
+  },
+  "timing": {
+    "method": "median: middle of sorted samples (mean of the two middle values for even n); p95: nearest-rank, the ceil(0.95*n)-th smallest sample; warm repetitions alternate the computation order (odd: baseline first; even: semantic+hybrid first); the first computation of each project is excluded from warm samples; semantic+hybrid statistics exclude zero-eligible projects (explicitly), and baselineMatched covers exactly the projects in the semantic+hybrid statistics",
+    "warmRepetitions": 5,
+    "baseline": {
+      "projects": 10,
+      "samples": 50,
+      "medianMs": 22.098,
+      "p95Ms": 27.528,
+      "minMs": 13.805,
+      "maxMs": 27.721
+    },
+    "baselineMatched": {
+      "projects": 10,
+      "samples": 50,
+      "medianMs": 22.098,
+      "p95Ms": 27.528,
+      "minMs": 13.805,
+      "maxMs": 27.721
+    },
+    "semanticHybridTotal": {
+      "projects": 10,
+      "samples": 50,
+      "medianMs": 97.779,
+      "p95Ms": 104.451,
+      "minMs": 74.322,
+      "maxMs": 111.483
+    },
+    "semanticHybridEmbeddingCheck": {
+      "projects": 10,
+      "samples": 50,
+      "medianMs": 58.84,
+      "p95Ms": 65.21,
+      "minMs": 35.2,
+      "maxMs": 70.6
+    },
+    "semanticHybridRetrieval": {
+      "projects": 10,
+      "samples": 50,
+      "medianMs": 33.695,
+      "p95Ms": 35.89,
+      "minMs": 27.93,
+      "maxMs": 40.36
+    },
+    "semanticHybridScoring": {
+      "projects": 10,
+      "samples": 50,
+      "medianMs": 0.555,
+      "p95Ms": 1.06,
+      "minMs": 0.18,
+      "maxMs": 2.57
+    },
+    "coldQueryGeneration": [
+      {
+        "projectId": "dd123216-d7fe-8893-b09c-fdae07acec19",
+        "totalMs": 1056.887,
+        "embeddingMs": 998.43,
+        "generationRequests": 1,
+        "identityRequests": 2
+      },
+      {
+        "projectId": "c0a1a946-8ab6-8f7d-8917-893743ed59e4",
+        "totalMs": 174.95,
+        "embeddingMs": 133.17,
+        "generationRequests": 1,
+        "identityRequests": 2
+      },
+      {
+        "projectId": "9ef4c05a-08cf-88c3-84fb-0b173931f44d",
+        "totalMs": 181.229,
+        "embeddingMs": 141.3,
+        "generationRequests": 1,
+        "identityRequests": 2
+      },
+      {
+        "projectId": "2a1c1129-db82-8b2d-abda-b60cb52ebfa3",
+        "totalMs": 169.557,
+        "embeddingMs": 132.31,
+        "generationRequests": 1,
+        "identityRequests": 2
+      },
+      {
+        "projectId": "88bc70c4-e529-82d3-9f2c-149d671ecf87",
+        "totalMs": 170.711,
+        "embeddingMs": 132.23,
+        "generationRequests": 1,
+        "identityRequests": 2
+      },
+      {
+        "projectId": "1a03c26d-68bb-86b7-b4ee-d41d2fcc62f8",
+        "totalMs": 187.704,
+        "embeddingMs": 147.33,
+        "generationRequests": 1,
+        "identityRequests": 2
+      },
+      {
+        "projectId": "0aa9e099-fd00-8f12-8982-81090aed95e2",
+        "totalMs": 180.527,
+        "embeddingMs": 139.31,
+        "generationRequests": 1,
+        "identityRequests": 2
+      },
+      {
+        "projectId": "31240c53-5611-80af-bd32-27824afce926",
+        "totalMs": 200.633,
+        "embeddingMs": 160.85,
+        "generationRequests": 1,
+        "identityRequests": 2
+      },
+      {
+        "projectId": "5e2ce1f8-3fb3-849c-8d83-6e8aa9d14f8a",
+        "totalMs": 177.424,
+        "embeddingMs": 138.68,
+        "generationRequests": 1,
+        "identityRequests": 2
+      },
+      {
+        "projectId": "bb1a27e7-e082-8201-b47d-405cd9ee0cbe",
+        "totalMs": 186.681,
+        "embeddingMs": 147.33,
+        "generationRequests": 1,
+        "identityRequests": 2
+      }
+    ]
+  },
+  "embeddings": {
+    "policy": "Initial formal run: zero held-out project vectors before the run; each held-out query vector is generated once in this run (cold, timed separately) and reused by the warm repetitions. Employee and development-project vectors were prepared before the freeze and verified against it.",
+    "modelId": "embeddinggemma:latest",
+    "modelDigest": "sha256:85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
+    "templateVersion": "tmpl-v1",
+    "dimensions": 768,
+    "employeeVectors": 80,
+    "employeeVectorSetSha256": "50bcd4ac0a55f2bbf64a2f78c4dbb0a7c42e4963c4d2c6105f2ac2824af439c7",
+    "projectVectors": [
+      {
+        "entityType": "project",
+        "entityId": "0aa9e099-fd00-8f12-8982-81090aed95e2",
+        "role": "query",
+        "inputHash": "857e8dfc97e5388cd9c8afd355bea56cc9638c32687e363219810146a53e8e92",
+        "dimensions": 768,
+        "valid": true,
+        "fingerprint": "bfc41af406298fc26b60d0f8dfdfcf8d03d458892844175c55ef11aafaf36abc",
+        "origin": "generated-in-run"
+      },
+      {
+        "entityType": "project",
+        "entityId": "1a03c26d-68bb-86b7-b4ee-d41d2fcc62f8",
+        "role": "query",
+        "inputHash": "9932224fb27786ee9974286b3530a586800c88cd6f467fa154dcc75380cfb427",
+        "dimensions": 768,
+        "valid": true,
+        "fingerprint": "98bf23069ecd87aa74213f87c46b0cd5841d2723bf805b69812a3fd5df1382a6",
+        "origin": "generated-in-run"
+      },
+      {
+        "entityType": "project",
+        "entityId": "2a1c1129-db82-8b2d-abda-b60cb52ebfa3",
+        "role": "query",
+        "inputHash": "1fe5f9aba3dd3144a603dba487348cc8eb066557485c5dee7b080f6c68126b41",
+        "dimensions": 768,
+        "valid": true,
+        "fingerprint": "c84dcf34809ab0e112725bdbd802b4abe3c3ef709e8703e83090548abe0d9c9f",
+        "origin": "generated-in-run"
+      },
+      {
+        "entityType": "project",
+        "entityId": "31240c53-5611-80af-bd32-27824afce926",
+        "role": "query",
+        "inputHash": "0a5f7000db615731c1ed7af0d7b6f882a934f2dd9b79b6be90b3569844ca094f",
+        "dimensions": 768,
+        "valid": true,
+        "fingerprint": "486761ede062bde0b4e8743d5aaa2ff2f535995b35a8c6c5dd048c06b40dd96c",
+        "origin": "generated-in-run"
+      },
+      {
+        "entityType": "project",
+        "entityId": "5e2ce1f8-3fb3-849c-8d83-6e8aa9d14f8a",
+        "role": "query",
+        "inputHash": "3813297c255dc163b909fabc2825543a67702dedfd42597d8be535b2f66e2030",
+        "dimensions": 768,
+        "valid": true,
+        "fingerprint": "b523d74cfadbedb36399da02473bca603d63a79394820f70ce64651362e995e2",
+        "origin": "generated-in-run"
+      },
+      {
+        "entityType": "project",
+        "entityId": "88bc70c4-e529-82d3-9f2c-149d671ecf87",
+        "role": "query",
+        "inputHash": "74ec54d270c303dfcdc8dc1cf0c4c19f837bfe202cb099a4d61c6c4acdfdb2d1",
+        "dimensions": 768,
+        "valid": true,
+        "fingerprint": "d13b269ccb31375ae58a02dae2e757f973f92c9ea1b20b7294618b183de61f69",
+        "origin": "generated-in-run"
+      },
+      {
+        "entityType": "project",
+        "entityId": "9ef4c05a-08cf-88c3-84fb-0b173931f44d",
+        "role": "query",
+        "inputHash": "0e2b401c0a4fd0cb09f245a59d4a80338f4c6813111c0a9423484bdd2c4c19a6",
+        "dimensions": 768,
+        "valid": true,
+        "fingerprint": "4984368d4ca0f9012c711330e58a9662e87204a9972cd6cdcacd38b00d56c5c6",
+        "origin": "generated-in-run"
+      },
+      {
+        "entityType": "project",
+        "entityId": "bb1a27e7-e082-8201-b47d-405cd9ee0cbe",
+        "role": "query",
+        "inputHash": "a0ce37eb5b58d5413e9344f234d20430ba049738881904844c74d3e168fe795d",
+        "dimensions": 768,
+        "valid": true,
+        "fingerprint": "0c6eec15850cb83ca3745353b4eb9a8367754b1040f39fa2a298575c83633c73",
+        "origin": "generated-in-run"
+      },
+      {
+        "entityType": "project",
+        "entityId": "c0a1a946-8ab6-8f7d-8917-893743ed59e4",
+        "role": "query",
+        "inputHash": "ec5e2990dc59a9a8696c7e17f4aa1de60e83378ee321c395a0af6978de94a9dd",
+        "dimensions": 768,
+        "valid": true,
+        "fingerprint": "d039509ba850e176b9ea32686178c418ba773ad9bf9c544018c44864a629c205",
+        "origin": "generated-in-run"
+      },
+      {
+        "entityType": "project",
+        "entityId": "dd123216-d7fe-8893-b09c-fdae07acec19",
+        "role": "query",
+        "inputHash": "6593af1c96229c9ba21328e55d3d0be716a5285bb32724b1514dec459bc65d25",
+        "dimensions": 768,
+        "valid": true,
+        "fingerprint": "3a2357a66bfad891c8eb2674b14e46f803d4f2b7a84fdcb9783a7d4524d0d436",
+        "origin": "generated-in-run"
+      }
+    ],
+    "generationRequests": 10,
+    "identityRequests": 70,
+    "generated": 10,
+    "reused": 638
+  },
+  "failures": [],
+  "notes": [
+    "Ranking provider fee: $0 (local Ollama and PostgreSQL; no Claude calls). This is not a total computational cost.",
+    "S = (c + 1) / 2 compresses the observed cosine range; see each project's semanticSpread.",
+    "Exact comparison applies to computed scores; pgvector cosine distances are floating point (deterministic on one machine and software stack, not guaranteed bit-identical elsewhere)."
+  ],
+  "rankingsSha256": "48e0cfebd350fcaf82bf32b7dcf81c298f57f33d3ce561bace748e779500e511",
+  "environment": {
+    "dotnetRuntime": ".NET 10.0.16",
+    "os": "macOS 27.2.1",
+    "architecture": "Arm64",
+    "processorCount": 10,
+    "packages": [
+      {
+        "key": "Microsoft.EntityFrameworkCore",
+        "value": "10.0.15"
+      },
+      {
+        "key": "Npgsql",
+        "value": "10.0.4"
+      },
+      {
+        "key": "Npgsql.EntityFrameworkCore.PostgreSQL",
+        "value": "10.0.4"
+      },
+      {
+        "key": "Pgvector",
+        "value": "0.3.2"
+      },
+      {
+        "key": "Pgvector.EntityFrameworkCore",
+        "value": "0.3.0"
+      }
+    ],
+    "ollamaVersion": null
+  }
+}

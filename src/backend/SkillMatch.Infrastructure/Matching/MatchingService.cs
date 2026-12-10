@@ -9,6 +9,7 @@ using SkillMatch.Core.Matching;
 using SkillMatch.Core.Validation;
 using SkillMatch.Infrastructure.Common;
 using SkillMatch.Infrastructure.Embeddings;
+using SkillMatch.Infrastructure.Evaluation;
 using SkillMatch.Infrastructure.Health;
 using SkillMatch.Infrastructure.Persistence;
 
@@ -170,10 +171,41 @@ public sealed class MatchingService(
     /// Computes baseline and, when requested, semantic and hybrid rankings for one project from one consistent snapshot.
     /// Never substitutes baseline for semantic/hybrid: when vectors cannot be completed, <see cref="MatchComputation.Semantic"/>
     /// and <see cref="MatchComputation.Hybrid"/> are null and <see cref="MatchComputation.Failures"/> says why. HTTP callers
-    /// apply the interactive fallback; the formal evaluation runner must fail instead. The held-out guard is applied by
-    /// callers and again by <see cref="EmbeddingService"/> before any project vector is generated.
+    /// apply the interactive fallback; the formal evaluation runner must fail instead. This method itself refuses held-out
+    /// projects and an invalid guard (also for baseline-only computation); <see cref="EmbeddingService"/> re-checks before
+    /// any project vector is generated. Held-out projects can only be ranked through the freeze-gated overload (D86).
     /// </summary>
-    public async Task<MatchComputation?> ComputeAsync(Guid projectId, bool includeSemantic, CancellationToken cancellationToken)
+    public Task<MatchComputation?> ComputeAsync(Guid projectId, bool includeSemantic, CancellationToken cancellationToken)
+    {
+        if (guard.Check(projectId) != HeldOutDecision.Allowed)
+        {
+            throw new InvalidOperationException(
+                "Ranking refused: held-out project or invalid guard configuration. Held-out projects are ranked only by the freeze-gated evaluation runner.");
+        }
+
+        return ComputeCoreAsync(projectId, includeSemantic, null, cancellationToken);
+    }
+
+    /// <summary>
+    /// Freeze-gated computation for the SM-06 evaluation runner only (D71, D86). A held-out project is accepted only when
+    /// <paramref name="authorization"/> permits it on the exact connected database; the same production snapshot,
+    /// scoring and ranking code runs. Not reachable from the API, configuration or the ordinary CLI commands.
+    /// </summary>
+    internal Task<MatchComputation?> ComputeAsync(Guid projectId, bool includeSemantic, FrozenEvaluationAuthorization authorization, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(authorization);
+        var decision = guard.Check(projectId);
+        var permitted = decision == HeldOutDecision.Allowed
+            || (decision == HeldOutDecision.Locked && authorization.Permits(projectId, db.Database.GetDbConnection().Database));
+        if (!permitted)
+        {
+            throw new InvalidOperationException("Ranking refused: the project is not covered by the verified evaluation authorization, or the guard configuration is invalid.");
+        }
+
+        return ComputeCoreAsync(projectId, includeSemantic, authorization, cancellationToken);
+    }
+
+    private async Task<MatchComputation?> ComputeCoreAsync(Guid projectId, bool includeSemantic, FrozenEvaluationAuthorization? authorization, CancellationToken cancellationToken)
     {
         MatchComputation? result = null;
         decimal embeddingMs = 0;
@@ -192,8 +224,10 @@ public sealed class MatchingService(
                 var preRanking = Rank(pre);
                 if (preRanking.EligibleCount > 0)
                 {
-                    refresh = await embeddings.EnsureCurrentAsync(
-                        new EmbeddingTargets(preRanking.Results.Select(r => r.EmployeeId).ToList(), [projectId]), cancellationToken);
+                    var targets = new EmbeddingTargets(preRanking.Results.Select(r => r.EmployeeId).ToList(), [projectId]);
+                    refresh = authorization is null
+                        ? await embeddings.EnsureCurrentAsync(targets, cancellationToken)
+                        : await embeddings.EnsureCurrentAsync(targets, authorization, cancellationToken);
                 }
 
                 embeddingMs += Ms(clock);

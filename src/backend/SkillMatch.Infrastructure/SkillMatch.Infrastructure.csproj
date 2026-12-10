@@ -6,6 +6,11 @@
     <ProjectReference Include="..\SkillMatch.Core\SkillMatch.Core.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <!-- Approved SM-06 test seams (D87): the evaluation database target and fixture seeding are internal. -->
+    <InternalsVisibleTo Include="SkillMatch.UnitTests" />
+    <InternalsVisibleTo Include="SkillMatch.IntegrationTests" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />

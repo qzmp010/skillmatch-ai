@@ -1,0 +1,686 @@
+{
+  "format": "freeze-v1",
+  "experimentVersion": "experiment-v1",
+  "createdAt": "2026-12-10T04:39:17.664829+00:00",
+  "implementation": {
+    "commit": "328bbe54692d1ef82cf1d81931266493231b2766",
+    "tree": "5e930a2d7ed140abf375a1fbaafd0eabd3a7a842",
+    "buildCommit": "328bbe54692d1ef82cf1d81931266493231b2766",
+    "runnerVersion": "eval-runner-v1",
+    "metricsVersion": "metrics-v1"
+  },
+  "data": {
+    "datasetVersion": "synthetic-v1",
+    "datasetSha256": "c04b78f02faa21030096e35dc4d63f2d44eb8b34cd19206af1ea16f06356fe84",
+    "employees": 80,
+    "projects": 15,
+    "skills": 86,
+    "aliases": 67,
+    "labelsFormat": "labels-v1",
+    "labelsSha256": "78fdcdba6aafd0694673190960548181fd2f331bc4baf4c250f6c7e8d235154c",
+    "reviewedEligibleLabels": 98,
+    "reviewedIneligibleSampleLabels": 50,
+    "splitSha256": "034d69fb51a7864a4baaeb08fc056181f78b8c46b02522a6a97ad810d5880d89",
+    "devProjectIds": [
+      "52059830-daf8-8cd5-972f-c6bfea32a248",
+      "8d75c217-cc60-81f7-a8a3-1ee5a1346eb6",
+      "aed308c3-629a-8199-9bed-46923c63e28a",
+      "5bb69276-73c9-8d30-8f3a-c5610937dfb8",
+      "68073437-80f7-810b-b385-72af16416d0c"
+    ],
+    "testProjectIds": [
+      "dd123216-d7fe-8893-b09c-fdae07acec19",
+      "c0a1a946-8ab6-8f7d-8917-893743ed59e4",
+      "9ef4c05a-08cf-88c3-84fb-0b173931f44d",
+      "2a1c1129-db82-8b2d-abda-b60cb52ebfa3",
+      "88bc70c4-e529-82d3-9f2c-149d671ecf87",
+      "1a03c26d-68bb-86b7-b4ee-d41d2fcc62f8",
+      "0aa9e099-fd00-8f12-8982-81090aed95e2",
+      "31240c53-5611-80af-bd32-27824afce926",
+      "5e2ce1f8-3fb3-849c-8d83-6e8aa9d14f8a",
+      "bb1a27e7-e082-8201-b47d-405cd9ee0cbe"
+    ],
+    "ineligibleSampleSha256": "537470e27d4c5754dfdd260ebd0df3fdb2a4f24f9c7eadca24666ef9c8f447b3",
+    "ineligibleSampleSeed": "sm02-v1",
+    "ineligibleSampleSize": 5
+  },
+  "matching": {
+    "eligibilityVersion": "eligibility-v1",
+    "scoringVersion": "scoring-v1",
+    "requiredWeight": 0.45,
+    "preferredWeight": 0.40,
+    "experienceWeight": 0.15,
+    "defaultTargetYears": 5,
+    "structuredWeight": 0.60,
+    "semanticWeight": 0.40,
+    "semanticFormula": "S = clamp((cosineSimilarity + 1) / 2, 0, 1), cosineSimilarity = 1 - pgvector cosine distance",
+    "tiePolicy": "exact comparison keys (baseline: exact B; hybrid: exact H = 3/5 B + 2/5 S; semantic: S as double), then canonical UUID ascending"
+  },
+  "embedding": {
+    "modelId": "embeddinggemma:latest",
+    "modelDigest": "sha256:85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
+    "dimensions": 768,
+    "templateVersion": "tmpl-v1",
+    "documentPrefix": "title: none | text: ",
+    "queryPrefix": "task: search result | query: ",
+    "truncate": false,
+    "employeeVectors": 80,
+    "employeeVectorSetSha256": "50bcd4ac0a55f2bbf64a2f78c4dbb0a7c42e4963c4d2c6105f2ac2824af439c7",
+    "devProjectVectors": 5,
+    "devProjectVectorSetSha256": "ebc55ed5bd80722802a8689fba79b913e3c6ee62513f467cd4a06910b2d732d0",
+    "heldOutProjectVectors": 0
+  },
+  "metrics": {
+    "version": "metrics-v1",
+    "k": 5,
+    "relevantGrade": 2,
+    "gain": "2^grade - 1",
+    "policies": "P@5 denominator fixed at 5 (missing slots non-relevant); R@5 undefined when the eligible pool has no relevant candidate; NDCG@5 undefined when IDCG = 0 (IDCG from the eligible pool); undefined values are excluded from macro averages with explicit denominators; a held-out project is in the primary metrics only with a non-empty eligible pool fully covered by reviewed labels; an unjudged eligible candidate or a pool that differs from the label pool fails the formal run; sampled ineligible judgments are reported separately as n of m sampled and never enter relevance denominators.",
+    "tieAwareMethod": "Expected P/R/NDCG@5 over uniformly random orderings within each tie group: each position occupied by a group receives the group's mean gain and mean relevance; tie groups straddling rank 5 are listed.",
+    "warmRepetitions": 5,
+    "latencyMethod": "median: middle of sorted samples (mean of the two middle values for even n); p95: nearest-rank, the ceil(0.95*n)-th smallest sample"
+  },
+  "database": {
+    "name": "skillmatch_eval",
+    "serverVersion": "17.12 (Debian 17.12-1.pgdg12+1)",
+    "vectorExtensionVersion": "0.8.7",
+    "strictVerification": "passed"
+  },
+  "effectiveConfiguration": [
+    {
+      "key": "Ollama:BaseUrl",
+      "value": "http://127.0.0.1:11434"
+    },
+    {
+      "key": "Ollama:Dimensions",
+      "value": "768"
+    },
+    {
+      "key": "Ollama:Model",
+      "value": "embeddinggemma:latest"
+    },
+    {
+      "key": "Ollama:ModelDigest",
+      "value": "sha256:85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1"
+    },
+    {
+      "key": "Ollama:TagsTimeoutSeconds",
+      "value": "3"
+    },
+    {
+      "key": "Ollama:TimeoutSeconds",
+      "value": "30"
+    },
+    {
+      "key": "Embedding:BatchSize",
+      "value": "16"
+    },
+    {
+      "key": "Embedding:RefreshDeadlineSeconds",
+      "value": "180"
+    },
+    {
+      "key": "Embedding:TimeoutSeconds",
+      "value": "30"
+    },
+    {
+      "key": "Matching:SplitFile",
+      "value": "data/evaluation/v1/split.json"
+    }
+  ],
+  "experimentFiles": [
+    {
+      "path": "Directory.Build.props",
+      "sha256": "fd2bb0cc3d98a2eb68277eb1c492942429d0e7ff94eac57b13129cf057ecacb8"
+    },
+    {
+      "path": "Directory.Packages.props",
+      "sha256": "503eeab66b19b2ed9b3a69c9c455a80a6c03e64517de4f0e62e27ca5d086134d"
+    },
+    {
+      "path": "SkillMatch.slnx",
+      "sha256": "28e8056ed2faf772e0952577c6a1466f745a61485b82ecd15287fa52df14e371"
+    },
+    {
+      "path": "compose.yaml",
+      "sha256": "9bf49e786e70fc23f8d95354b6a386251d2cc3e73fff160064c4ea8987fe100a"
+    },
+    {
+      "path": "data/evaluation/README.md",
+      "sha256": "2c018f05a0a912fcf5d03f5e1586987169fe4bc66708af5f2937b5b73fd2c274"
+    },
+    {
+      "path": "data/evaluation/v1/ineligible-sample.json",
+      "sha256": "537470e27d4c5754dfdd260ebd0df3fdb2a4f24f9c7eadca24666ef9c8f447b3"
+    },
+    {
+      "path": "data/evaluation/v1/labels.json",
+      "sha256": "78fdcdba6aafd0694673190960548181fd2f331bc4baf4c250f6c7e8d235154c"
+    },
+    {
+      "path": "data/evaluation/v1/split.json",
+      "sha256": "034d69fb51a7864a4baaeb08fc056181f78b8c46b02522a6a97ad810d5880d89"
+    },
+    {
+      "path": "data/synthetic/v1/README.md",
+      "sha256": "fcdfa65e560df8564e1ccd4910c183ba61b2503e49137ab78861f0c5538613b6"
+    },
+    {
+      "path": "data/synthetic/v1/employees.json",
+      "sha256": "62fe0d0abd52176cfb413a9cd97364a7292c1d6643c77df0e7d9177ee539a3b6"
+    },
+    {
+      "path": "data/synthetic/v1/projects.json",
+      "sha256": "3b6e261fa7a437451147eb167864427174b7bf73f8aee0c72d024d67904eb77d"
+    },
+    {
+      "path": "data/synthetic/v1/skills.json",
+      "sha256": "bb4e8f7a4751ab960ce195760b41da63d81660346875a0418c3003e4fe59ee8b"
+    },
+    {
+      "path": "docker/db/init/01-create-test-db.sql",
+      "sha256": "5f3417ba3323851a4dae80aee55af8570b770c627160bc2614132c000bc77269"
+    },
+    {
+      "path": "docker/db/init/02-create-eval-db.sql",
+      "sha256": "7353101bd73e260ed05f904909c9c9d6e36e8a4c2bf7c02a3e375ff7516479be"
+    },
+    {
+      "path": "global.json",
+      "sha256": "7461f8af56263410ffc1995d56349dc64a8fd3b760e9ca421491538806d69632"
+    },
+    {
+      "path": "src/backend/SkillMatch.Api/Endpoints/EmbeddingEndpoints.cs",
+      "sha256": "c90b42fae4b6dfdd5742add3eb8f4741bb0b94c82dfc44958639dc37e9ed2bcb"
+    },
+    {
+      "path": "src/backend/SkillMatch.Api/Endpoints/EmployeeEndpoints.cs",
+      "sha256": "66aadd63d8508346239b63d98055b0a8975bb93de8a95f6092fd5c434f0e6a7c"
+    },
+    {
+      "path": "src/backend/SkillMatch.Api/Endpoints/EvaluationEndpoints.cs",
+      "sha256": "dc86f825666230fd5aef0e1f54c206778bc826fd1b9202df55e7c34922d59dcd"
+    },
+    {
+      "path": "src/backend/SkillMatch.Api/Endpoints/ExtractionEndpoints.cs",
+      "sha256": "61bb90d3fda0aa43c8118bf65d17222cdf8a516432a1b22337333f1ca9094cf5"
+    },
+    {
+      "path": "src/backend/SkillMatch.Api/Endpoints/HealthEndpoints.cs",
+      "sha256": "e656f41474e0e039f774337547c31f469bbcf79e0e60694c9cd2b0e1f3fe781e"
+    },
+    {
+      "path": "src/backend/SkillMatch.Api/Endpoints/MatchEndpoints.cs",
+      "sha256": "75c8522f7162b7b2d736bb14e9715924a140450b5c6fda4b7ab2070ef777150d"
+    },
+    {
+      "path": "src/backend/SkillMatch.Api/Endpoints/ProjectEndpoints.cs",
+      "sha256": "a52f94da579fc812e87b8c8219ba15e8ced512bbb344221289e66ef549200cd7"
+    },
+    {
+      "path": "src/backend/SkillMatch.Api/Endpoints/ResultMapping.cs",
+      "sha256": "912c9a8390e478b1c62dd254a3ac5559154180450044a9b218acd9cbf8885cf9"
+    },
+    {
+      "path": "src/backend/SkillMatch.Api/Endpoints/SkillEndpoints.cs",
+      "sha256": "672432719804f2862128bb6bd1d5d48fd01319ee973891070eff0c14ab9f868b"
+    },
+    {
+      "path": "src/backend/SkillMatch.Api/Program.cs",
+      "sha256": "2195d04a5ce7d0ed22929c2d3f3fa00f99e754030709de30d7f4a2f985cd1790"
+    },
+    {
+      "path": "src/backend/SkillMatch.Api/Properties/launchSettings.json",
+      "sha256": "fc0419deceec008038666a0323672eb9073e14e92d1d68e51a85b0e125f5433f"
+    },
+    {
+      "path": "src/backend/SkillMatch.Api/SkillMatch.Api.csproj",
+      "sha256": "40d193f981544334e9b4ab4c1bc5d7aa2f7b2ffb60ad0b5d7325cbec97ae1f1a"
+    },
+    {
+      "path": "src/backend/SkillMatch.Api/appsettings.Development.json",
+      "sha256": "817db0bf2ecca78364c41dbaf7949bf2504cf47a1c3d0d54f3be8178fefc030b"
+    },
+    {
+      "path": "src/backend/SkillMatch.Api/appsettings.json",
+      "sha256": "8aad43c0aa213815211c7a397d941e783e6d1c0c47d8d13bc578c7683d5c1e8c"
+    },
+    {
+      "path": "src/backend/SkillMatch.Cli/CliOptions.cs",
+      "sha256": "b7e66c59ee7a325f7be737cdeff040e921ab1185b13d3616bfa7c26838ff02f1"
+    },
+    {
+      "path": "src/backend/SkillMatch.Cli/Commands.cs",
+      "sha256": "651bd2ba7ea4483ef54e082d57a5a966257bb3d039734e816ae3c17e5d8cd91a"
+    },
+    {
+      "path": "src/backend/SkillMatch.Cli/EvaluateCommands.cs",
+      "sha256": "70ef94e27a503e55891a8e5e7e216a3817c96fceb18e417d581a0fdfe9b3d1dc"
+    },
+    {
+      "path": "src/backend/SkillMatch.Cli/Program.cs",
+      "sha256": "aa31ba6f37ef64ba8024ba2d9f749c4b5c91776b8e936055f80c8d344e698ea7"
+    },
+    {
+      "path": "src/backend/SkillMatch.Cli/RepoPaths.cs",
+      "sha256": "626e12458f7467a2dcc248b266b6500b25051bd47de753e3d8863823ab2203d1"
+    },
+    {
+      "path": "src/backend/SkillMatch.Cli/SkillMatch.Cli.csproj",
+      "sha256": "82c9882564a9d026ae2603c4621b46ce192c464b4ec361bc5fe371ce6fe21d2c"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Dataset/DatasetModels.cs",
+      "sha256": "9299d767098417df99105b7c7e1fd8a586f1dbd230e7bbb1d3fcfd80c95cde53"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Dataset/DatasetValidator.cs",
+      "sha256": "1b0b22e865c4a018bfe635408224aed53e91974d4a31f290fe6249807bcc1076"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Dataset/DeterministicGuid.cs",
+      "sha256": "9e6f672880ade33079b0b49f32e9a4314698736af03608c4e81409fc3d64a5d8"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Dataset/InputNormalizer.cs",
+      "sha256": "20386b52fcbe66deaeeeb4d3986b98482ac87217699a5d1cd46cc24a44741bfb"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Dataset/RecordFingerprint.cs",
+      "sha256": "b076f5749fe994ff3dd0e2593ebdb03e4be94c107be6a497d8bb6327931ceeb9"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Dataset/SyntheticDataset.cs",
+      "sha256": "d7d2bc325da3d28c68d82f4fb63a6a77a11e4ff077590c83da6a517114492767"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Domain/DomainValues.cs",
+      "sha256": "903561d4bdc485d89b9a1d703367db7e42185ea632f20c92912c91e75f3ec8f9"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Domain/Entities.cs",
+      "sha256": "aefed05a36bc940c8f00635c9106935dae69d97c9edadcb0faedd9f004d5af7f"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Embeddings/CanonicalText.cs",
+      "sha256": "a748f297689f6b749705f01f98ea09d7db56fa6788d725a567ce34c25bbd9e58"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Embeddings/EmbeddingIdentity.cs",
+      "sha256": "d784d9079f6318b096da77cf117303f9a54e5defa2670b208e67646aeace4ac6"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Embeddings/VectorValidation.cs",
+      "sha256": "ff87cd1881a0fc6fda77764897c7ffcca5b6cf2cd2e76ecb283d50a969af6815"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Evaluation/Csv.cs",
+      "sha256": "6d413f1370c210a65f6216d4fe1937ec0c448fce24698df732058902a54391b4"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Evaluation/EvaluationFiles.cs",
+      "sha256": "3cb014261e6035dc7d42b45e9856783fef281c8c60e3572065999378b1de9cef"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Evaluation/EvaluationSummary.cs",
+      "sha256": "343f000b1ed91611046165823d7c70f31d10a772c92d25b5c365b29e1adeec8c"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Evaluation/FreezeManifest.cs",
+      "sha256": "4d8c1a9be82a606f40779cd84284d17b9d341929ac1a921fcaf960bad107c92e"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Evaluation/LabelPools.cs",
+      "sha256": "5c1d51a43bd1ff09c54f6424933abb890c8b08132c3258a1ab82ebece8b85043"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Evaluation/LabelsValidator.cs",
+      "sha256": "068207b0238f42cc8dc7fdad550617dff86ce4303b3447e72ff7f45b8e5c1079"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Evaluation/RankingMetrics.cs",
+      "sha256": "6b60956c3c82a52791438f11bcca12dc88c348a5beb334c39829bb71e3f09d22"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Evaluation/ReviewWorkflow.cs",
+      "sha256": "adf15061f688a248c8932b0b37044ac9060b400877bd326500002e535efa4ac3"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Extraction/EvidenceText.cs",
+      "sha256": "a8f990fb7493e4e0a208ae3c4c5198deb037dc857aa7badfded4c4fdb2f12b5a"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Extraction/ExtractionPrompt.cs",
+      "sha256": "8b081b78889d5f41b4fa4f9494b6033e003159157dc78cdf68ef64572a9961bd"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Extraction/ExtractionResponseParser.cs",
+      "sha256": "1a40845f0d3cfe44fb10fbbd98ccb559727108d383f3503a45373af3e74b09a0"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Extraction/SuggestionRules.cs",
+      "sha256": "ebf26334c52adb3a66be01a9a29ec4b8fb618bf3693a0df9d0aef3ca401e5821"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Extraction/SuggestionValidator.cs",
+      "sha256": "a792fd7024216532c07eb0263e7ecb60a997186ca70818ce8d9fbe5193a0731b"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Matching/BaselineScorer.cs",
+      "sha256": "2742612a92dea621d0f518de23f4385211419413293f0c79033c6205bbc0f96f"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Matching/CanonicalUuidOrder.cs",
+      "sha256": "9889787696f08df0ae4b583d49f249072c2532b28549618b527eb53734bc0891"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Matching/EligibilityRules.cs",
+      "sha256": "333ed13bc11463bb081fae4afa2d097f989159c39ea663f038ce64bbf8380d22"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Matching/ExactDecimal.cs",
+      "sha256": "397bfffbfdecf15c8c853a6532b50ae56dc3e94d7998e28a5c7455ef7805b9e5"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Matching/ExactRational.cs",
+      "sha256": "bb7909f59e7b335a8efc3eba2747e0a9862c5ff43eb498c182d55669f891efd8"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Matching/HeldOutSplitPolicy.cs",
+      "sha256": "875afe1b195de189678561ecb06ab5ab7a2d4f5194e6f73897942f3740aa64de"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Matching/MatchExplanationBuilder.cs",
+      "sha256": "7735a7bd7ec54bdc6191b52aed1fe39f16b60a0c20f729d12d82f6e216c61b1b"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Matching/SemanticHybridScorer.cs",
+      "sha256": "f483a11420274eed8c8a590c9b89877cc44f955ed7ee8f2b9ffbcc1c9c1b7746"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/SkillMatch.Core.csproj",
+      "sha256": "6d7e4dee669d496c35b1a4a667151986ca9e271f21d6d739c221031bf425ea88"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Skills/SkillNameNormalizer.cs",
+      "sha256": "8128cc16be67f4082347933807c133f5feddb73a9ab726cbebed8c983d0cb0c1"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Validation/EntityValidators.cs",
+      "sha256": "a7085c0395381ec75c904daa2c2252c977e596e732f71434edc9532879446d3e"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Validation/FieldLimits.cs",
+      "sha256": "a1492e339db15a3b9bfe2cdabbd87caab9087407362ecd6817571028b4097cac"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Validation/Inputs.cs",
+      "sha256": "9bdce3a4fb8aecaf5a1c1cd41658374002879c53736fae9348e82996b59841f4"
+    },
+    {
+      "path": "src/backend/SkillMatch.Core/Validation/ValidationErrors.cs",
+      "sha256": "d5719e72f86e3e250fb22cc56af742db66ab89cf291e1cef7d5f9f18ed044135"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Catalog/CatalogLock.cs",
+      "sha256": "9124f712db92a5f2212e7763beddec107aef662374f2e8c8489a17a34fa3dfff"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Catalog/SkillCatalogService.cs",
+      "sha256": "d26584a07899ae725a84b6a0a8a859f44ed95b01f93ed0cfa37ee6f56bbcb8a7"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Common/ServiceResult.cs",
+      "sha256": "4c594055acf732a4c3dde62f6572f6f3874237f3fd64025b5448d27616346a27"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Configuration/AnthropicOptions.cs",
+      "sha256": "6b4b528e795db4b2b60cb9d4e000aba9d94e935813de69cef7f1d198ee96f195"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Configuration/OllamaOptions.cs",
+      "sha256": "2c883d3c7f3aa75be133014319e6bab04188e57eb8412a4dbf1dd330df6aa158"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Embeddings/EmbeddingService.cs",
+      "sha256": "04786994e0ab52a7d3874e30ae0592dedd255c65e51a22c1fdd40309b0e2e310"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Embeddings/EmbeddingSources.cs",
+      "sha256": "71291bde7f5f26d82ff061575545e2000e36c6220f46a9d725cf9f7a466c463f"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Embeddings/IEmbeddingProvider.cs",
+      "sha256": "44e74b77c8ef9248e5f2e0eea18e6c818b40f67839999f54a9e0bde6e66b9421"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Embeddings/OllamaEmbeddingProvider.cs",
+      "sha256": "745ac8e5f2b7d05d07ca864b5c59316c79ba39e80fb3a5495b0da65bc5ce5138"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Employees/EmployeeService.cs",
+      "sha256": "bbc10c31b7fcaee05cb240ae37e3cb3436584c0f29403c06b966151421450401"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Evaluation/EvaluationArtifacts.cs",
+      "sha256": "3c2e6cfbcaa4d045c623b0ab98f984d032cfcc59f0dd601da48b271211d1e140"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Evaluation/EvaluationDatabaseGuard.cs",
+      "sha256": "6a94cf54b5d31b6fbf33c3aee52f43f4e068017cb4d062e47af41863bc9a2b69"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Evaluation/EvaluationFreeze.cs",
+      "sha256": "ff1575ad735be1ec1bc92f87f3e0657026df0cf56fb42925e4d638c6e6a0e968"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Evaluation/EvaluationInputs.cs",
+      "sha256": "eba9db36f910f73bf4bf20892716a02f13eef10386f4638336170b2f1f2a188b"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Evaluation/EvaluationRunner.cs",
+      "sha256": "ee71c50ea051ad75cb2b7279e30d28f22ba181256bdadbb7e2733b018ce067d2"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Evaluation/EvaluationServiceCollectionExtensions.cs",
+      "sha256": "d30bd597406de48fb9070f694f6180b13f1a75e83fb8c4891862fe0dc89e3aab"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Evaluation/EvaluationVectors.cs",
+      "sha256": "3cd77b14b50716c22855ca7b6675e45dea38aa7d6bdc43983400ed11e77fa7fc"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Evaluation/FrozenEvaluationAuthorization.cs",
+      "sha256": "05ed9839655db48cbeeb86d7190cc83ad81845a1ba051b275e9834a9df6818ac"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Evaluation/StrictDatasetVerifier.cs",
+      "sha256": "20a90a3080d39ec0cd9427f18669df8b22058c86f4678899c93cd547efa14bb2"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Evaluation/WorkingTree.cs",
+      "sha256": "97b83af79dccb06756e3b4b2780e43c9369d175e4495fd2701308bad50016696"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Extraction/AnthropicGenerativeAiProvider.cs",
+      "sha256": "2c70f307ae9da6da8b80274be2ddb8a86ca2b4526c8bc249c8caa39e482aef34"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Extraction/CostEstimator.cs",
+      "sha256": "5b0ced800e1df937c689f699f1f06fa5f550f9a700529c7303da65e79581afd2"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Extraction/ExtractionGate.cs",
+      "sha256": "d42e47222cc7fcc4251caeaa941efffcfc8fe0875faa95cc06fd92d90f5e75d0"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Extraction/ExtractionModels.cs",
+      "sha256": "bb8bdd89f2ccd7581a238dfff09a5c72e9a37a25d4157c87534dca2e1c86aeeb"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Extraction/ExtractionServiceCollectionExtensions.cs",
+      "sha256": "a46df735f84458468ab28a609eb225cc73f9993e78cf12162dcd9b91161a1b45"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Extraction/IGenerativeAiProvider.cs",
+      "sha256": "12f66ed88de313a6385763ecdf588655d193f35d91a2a2b02f1e904327dc8b64"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Extraction/SkillExtractionService.cs",
+      "sha256": "f71dc757b42914bb0b125c92788d8409f64a866264767bd45cada03f832e5b40"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Health/EmbeddingVerificationStartupService.cs",
+      "sha256": "51bde049350b90502ba61966311d648a6b10d951200f3db669ced6369c83ea27"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Health/EmbeddingVerifier.cs",
+      "sha256": "0814041ad7f096a34e35481570b67074d414a27d1a241db2cf58948867a5f4fd"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Health/HealthModels.cs",
+      "sha256": "8fbcec8cd5ee22ba4b62b8d0dfd93166c6277c31852d5137a625f4704f773ed1"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Health/HealthService.cs",
+      "sha256": "8915af0fc71159c90cf86125de49bd4b22a526c43da5e4a1de47ccd2c9818217"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Health/HealthServiceCollectionExtensions.cs",
+      "sha256": "dbb195d0410b850ab977ddda67eb29adb7c97bbfef4f0ab4d71e31c213259107"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Matching/HeldOutProjectGuard.cs",
+      "sha256": "692b9c05e2ac1ba20ae8ba1d052f503898c86f0b9611296d74923b481f9991a2"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Matching/MatchModels.cs",
+      "sha256": "2b7da054bf8d98a3656f726ffd082e833498a56ff8db4738dcb0f69a7c9cfa48"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Matching/MatchingService.cs",
+      "sha256": "a12b2ebae04d24c108e879fecea8155c02b461e9eb5e18a6295435d881011e70"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Matching/MatchingServiceCollectionExtensions.cs",
+      "sha256": "36510f4d2812ec6af53a1faecc85020c6573cd285d1d5eb9be1570bf73f8bd9f"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Ollama/IOllamaClient.cs",
+      "sha256": "2cf2dcdd353b953a171bd8c70c490fec44b774c0674f1f728fa6d3adc28e6801"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Ollama/OllamaClient.cs",
+      "sha256": "42eb70cca7faecef75928056eb8380e02877a664beaf95facfdc48e74f3cd05e"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Persistence/Configurations/DomainConfigurations.cs",
+      "sha256": "3f704bcd7b1c5d8922eefb5167a7aafb50f31532c28b8695fcbf84efd6941f53"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Persistence/Configurations/EmbeddingConfigurations.cs",
+      "sha256": "81750df022b59d90d5d7bf013df7e3b2ba47557a1cd3d16bbcc6b7bf646f8349"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Persistence/DatabaseHealthProbe.cs",
+      "sha256": "8ac562b88ced9e6f699b703b8ae92f3df516a69546fa7a1b2dc3a282d535a4b9"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Persistence/DbErrors.cs",
+      "sha256": "53e4112cd7eb5416a7f3e0efd0988d2a316c5d3f01d6de7558c1c4509a14b442"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Persistence/EmbeddingEntities.cs",
+      "sha256": "01b10ccf5b2f1c717e8cc6e8e5649e0093451712abfee8ed70c6390e214b35ca"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Persistence/EntityMapping.cs",
+      "sha256": "1570c787dad5200ab6acda2d154136f3234fb65cd20e2a469eb28d806f68e869"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Persistence/Migrations/20261208080631_InitialVectorExtension.Designer.cs",
+      "sha256": "cb49d58e88f65c339c9a520310dc6409c28caa594e13a0a8e5acb3ab2f6a15d3"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Persistence/Migrations/20261208080631_InitialVectorExtension.cs",
+      "sha256": "ba6cdd0c2895dce3334fa8c1afc90c09d38ab50d1dd21aea6c131c65662c88e2"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Persistence/Migrations/20261208201618_Sm02DomainSchema.Designer.cs",
+      "sha256": "f7527b42c6352c9ff6f2856f5910d6db15ade1987e3a70598b09845cb6df04d9"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Persistence/Migrations/20261208201618_Sm02DomainSchema.cs",
+      "sha256": "9b057a90218bbde51e817349a095bc57b0c587c7eb1fcbe115d37dd8e9ab2798"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Persistence/Migrations/20261208223722_Sm04Embeddings.Designer.cs",
+      "sha256": "4ee72bcc983cadf27ec5dc92d8f73c610cba832bcff9f085f98a6d0a72a03888"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Persistence/Migrations/20261208223722_Sm04Embeddings.cs",
+      "sha256": "bf38744e4953d695ef3ecff683ff74fedc1d153987a36caf786bf2bde101c12c"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Persistence/Migrations/SkillMatchDbContextModelSnapshot.cs",
+      "sha256": "ec0c2eef6dcabd7e2c2685886215c1df93d63253f913f0835ec7b680ee0f6744"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Persistence/PersistenceServiceCollectionExtensions.cs",
+      "sha256": "bbb94cc41dd40a4bfd8968697994dd340d5a9ef452d1eaa73d4cfc54eedc04e6"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Persistence/SkillMatchDbContext.cs",
+      "sha256": "65adbcdb2098855ccbec1d0d02b749a2209480f969fea2d153764087f5d2a843"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Persistence/SkillReferences.cs",
+      "sha256": "7d03bf310f549c8b644fcdaeeb5158cb57477fe7f9025a6c15b2c430c2ddaf66"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Projects/ProjectService.cs",
+      "sha256": "d3219615f8c1b544a8413edc7def670e089546bcec05e45a12acbe5eac7c4426"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Seeding/DatasetVerifier.cs",
+      "sha256": "7658d16135492f4af97752ec1b3611d233ef7b26617201a7b7538ff49be74d20"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/Seeding/SeedService.cs",
+      "sha256": "c8daa37ef2806f2619a114337c0fdad7d13ac6f0f4dff479bc4e1dbe5cf8ae42"
+    },
+    {
+      "path": "src/backend/SkillMatch.Infrastructure/SkillMatch.Infrastructure.csproj",
+      "sha256": "f7c0998a4c95260c59fa0db87d104b201dfd0c1b81a89cd330c0da1fa80ecc97"
+    }
+  ],
+  "environment": {
+    "dotnetRuntime": ".NET 10.0.16",
+    "os": "macOS 27.2.1",
+    "architecture": "Arm64",
+    "processorCount": 10,
+    "packages": [
+      {
+        "key": "Microsoft.EntityFrameworkCore",
+        "value": "10.0.15"
+      },
+      {
+        "key": "Npgsql",
+        "value": "10.0.4"
+      },
+      {
+        "key": "Npgsql.EntityFrameworkCore.PostgreSQL",
+        "value": "10.0.4"
+      },
+      {
+        "key": "Pgvector",
+        "value": "0.3.2"
+      },
+      {
+        "key": "Pgvector.EntityFrameworkCore",
+        "value": "0.3.0"
+      }
+    ],
+    "ollamaVersion": null
+  }
+}

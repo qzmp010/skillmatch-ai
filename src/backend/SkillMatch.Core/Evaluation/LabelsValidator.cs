@@ -25,7 +25,10 @@ public static class LabelsValidator
 {
     public const int MaxReviewerNotes = 2_000;
 
-    public static IReadOnlyList<string> ValidateSplit(SplitFile split, SyntheticDataset dataset)
+    public static IReadOnlyList<string> ValidateSplit(SplitFile split, SyntheticDataset dataset) => ValidateSplit(split, dataset, requireCanonicalSize: true);
+
+    /// <summary><paramref name="requireCanonicalSize"/> = false skips only the 5-dev/10-test size rule (independent SM-06 fixtures, D87).</summary>
+    internal static IReadOnlyList<string> ValidateSplit(SplitFile split, SyntheticDataset dataset, bool requireCanonicalSize)
     {
         ArgumentNullException.ThrowIfNull(split);
         ArgumentNullException.ThrowIfNull(dataset);
@@ -35,7 +38,7 @@ public static class LabelsValidator
             problems.Add($"split.json datasetVersion '{split.DatasetVersion}' does not match dataset '{dataset.Version}'.");
         }
 
-        if (split.Dev.Count != 5 || split.Test.Count != 10)
+        if (requireCanonicalSize && (split.Dev.Count != 5 || split.Test.Count != 10))
         {
             problems.Add($"Split must have 5 dev and 10 test projects (found {split.Dev.Count} dev, {split.Test.Count} test).");
         }
@@ -64,13 +67,16 @@ public static class LabelsValidator
         return problems;
     }
 
-    public static LabelValidationReport Validate(LabelsFile labels, SyntheticDataset dataset, SplitFile split, IneligibleSampleFile sample)
+    public static LabelValidationReport Validate(LabelsFile labels, SyntheticDataset dataset, SplitFile split, IneligibleSampleFile sample) =>
+        Validate(labels, dataset, split, sample, requireCanonicalSize: true);
+
+    internal static LabelValidationReport Validate(LabelsFile labels, SyntheticDataset dataset, SplitFile split, IneligibleSampleFile sample, bool requireCanonicalSize)
     {
         ArgumentNullException.ThrowIfNull(labels);
         ArgumentNullException.ThrowIfNull(dataset);
         ArgumentNullException.ThrowIfNull(split);
         ArgumentNullException.ThrowIfNull(sample);
-        var problems = new List<string>(ValidateSplit(split, dataset));
+        var problems = new List<string>(ValidateSplit(split, dataset, requireCanonicalSize));
 
         if (labels.LabelFormat != LabelsFile.CurrentFormat)
         {

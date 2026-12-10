@@ -1,3 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- Pure domain: ranking, metrics and validation. No external package dependencies. -->
+  <ItemGroup>
+    <!-- SM-06 (D87, D92): the canonical-size overrides are internal; only Infrastructure and the tests can reach them. -->
+    <InternalsVisibleTo Include="SkillMatch.Infrastructure" />
+    <InternalsVisibleTo Include="SkillMatch.UnitTests" />
+    <InternalsVisibleTo Include="SkillMatch.IntegrationTests" />
+  </ItemGroup>
 </Project>

@@ -22,10 +22,10 @@ describe('App shell', () => {
     }
   });
 
-  it('labels unimplemented screens honestly instead of showing sample data', () => {
-    renderApp('/evaluation');
+  it('labels unknown routes honestly instead of showing sample data', () => {
+    renderApp('/no-such-page');
 
-    expect(screen.getByRole('heading', { name: 'Evaluation' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
     expect(screen.getByText(/Not implemented yet/)).toBeInTheDocument();
   });
 });

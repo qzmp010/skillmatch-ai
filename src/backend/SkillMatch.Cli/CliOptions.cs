@@ -3,7 +3,7 @@ namespace SkillMatch.Cli;
 /// <summary>Tiny argument parser: positionals plus <c>--name value</c> and <c>--flag</c> options.</summary>
 public sealed class CliOptions
 {
-    private static readonly HashSet<string> Flags = new(StringComparer.Ordinal) { "dry-run", "stale", "status" };
+    private static readonly HashSet<string> Flags = new(StringComparer.Ordinal) { "dry-run", "stale", "status", "confirm-held-out-evaluation" };
     private readonly Dictionary<string, string?> _options = new(StringComparer.Ordinal);
     private readonly HashSet<string> _consumed = new(StringComparer.Ordinal) { "repo" };
 

@@ -29,10 +29,14 @@ public sealed class SeedException(string message) : Exception(message);
 /// </summary>
 public sealed class SeedService(SkillMatchDbContext db, TimeProvider time)
 {
-    public async Task<SeedReport> SeedAsync(SyntheticDataset dataset, bool dryRun, CancellationToken cancellationToken)
+    public Task<SeedReport> SeedAsync(SyntheticDataset dataset, bool dryRun, CancellationToken cancellationToken) =>
+        SeedAsync(dataset, dryRun, requireCanonicalSize: true, cancellationToken);
+
+    /// <summary>Test seam (D87): seeds an independent fixture dataset of any size. Not reachable from the CLI or API.</summary>
+    internal async Task<SeedReport> SeedAsync(SyntheticDataset dataset, bool dryRun, bool requireCanonicalSize, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(dataset);
-        var problems = DatasetValidator.Validate(dataset, time.GetUtcNow().Year);
+        var problems = DatasetValidator.Validate(dataset, time.GetUtcNow().Year, requireCanonicalSize);
         if (problems.Count > 0)
         {
             throw new SeedException("Dataset validation failed; nothing was written:\n- " + string.Join("\n- ", problems));

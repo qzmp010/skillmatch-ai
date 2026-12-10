@@ -22,3 +22,6 @@ coverage/
 
 # Derived human-review working files (labels.json is the source of truth)
 data/evaluation/v1/review/
+
+# SM-06 development smoke runs and preparation reports (formal runs under artifacts/evaluation/ are committed after review)
+artifacts/evaluation/dev/
