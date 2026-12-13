@@ -87,7 +87,7 @@ export function EvaluationPage() {
     <Stack spacing={3}>
       <Box>
         <Typography variant="overline" component="h1" color="text.secondary" sx={{ fontSize: '0.85rem', letterSpacing: 1.2 }}>
-          Evaluation Results
+          Evaluation results
         </Typography>
         <Typography variant="h3" component="h2" sx={{ fontWeight: 700, fontSize: { xs: '1.9rem', md: '2.6rem' } }}>
           Does AI improve project matching?
@@ -283,16 +283,16 @@ function HowWeTested({ d }: { d: Dashboard }) {
       <Columns>
         <Stat icon={<PersonIcon />} value={d.employees} label="fictional employees" />
         <Stat icon={<FolderIcon />} value={d.projectCount} label="final test projects" />
-        <Stat icon={<ReviewedIcon />} value={d.reviewedCombinations} label="human-reviewed employee–project combinations" />
+        <Stat icon={<ReviewedIcon />} value={d.reviewedCombinations} label="reviewed suitability ratings" />
       </Columns>
       <Box sx={{ mt: 3 }}>
         <Steps
           label="How the test worked"
-          steps={[`Recommend ${d.k === 5 ? 'five' : d.k} employees per project`, 'Compare with human judgments', 'Measure recommendation quality']}
+          steps={[`Recommend ${d.k === 5 ? 'five' : d.k} employees per project`, 'Compare with reviewed ratings', 'Measure recommendation quality']}
         />
       </Box>
       <Typography variant="body2" sx={{ mt: 2.5 }}>
-        We tested all three approaches on the same projects and compared their recommendations against human-reviewed judgments.
+        We tested all three approaches on the same projects and compared their recommendations against reviewed suitability ratings.
       </Typography>
       <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
         The matching rules were fixed before the final test.
@@ -453,11 +453,11 @@ function WhyHybrid({ d }: { d: Dashboard }) {
   const outcome = compare(hybrid, tie);
   const tieTakeaway =
     outcome === 'improved'
-      ? 'Hybrid matching still achieved better overall ranking quality after accounting for identical scores.'
+      ? 'Hybrid matching still achieved better overall ranking quality after adjusting for equal scores.'
       : outcome === 'unchanged'
-        ? 'After accounting for identical scores, hybrid and traditional matching had the same overall ranking quality.'
+        ? 'After adjusting for equal scores, hybrid and traditional matching had the same overall ranking quality.'
         : outcome === 'worse'
-          ? 'After accounting for identical scores, traditional matching had better overall ranking quality.'
+          ? 'After adjusting for equal scores, traditional matching had better overall ranking quality.'
           : null;
   return (
     <Section id="eval-why" title="Why hybrid matching helps">
@@ -488,17 +488,17 @@ function WhyHybrid({ d }: { d: Dashboard }) {
 
       <Box component="article" aria-labelledby="eval-ties" sx={{ mt: 3 }}>
         <Typography id="eval-ties" variant="h6" component="h3" sx={{ fontWeight: 700 }}>
-          Accounting for identical scores
+          Adjusting for equal scores
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-          Traditional matching sometimes gives employees identical scores. We also accounted for different possible orderings of those employees to make the
-          comparison fairer.
+          Traditional matching sometimes gives employees equal scores. We also averaged over the possible orders of those employees to make the comparison
+          fairer.
         </Typography>
         <StrategyBars
           labelWidth={220}
-          label="Ranking quality after accounting for identical scores"
+          label="Ranking quality after adjusting for equal scores"
           rows={[
-            { label: 'Traditional, accounting for ties', color: color('baseline'), value: tie, display: formatScore(tie) },
+            { label: 'Traditional, adjusted for equal scores', color: color('baseline'), value: tie, display: formatScore(tie) },
             { label: 'Hybrid', color: color('hybrid'), value: hybrid, display: formatScore(hybrid) },
           ]}
         />
@@ -597,7 +597,7 @@ function Conclusion({ d }: { d: Dashboard }) {
     <Paper component="section" aria-label="Conclusion" elevation={0} sx={{ p: { xs: 2.5, md: 3.5 }, bgcolor: '#F0FDFA', border: `1px solid ${color('hybrid')}55` }}>
       <Typography sx={{ fontSize: '1.15rem', fontWeight: 600 }}>
         {better
-          ? 'Combining traditional skill matching with AI produced more suitable recommendations and better ordering while preserving mandatory skill requirements in our fictional test scenarios.'
+          ? 'In our fictional test scenarios, hybrid matching improved recommendation ordering while recommending only employees who had every required skill.'
           : 'In our fictional test scenarios, combining traditional skill matching with AI gave mixed results; see the comparisons above for where it helped and where it did not.'}
       </Typography>
     </Paper>

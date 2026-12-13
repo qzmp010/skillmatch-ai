@@ -25,7 +25,7 @@ test('navigation works and every page has the footer notice, not a top banner', 
   const pages: [string, RegExp, string][] = [
     ['Projects', /\/projects$/, 'Projects'],
     ['Compare matches', /\/compare$/, 'Compare matches'],
-    ['Evaluation', /\/evaluation$/, 'Evaluation Results'],
+    ['Evaluation', /\/evaluation$/, 'Evaluation results'],
     ['System status', /\/status$/, 'System status'],
     ['Employees', /\/employees$/, 'Employees'],
   ];

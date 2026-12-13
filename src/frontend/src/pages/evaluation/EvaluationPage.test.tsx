@@ -184,7 +184,7 @@ async function renderResults(detail?: EvaluationSummary) {
 describe('Evaluation page (general audience)', () => {
   it('renders the redesigned page for a completed formal run, with the synthetic notice still visible', async () => {
     await renderResults();
-    expect(screen.getByRole('heading', { level: 1, name: 'Evaluation Results' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Evaluation results' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: 'Does AI improve project matching?' })).toBeInTheDocument();
     for (const h of ['How matching works', 'How we tested it', 'Which approach performed best?', 'Why hybrid matching helps', 'Results by project']) {
       expect(screen.getByRole('heading', { level: 2, name: h })).toBeInTheDocument();
@@ -218,10 +218,10 @@ describe('Evaluation page (general audience)', () => {
     expect(screen.getByText(/40% AI-powered/)).toBeInTheDocument();
   });
 
-  it('uses the tie-aware traditional score for the identical-scores comparison', async () => {
+  it('uses the tie-aware traditional score for the equal-scores comparison', async () => {
     await renderResults();
-    expect(itemText('Ranking quality after accounting for identical scores')).toEqual(['Traditional, accounting for ties78.0/100', 'Hybrid83.3/100']);
-    expect(screen.getByText('Hybrid matching still achieved better overall ranking quality after accounting for identical scores.')).toBeInTheDocument();
+    expect(itemText('Ranking quality after adjusting for equal scores')).toEqual(['Traditional, adjusted for equal scores78.0/100', 'Hybrid83.3/100']);
+    expect(screen.getByText('Hybrid matching still achieved better overall ranking quality after adjusting for equal scores.')).toBeInTheDocument();
     expect(screen.getByText(/Illustrative example — not an evaluation record/)).toBeInTheDocument();
   });
 
