@@ -1,7 +1,8 @@
 # Local setup
 
 The [README](../README.md) has the quick start. This guide covers installation details, configuration, the
-command-line tool and troubleshooting. Commands use the fish shell and run from the repository root.
+command-line tool and troubleshooting. Commands use the fish shell and run from the repository root. The online demo is
+set up separately; see [deployment](DEPLOYMENT.md).
 
 ## Prerequisites
 

@@ -2,6 +2,8 @@
 
 ## Overview
 
+The full application runs on one computer:
+
 ```
 Browser ──> Vite + React (127.0.0.1:5173) ──/api proxy──> ASP.NET Core API (127.0.0.1:5080)
                                                              ├─> PostgreSQL 17 + pgvector, Docker (127.0.0.1:5433)
@@ -12,6 +14,9 @@ CLI (migrate, seed, embed, evaluate) ──> same database and Ollama
 
 The frontend and API run natively; Docker runs only the database. Every service binds to 127.0.0.1. No secret
 reaches the browser.
+
+The [online demo](DEPLOYMENT.md) runs the same API and frontend on AWS, entirely in containers. The frontend is built with
+`VITE_DEMO_MODE=true`, which hides editing, and a proxy in front of the API refuses every request the demo doesn't need.
 
 ## Components
 
@@ -50,7 +55,7 @@ Details: [AI matching](AI_MATCHING_SPEC.md), [API](API_SPEC.md), [database](DATA
 ## Data and startup
 
 - EF Core migrations create the tables and the `vector` extension. Seeding is idempotent and uses stable IDs.
-- Secrets: the database password in the ignored `.env`; connection strings and the Claude key in .NET user-secrets.
+- Local secrets: the database password in the ignored `.env`; connection strings and the Claude key in .NET user-secrets.
   Committed configuration holds placeholders only.
 - The health endpoint reports the database, Ollama and model identity, a cached embedding check made at startup, and
   whether Claude is configured. It never calls Claude.

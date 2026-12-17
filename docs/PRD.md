@@ -36,16 +36,18 @@ A manager using the application:
 | FR-10 | Separate embedding and text-generation provider interfaces, configurable model IDs, and test-only fake providers. |
 | FR-11 | Traditional matching keeps working when Ollama or Claude is unavailable, with a clear status. A fallback is never shown as a hybrid result. |
 | FR-12 | Side-by-side comparison and a reproducible evaluation with manually reviewed suitability ratings, fixed evaluation settings, real measurements and JSON/CSV results stored as versioned files. |
-| FR-13 | Repeatable local setup: migrations, seed data, health checks and setup documentation. No cloud provisioning. |
+| FR-13 | Repeatable local setup: migrations, seed data, health checks and setup documentation. |
 | FR-14 | Unit, integration and browser tests for data management, matching, vector search, AI validation and fallback behavior. |
-| FR-15 | Fictional data, a fictional-data notice on every page, loopback-only services and backend-only secrets. |
+| FR-15 | Fictional data, a fictional-data notice on every page, backend-only secrets, and loopback-only services when running locally. |
+| FR-20 | A public, read-only online demo with browsing, live matching, score explanations and the evaluation results. Visitors can't change data, generate embeddings or use skill extraction. |
 
 ## Scope
 
-**Included:** everything above, running locally on one computer for a single user.
+**Included:** the full application, running locally on one computer for a single user, and a read-only
+[online demo](DEPLOYMENT.md).
 
 **Not included:** automatic assignments or other personnel decisions, real employee data, login and multi-user
-access, cloud deployment, and integrations with other systems.
+access, online data management, and integrations with other systems.
 
 **Possible future additions** (not implemented):
 
@@ -56,7 +58,7 @@ access, cloud deployment, and integrations with other systems.
 | FR-18 | Natural-language expert search using the same embeddings |
 | FR-19 | A skill-gap view of near matches (clearly not qualified) and employee-to-project search |
 | — | Data management: an alias management screen, unarchiving records, and protection against conflicting simultaneous edits |
-| — | Hosting beyond one computer, which would first need authentication, authorization and a security review |
+| — | Hosting the full application online, which would first need authentication, authorization and a security review |
 
 ## Quality expectations
 

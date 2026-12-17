@@ -24,9 +24,9 @@ For a full backend check, use a Release build so a running development API is un
 
 | Suite | Result | When |
 |---|---|---|
-| Backend (xUnit, Release, including 3 live-Ollama tests) | 456 passed, 0 failed, 0 skipped; build with 0 warnings | Last full backend run, during release stabilization. The backend hasn't changed since. |
-| Frontend (Vitest) | 95 passed; typecheck, lint and production build without warnings | After the documentation and wording cleanup |
-| Browser (Playwright) | 17 passed | After the documentation and wording cleanup |
+| Backend (xUnit, Release, including 3 live-Ollama tests) | 456 passed, 0 failed, 0 skipped; build with 0 warnings | Before the online demo was deployed |
+| Frontend (Vitest) | 109 passed, including 14 for demo mode; typecheck, lint, and the normal and demo builds pass | Before the online demo was deployed |
+| Browser (Playwright) | 17 passed | Before the online demo was deployed |
 
 ## What is tested
 
@@ -56,7 +56,7 @@ For a full backend check, use a Release build so a running development API is un
 **Frontend** (Vitest and Testing Library): forms, validation and character limits; the extraction review flow
 (accept, change, reject, outdated suggestions, nothing saved before Save); Compare matches, including fallback, locked
 projects and the AI-powered column; the Evaluation dashboard checked against the committed results file; System
-status states; navigation, footer and not-found page; theme colors, fonts and contrast floors.
+status states; demo mode, which hides editing; navigation, footer and not-found page; theme colors, fonts and contrast floors.
 
 **Browser** (Playwright 1.65.2, installed Chrome; `PW_CHANNEL=chromium` uses Playwright's Chromium):
 
@@ -100,5 +100,21 @@ These checks were run once, before release:
   example) all succeeded with correct evidence and catalog matches; an earlier attempt was rate-limited. Estimated cost
   $0.000680.
 - **Manual acceptance:** a final browser checklist of 19 items passed.
+
+## Online demo checks
+
+These checks used the release images, first on a local 2 GiB virtual machine and then on AWS:
+
+- **Local:** installation at full speed and at 40% of one CPU core, interrupted and repeated installations, failure of each
+  container, reboots, update, rollback, backup and restoration.
+- **Local endurance:** 1 hour 42 minutes of light traffic, with no errors across 1,164 requests. A planned 12-hour run was
+  shortened, so longer-term reliability is untested.
+- **On AWS:** all 37 public request checks (`deploy/smoke.sh`), rate limits with forged visitor addresses, write attempts
+  with the read-only login, container access to server credentials, browser checks on desktop and mobile widths, and
+  recovery after a reboot. All passed.
+- **Same results:** on AWS, all 85 vectors and the results for the five development projects, in all four matching modes,
+  were identical to a local run of the same code.
+
+[Deployment](DEPLOYMENT.md#performance) lists the measured performance.
 
 Tests that use fake providers are labeled as such; they don't count as live integration.

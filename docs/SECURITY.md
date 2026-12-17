@@ -5,15 +5,24 @@
 - Only fictional profiles and projects; no real personnel records or sensitive personal attributes.
 - Every page shows the footer notice "SkillMatch AI — Demonstration using fictional employee and project data."
 
-## Local-only access
+## Local application
 
 - Single user, no login. Every service binds to 127.0.0.1: the database is published as `127.0.0.1:5433:5432`
   (Docker Desktop would otherwise publish on all interfaces), the API on `http://127.0.0.1:5080`, and Vite with
   `host: '127.0.0.1'` and `strictPort`.
-- Don't use tunnels, LAN exposure or `--host 0.0.0.0`. Public access would first need authentication and a new
-  security review.
+- Don't use tunnels, LAN exposure or `--host 0.0.0.0`. The full application has no login, so making it public would first
+  need authentication and a new security review.
+
+## Online demo
+
+The public demo is a separate, read-only deployment. It accepts only browsing and matching requests, can't generate
+embeddings or change application data, limits how often each visitor can call it, and has no Claude API key.
+[Deployment](DEPLOYMENT.md#security) describes the safeguards.
 
 ## Secrets
+
+These apply to the local application. The demo server creates its own random database passwords, readable only by its
+administrator.
 
 - The database password is in the ignored `.env`; only `.env.example` is committed.
 - Connection strings and the Claude key `Anthropic:ApiKey` are in .NET user-secrets (development only, unencrypted).

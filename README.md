@@ -3,7 +3,11 @@
 SkillMatch AI helps identify employees whose skills and experience align with software project requirements. It
 combines traditional qualification checks with AI-powered matching to provide relevant, explainable recommendations.
 
-The application runs locally and includes fictional employee and project data.
+**[Live demo](https://dm8ayqxqsdwpp.cloudfront.net)**
+
+The online demo runs on AWS. You can browse employees and projects, run live matching, read the explanation behind each
+score and explore the evaluation dashboard. It is read-only and uses fictional data. The full application runs locally and
+adds data management and optional AI skill extraction.
 
 ## Features
 
@@ -33,7 +37,12 @@ checked against the skills confirmed in a profile. The exact rules are in [AI ma
 React, TypeScript, Vite and Material UI; ASP.NET Core (.NET 10) and EF Core; PostgreSQL 17 with pgvector in Docker;
 Ollama with EmbeddingGemma for local embeddings; the Claude API (optional) for skill extraction.
 
+The online demo runs with Docker Compose and Caddy on a single Amazon EC2 server behind CloudFront, defined with
+CloudFormation. [Deployment](docs/DEPLOYMENT.md) covers the architecture, security, performance and cost.
+
 ## Getting started
+
+To run the full application on your computer:
 
 **Prerequisites:** .NET SDK 10, Node.js 24, Docker Desktop and Ollama with the embedding model
 (`ollama pull embeddinggemma`). Every service listens on 127.0.0.1 only. [Local setup](docs/LOCAL_SETUP.md) covers
@@ -81,6 +90,8 @@ A second copy of the repository on the same computer shares the database and use
 [Local setup](docs/LOCAL_SETUP.md) before creating one.
 
 ## Using the application
+
+The online demo leaves out creating, editing, archiving and AI skill extraction.
 
 - **Employees** and **Projects** list the records. Open one to see its skills, or edit it. Archived records are
   hidden and never matched.
@@ -145,6 +156,7 @@ The [test plan](docs/TEST_PLAN.md) describes what is covered and the latest resu
 | [API](docs/API_SPEC.md) and [database](docs/DATABASE_SCHEMA.md) | Developer reference |
 | [Interface](docs/UI_SPEC.md) | Pages, behavior and visual design |
 | [Security](docs/SECURITY.md) | Safeguards and data handling |
+| [Deployment](docs/DEPLOYMENT.md) | The online demo on AWS: architecture, procedures, performance and cost |
 | [Test plan](docs/TEST_PLAN.md) | Tests, commands and results |
 | [Evaluation](docs/EVALUATION_RESULTS.md) and its [technical reference](docs/EVALUATION_PLAN.md) | The matching comparison and how it was run |
 | [Decisions](docs/DECISIONS.md) | Design decisions |

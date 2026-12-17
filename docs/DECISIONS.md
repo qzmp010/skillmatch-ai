@@ -9,7 +9,7 @@ change earlier ones say so.
 |---|---|---|
 | D01 | A self-contained matching application whose design could be reused later. | No marketplace features. |
 | D02 | React/TypeScript, ASP.NET Core, PostgreSQL with pgvector, Claude API. | |
-| D03 | Runs locally on one Mac; no cloud deployment. | Replaced cloud deployment in the original plan. |
+| D03 | Runs locally on one Mac; no cloud deployment. | Replaced cloud deployment in the original plan. Still applies to the full application; D101 adds an online demo. |
 | D04 | Superseded. | No longer applies. |
 | D05 | .NET 10 LTS, Node 24 LTS, Vite and Material UI, EF Core, PostgreSQL 17 in Docker, Ollama EmbeddingGemma. | Confirmed; Node 24 kept (D16). |
 | D06 | Single user, loopback only, no login. | Confirmed by D24. |
@@ -18,7 +18,7 @@ change earlier ones say so.
 | D09 | 80 employees and 15 projects; 5 development and 10 test projects; manually reviewed ratings. | Confirmed by D24. |
 | D10 | Audit the repository, machine and installed tools before building. | Resolved: macOS arm64, required ports free, no Claude key configured at the start. |
 | D11 | Verify the model digest, vector size and package versions before use. | Resolved: `embeddinggemma:latest` `sha256:85462619…79f1`, 768 dimensions, 2,048-token context; packages pinned (D30). |
-| D12 | The local evaluation takes the place of cloud deployment evidence. | No claim of cloud deployment. |
+| D12 | The local evaluation takes the place of cloud deployment evidence. | The evaluation ran locally. The online demo came later (D101). |
 | D13 | `scoring-v1` fixed: B = 0.45R + 0.40P + 0.15E, H = w·B + (1 − w)·S, S = (c + 1)/2. Because R = 1 for every eligible employee, the effective hybrid weights are 0.24·P + 0.09·E + 0.40·S plus a constant 0.27. | Documented in AI_MATCHING_SPEC and the evaluation. With a positive minimum, E = 1 for every eligible employee. |
 | D14 | Ties are broken by employee UUID; results are also reported adjusted for equal scores, with ties that cross rank 5 listed. | Otherwise hybrid could gain only by breaking arbitrary ties. |
 | D15 | Ratings and evaluation results are versioned files (`data/evaluation/`, `artifacts/evaluation/<run-id>/`), not database tables. | Reviewable in Git; one source of truth. |
@@ -30,7 +30,7 @@ change earlier ones say so.
 | D21 | The database password is in an ignored `.env` (only `.env.example` committed); connection strings and the Claude key are in .NET user-secrets; committed settings hold placeholders. | Implemented. |
 | D22 | The fictional dataset and the initial suitability ratings and explanations were drafted using AI before matching was performed. All ratings were subsequently reviewed by the owner, without seeing rankings. A separate sample of ineligible employees is rated, and everything is fixed before the test projects are ranked. | See EVALUATION_PLAN. |
 | D23 | Apply the initial specification corrections (C01–C19). | Documentation only. |
-| D24 | Confirmed: local only without login, 80 employees and 15 projects, 5 development and 10 test projects, no cloud deployment, optional features deferred. | Resolves D06 and D09. |
+| D24 | Confirmed: local only without login, 80 employees and 15 projects, 5 development and 10 test projects, no cloud deployment, optional features deferred. | Resolves D06 and D09. D101 later added a read-only online demo. |
 | D25 | Superseded. | No longer applies. |
 | D26 | No separate `/matches/explain` endpoint; the rule-based explanation is part of every match result. | An AI-written explanation remains a possible addition (FR-16). |
 
@@ -137,3 +137,12 @@ change earlier ones say so.
 | D98 | Fresh-setup check on an isolated Compose project; pattern-based security scans. | |
 | D99 | Remove calendar dates without a functional or evidentiary purpose. | |
 | D100 | Forest & ivory visual design with Manrope and Inter, sentence-case buttons and AA-contrast status colors. | |
+
+## Online demo
+
+| ID | Decision | Notes |
+|---|---|---|
+| D101 | Publish a read-only online demo on AWS. The full application stays local and without login. | Amends D03, D12 and D24. Editing and skill extraction are unavailable online. |
+| D102 | One `t4g.small` server running Docker Compose, reached only through a CloudFront VPC origin, with no public IPv4 address. | Avoids the cost of a load balancer, NAT gateway and managed database. No redundancy. |
+| D103 | Two independent barriers against public embedding generation: a gateway that refuses embedding requests while the site is open, and a database login that can't write. | All vectors are prepared while the site is closed. |
+| D104 | Save employee vectors one at a time during installation. | At the server's baseline CPU speed, a bulk refresh reached its time limit before saving anything. |
