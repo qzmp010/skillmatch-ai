@@ -18,9 +18,11 @@ import { useState } from 'react';
 import { Link as RouterLink } from 'react-router';
 import { useEmployees } from '../../api/employees';
 import { availabilityValues } from '../../api/limits';
+import { DemoNotice } from '../../components/DemoNotice';
 import { Flash } from '../../components/Flash';
 import { EmptyState, ErrorState, LoadingState } from '../../components/QueryState';
 import { SkillAutocomplete, type SelectedSkill } from '../../components/SkillAutocomplete';
+import { isDemoMode } from '../../config';
 import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 
 const maxSkillsShown = 5;
@@ -41,10 +43,13 @@ export function EmployeeListPage() {
         <Typography variant="h4" component="h1">
           Employees
         </Typography>
-        <Button variant="contained" component={RouterLink} to="/employees/new">
-          Add employee
-        </Button>
+        {!isDemoMode() && (
+          <Button variant="contained" component={RouterLink} to="/employees/new">
+            Add employee
+          </Button>
+        )}
       </Stack>
+      <DemoNotice />
       <Typography color="text.secondary">Fictional synthetic profiles. Archived employees are hidden.</Typography>
 
       <Paper variant="outlined" sx={{ p: 2 }}>

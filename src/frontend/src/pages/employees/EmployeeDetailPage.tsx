@@ -17,6 +17,7 @@ import { useArchiveEmployee, useEmployee } from '../../api/employees';
 import { ConfirmArchiveDialog } from '../../components/ConfirmArchiveDialog';
 import { Flash } from '../../components/Flash';
 import { ErrorState, LoadingState } from '../../components/QueryState';
+import { isDemoMode } from '../../config';
 
 export function EmployeeDetailPage() {
   const { id } = useParams();
@@ -50,7 +51,7 @@ export function EmployeeDetailPage() {
             {e.department ? ` · ${e.department}` : ''}
           </Typography>
         </div>
-        {!e.archivedAt && (
+        {!e.archivedAt && !isDemoMode() && (
           <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start' }}>
             <Button variant="contained" component={RouterLink} to={`/employees/${e.id}/edit`}>
               Edit

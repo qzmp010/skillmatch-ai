@@ -16,8 +16,10 @@ import { useState } from 'react';
 import { Link as RouterLink } from 'react-router';
 import { projectStatusValues } from '../../api/limits';
 import { useProjects } from '../../api/projects';
+import { DemoNotice } from '../../components/DemoNotice';
 import { Flash } from '../../components/Flash';
 import { EmptyState, ErrorState, LoadingState } from '../../components/QueryState';
+import { isDemoMode } from '../../config';
 import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 
 export function ProjectListPage() {
@@ -35,10 +37,13 @@ export function ProjectListPage() {
         <Typography variant="h4" component="h1">
           Projects
         </Typography>
-        <Button variant="contained" component={RouterLink} to="/projects/new">
-          Add project
-        </Button>
+        {!isDemoMode() && (
+          <Button variant="contained" component={RouterLink} to="/projects/new">
+            Add project
+          </Button>
+        )}
       </Stack>
+      <DemoNotice />
       <Paper variant="outlined" sx={{ p: 2 }}>
         <Stack direction={{ xs: 'column', md: 'row' }} spacing={2}>
           <TextField

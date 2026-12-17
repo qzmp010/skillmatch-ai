@@ -12,6 +12,7 @@ import { useArchiveProject, useProject } from '../../api/projects';
 import { ConfirmArchiveDialog } from '../../components/ConfirmArchiveDialog';
 import { Flash } from '../../components/Flash';
 import { ErrorState, LoadingState } from '../../components/QueryState';
+import { isDemoMode } from '../../config';
 
 export function ProjectDetailPage() {
   const { id } = useParams();
@@ -48,7 +49,7 @@ export function ProjectDetailPage() {
             {p.endDate ? ` → ${p.endDate}` : ''}
           </Typography>
         </div>
-        {!p.archivedAt && (
+        {!p.archivedAt && !isDemoMode() && (
           <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start' }}>
             <Button variant="contained" component={RouterLink} to={`/projects/${p.id}/edit`}>
               Edit
