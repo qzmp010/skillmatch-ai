@@ -1,0 +1,33 @@
+# Private gateway between the API and Ollama. Not published and not reachable from the web container.
+# GATE_MODE=startup  model identity + embedding, used only while the public site is stopped
+# anything else      model identity only
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+:11434 {
+	@identity {
+		method GET
+		path /api/tags
+	}
+	@startupEmbed {
+		method POST
+		path /api/embed
+		expression `"{$GATE_MODE:public}" == "startup"`
+	}
+
+	handle /healthz {
+		respond "{$GATE_MODE:public}" 200
+	}
+	handle @identity {
+		reverse_proxy ollama:11434
+	}
+	handle @startupEmbed {
+		reverse_proxy ollama:11434
+	}
+	handle {
+		respond 403
+	}
+}

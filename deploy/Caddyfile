@@ -1,0 +1,160 @@
+# Public entry point behind CloudFront. Only the requests listed here reach the API.
+{
+	admin off
+	auto_https off
+	persist_config off
+	servers {
+		max_header_size 16KB
+		timeouts {
+			read_header 10s
+			read_body 10s
+			write 60s
+			idle 2m
+		}
+	}
+}
+
+(api_proxy) {
+	header_up Host localhost
+	header_up -CloudFront-Viewer-Address
+	header_down -Server
+}
+
+:8080 {
+	# CloudFront sets this header to "address:port" and replaces any value a visitor sends.
+	map {http.request.header.CloudFront-Viewer-Address} {visitor} {
+		"~^\[?([0-9a-fA-F:.]+?)\]?:[0-9]+$" "${1}"
+		default "unknown"
+	}
+
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+		-Server
+	}
+	header /api/* Cache-Control no-store
+
+	@match {
+		method POST
+		path /api/matches
+	}
+	@read {
+		method GET HEAD
+		path /api/health /api/employees /api/projects /api/skills /api/matches/options /api/evaluations /api/evaluations/20261210T072239Z-test-formal-b9dc24b59e98
+	}
+	@detail {
+		method GET HEAD
+		path_regexp ^/api/(employees|projects)/[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$
+	}
+
+	route {
+		rate_limit {
+			zone match_visitor {
+				match {
+					method POST
+					path /api/matches
+				}
+				key {visitor}
+				window 1m
+				events 10
+				ipv6_prefix 64
+			}
+			zone match_total {
+				match {
+					method POST
+					path /api/matches
+				}
+				key total
+				window 1m
+				events 40
+			}
+			zone health_visitor {
+				match {
+					path /api/health
+				}
+				key {visitor}
+				window 1m
+				events 12
+				ipv6_prefix 64
+			}
+			zone api_visitor {
+				match {
+					path /api/*
+				}
+				key {visitor}
+				window 1m
+				events 120
+				ipv6_prefix 64
+			}
+			zone api_total {
+				match {
+					path /api/*
+				}
+				key total
+				window 1m
+				events 600
+			}
+		}
+
+		handle @match {
+			request_body {
+				max_size 2KB
+			}
+			# api-match is a second name for the API, so this limit counts only matching requests.
+			# unhealthy_request_count turns extra requests away; max_conns_per_host is the hard cap.
+			reverse_proxy api-match:8080 {
+				import api_proxy
+				unhealthy_request_count 3
+				lb_try_duration 3s
+				transport http {
+					versions 1.1
+					dial_timeout 2s
+					response_header_timeout 25s
+					max_conns_per_host 3
+				}
+			}
+		}
+		handle @read {
+			reverse_proxy api:8080 {
+				import api_proxy
+			}
+		}
+		handle @detail {
+			reverse_proxy api:8080 {
+				import api_proxy
+			}
+		}
+		handle /api* {
+			header Content-Type application/problem+json
+			respond `{"title":"This action isn't available in the online demo.","status":403}` 403
+		}
+
+		# Missing assets are a 404, never the React page, so CloudFront can't cache a wrong file.
+		handle /assets/* {
+			root * /srv
+			@found file
+			header @found Cache-Control "public, max-age=31536000, immutable"
+			file_server
+		}
+		handle {
+			@write not method GET HEAD
+			respond @write 405
+			root * /srv
+			header Cache-Control no-cache
+			try_files {path} /index.html
+			file_server
+		}
+	}
+
+	handle_errors 413 {
+		header Content-Type application/problem+json
+		respond `{"title":"The request is too large.","status":413}`
+	}
+	handle_errors 429 502 503 504 {
+		header Content-Type application/problem+json
+		respond `{"title":"The demo is busy. Please try again in a minute.","status":{err.status_code}}`
+	}
+}

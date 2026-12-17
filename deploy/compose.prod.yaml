@@ -1,0 +1,161 @@
+# Online demo. Started only by run.sh, in a fixed order; containers never restart on their own.
+# Separate from the local development compose.yaml: different project, network and volume names.
+name: skillmatch-demo
+
+x-service: &service
+  restart: "no"
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  logging:
+    driver: json-file
+    options: { max-size: 10m, max-file: "3" }
+
+services:
+  db:
+    <<: *service
+    image: pgvector/pgvector:pg17@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
+    user: "999:999"
+    command: [postgres, -c, shared_buffers=64MB, -c, max_connections=25]
+    environment:
+      POSTGRES_USER: skillmatch
+      POSTGRES_DB: skillmatch_demo
+      POSTGRES_PASSWORD: ${DB_OWNER_PASSWORD:?}
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    networks: [data]
+    mem_limit: 256m
+    healthcheck:
+      test: [CMD, pg_isready, -U, skillmatch, -d, skillmatch_demo, -h, 127.0.0.1]
+      start_period: 300s
+      start_interval: 3s
+      interval: 60s
+      timeout: 10s
+      retries: 3
+
+  ollama:
+    <<: *service
+    image: ollama/ollama:0.40.22@sha256:d7edb5650ebf7affccf385e66c64dd65c73bb4d49b8d56f9d1250f5873ffcc06
+    user: "65532:65532"
+    read_only: true
+    tmpfs: [/tmp]
+    environment:
+      HOME: /tmp
+      OLLAMA_HOST: 0.0.0.0:11434
+      OLLAMA_MODELS: /models
+      OLLAMA_NOPRUNE: "1"
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_KEEP_ALIVE: 1m
+    volumes: ["ollama_models:/models:ro"]
+    networks: [model]
+    mem_limit: 1200m
+    healthcheck:
+      test: [CMD, ollama, list]
+      start_period: 300s
+      start_interval: 3s
+      interval: 60s
+      timeout: 10s
+      retries: 3
+
+  gate:
+    <<: *service
+    image: skillmatch-web:${SKILLMATCH_VERSION:?}
+    pull_policy: never
+    command: [caddy, run, --config, /etc/caddy/gate.Caddyfile, --adapter, caddyfile]
+    read_only: true
+    tmpfs: [/tmp]
+    environment:
+      GATE_MODE: ${GATE_MODE:-public}
+    networks: [gate, model]
+    mem_limit: 64m
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, "http://127.0.0.1:11434/healthz"]
+      start_period: 300s
+      start_interval: 3s
+      interval: 60s
+      timeout: 10s
+      retries: 3
+
+  # Uses the read-only database login. It can reach Ollama only through the gateway.
+  api:
+    <<: *service
+    image: skillmatch-api:${SKILLMATCH_VERSION:?}
+    pull_policy: never
+    read_only: true
+    tmpfs: [/tmp]
+    environment:
+      ConnectionStrings__SkillMatch: Host=db;Database=skillmatch_demo;Username=skillmatch_web;Password=${DB_WEB_PASSWORD:?};Maximum Pool Size=10;GSS Encryption Mode=Disable
+      Ollama__BaseUrl: http://gate:11434
+      Ollama__TimeoutSeconds: "120"
+    networks:
+      app: { aliases: [api-match] }
+      gate:
+      data:
+    mem_limit: 350m
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, "http://127.0.0.1:8080/api/health"]
+      start_period: 300s
+      start_interval: 3s
+      interval: 60s
+      timeout: 10s
+      retries: 3
+
+  web:
+    <<: *service
+    image: skillmatch-web:${SKILLMATCH_VERSION:?}
+    pull_policy: never
+    read_only: true
+    tmpfs: [/tmp]
+    ports: ["0.0.0.0:80:8080"]
+    networks: [edge, app]
+    mem_limit: 96m
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, "http://127.0.0.1:8080/"]
+      start_period: 300s
+      start_interval: 3s
+      interval: 60s
+      timeout: 10s
+      retries: 3
+
+  # Maintenance only, used by deploy.sh while the site is closed. Both use the owner login and reach Ollama directly.
+  # To repair vectors later, run deploy.sh again with the current version.
+  cli: &maintenance
+    <<: *service
+    image: skillmatch-api:${SKILLMATCH_VERSION:?}
+    pull_policy: never
+    profiles: [maintenance]
+    read_only: true
+    tmpfs: [/tmp]
+    entrypoint: [dotnet, /app/cli/skillmatch.dll, --repo, /repo]
+    environment:
+      ConnectionStrings__SkillMatch: Host=db;Database=skillmatch_demo;Username=skillmatch;Password=${DB_OWNER_PASSWORD:?};GSS Encryption Mode=Disable
+      Ollama__BaseUrl: http://ollama:11434
+      Ollama__TimeoutSeconds: "120"
+      # Generous limits: a new t4g.small may run at its CPU baseline, 20% of each CPU.
+      Embedding__BatchSize: "1"
+      Embedding__TimeoutSeconds: "300"
+      Embedding__RefreshDeadlineSeconds: "1800"
+    networks: [data, model]
+    mem_limit: 350m
+
+  # A private copy of the API that saves employee vectors one at a time, so an interruption loses at most one.
+  prepare:
+    <<: *maintenance
+    entrypoint: [dotnet, /app/api/SkillMatch.Api.dll]
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, "http://127.0.0.1:8080/api/health"]
+      start_period: 300s
+      start_interval: 3s
+      interval: 60s
+      timeout: 10s
+      retries: 3
+
+networks:
+  edge:
+  app: { internal: true }
+  gate: { internal: true }
+  model: { internal: true }
+  data: { internal: true }
+
+volumes:
+  pgdata:
+  ollama_models:

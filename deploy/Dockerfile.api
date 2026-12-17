@@ -1,0 +1,24 @@
+# API and command-line tool for the online demo (linux/arm64).
+FROM mcr.microsoft.com/dotnet/sdk:10.0.404-alpine3.24@sha256:0294f285d062afacc8b5f6d7febb0cd4ee879320e5585fa15f2f4ebf1feb9ba7 AS build
+WORKDIR /repo
+COPY global.json Directory.Build.props Directory.Packages.props ./
+COPY src/backend/ src/backend/
+RUN dotnet publish src/backend/SkillMatch.Api/SkillMatch.Api.csproj -c Release -o /out/api \
+ && dotnet publish src/backend/SkillMatch.Cli/SkillMatch.Cli.csproj -c Release -o /out/cli \
+ && rm -f /out/api/appsettings.Development.json
+
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.15-alpine3.24@sha256:21c3f9798416cba4c0576a947c286231cb71ea2884896cb968253f5c9668f930
+COPY --from=build /out/api/ /app/api/
+COPY --from=build /out/cli/ /app/cli/
+# Only the files the application reads, at the same relative paths as in the repository.
+COPY src/backend/SkillMatch.Api/appsettings.json /repo/src/backend/SkillMatch.Api/appsettings.json
+COPY data/ /repo/data/
+COPY artifacts/ /repo/artifacts/
+ENV ASPNETCORE_ENVIRONMENT=Production \
+    DOTNET_gcServer=0 \
+    Kestrel__Endpoints__Http__Url=http://0.0.0.0:8080 \
+    Matching__SplitFile=/repo/data/evaluation/v1/split.json \
+    Evaluation__ResultsRoot=/repo
+WORKDIR /app/api
+USER $APP_UID
+ENTRYPOINT ["dotnet", "SkillMatch.Api.dll"]

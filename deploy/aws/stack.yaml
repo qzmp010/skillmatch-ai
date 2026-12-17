@@ -1,0 +1,272 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: SkillMatch AI online demo. One private EC2 server behind CloudFront (us-east-2).
+
+# Billable: the server, its disk, and CloudFront use beyond the free allowance (POST requests and data sent
+# to the server have no free allowance). Deliberately absent: public IPv4, NAT gateway, load balancer, WAF,
+# access logs, detailed monitoring, snapshots, registry and bucket.
+
+Parameters:
+  ImageId:
+    Type: AWS::EC2::Image::Id
+    Description: Amazon Linux 2023 arm64 image. A fixed ID, because changing it replaces the server and its disk.
+  SshPublicKey:
+    Type: String
+    Description: Public half of the key used for file copies through Session Manager.
+  CloudFrontPrefixListId:
+    Type: String
+    AllowedPattern: ^pl-[0-9a-f]+$
+    Description: ID of com.amazonaws.global.cloudfront.origin-facing in this Region.
+  CloudFrontSecurityGroupId:
+    Type: String
+    Default: ""
+    AllowedPattern: ^(sg-[0-9a-f]+)?$
+    Description: Set after creation to the ID of CloudFront-VPCOrigins-Service-SG. Clear it before deleting the stack.
+
+Conditions:
+  UsePrefixList: !Equals [!Ref CloudFrontSecurityGroupId, ""]
+
+Resources:
+  Vpc:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.20.0.0/24
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+      Tags: [{ Key: Name, Value: skillmatch }, { Key: project, Value: skillmatch }]
+  VpcIpv6:
+    Type: AWS::EC2::VPCCidrBlock
+    Properties:
+      VpcId: !Ref Vpc
+      AmazonProvidedIpv6CidrBlock: true
+
+  # CloudFront requires an attached internet gateway. No route uses it.
+  InternetGateway:
+    Type: AWS::EC2::InternetGateway
+    Properties:
+      Tags: [{ Key: Name, Value: skillmatch }, { Key: project, Value: skillmatch }]
+  InternetGatewayAttachment:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      VpcId: !Ref Vpc
+      InternetGatewayId: !Ref InternetGateway
+  EgressGateway:
+    Type: AWS::EC2::EgressOnlyInternetGateway
+    Properties:
+      VpcId: !Ref Vpc
+
+  Subnet:
+    Type: AWS::EC2::Subnet
+    DependsOn: VpcIpv6
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: 10.20.0.0/26
+      Ipv6CidrBlock: !Select [0, !Cidr [!Select [0, !GetAtt Vpc.Ipv6CidrBlocks], 1, 64]]
+      MapPublicIpOnLaunch: false
+      Tags: [{ Key: Name, Value: skillmatch }, { Key: project, Value: skillmatch }]
+  RouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref Vpc
+      Tags: [{ Key: Name, Value: skillmatch }, { Key: project, Value: skillmatch }]
+  OutboundIpv6Route:
+    Type: AWS::EC2::Route
+    Properties:
+      RouteTableId: !Ref RouteTable
+      DestinationIpv6CidrBlock: ::/0
+      EgressOnlyInternetGatewayId: !Ref EgressGateway
+  SubnetRouteTable:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref Subnet
+      RouteTableId: !Ref RouteTable
+
+  SecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: HTTP from CloudFront only, HTTPS out over IPv6
+      VpcId: !Ref Vpc
+      SecurityGroupIngress:
+        - Description: CloudFront VPC origin
+          IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          SourcePrefixListId: !If [UsePrefixList, !Ref CloudFrontPrefixListId, !Ref AWS::NoValue]
+          SourceSecurityGroupId: !If [UsePrefixList, !Ref AWS::NoValue, !Ref CloudFrontSecurityGroupId]
+      SecurityGroupEgress:
+        - Description: Updates, images, model and Systems Manager
+          IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          CidrIpv6: ::/0
+      Tags: [{ Key: Name, Value: skillmatch }, { Key: project, Value: skillmatch }]
+
+  # Only what Session Manager needs.
+  ServerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: ec2.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: session-manager
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action:
+                  - ssm:UpdateInstanceInformation
+                  - ssmmessages:CreateControlChannel
+                  - ssmmessages:CreateDataChannel
+                  - ssmmessages:OpenControlChannel
+                  - ssmmessages:OpenDataChannel
+                Resource: "*"
+      Tags: [{ Key: project, Value: skillmatch }]
+  ServerProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles: [!Ref ServerRole]
+  ServerKey:
+    Type: AWS::EC2::KeyPair
+    Properties:
+      KeyName: skillmatch
+      PublicKeyMaterial: !Ref SshPublicKey
+      Tags: [{ Key: project, Value: skillmatch }]
+
+  Server:
+    Type: AWS::EC2::Instance
+    DependsOn: [OutboundIpv6Route, SubnetRouteTable]
+    Properties:
+      ImageId: !Ref ImageId
+      InstanceType: t4g.small
+      CreditSpecification: { CPUCredits: standard }
+      Monitoring: false
+      IamInstanceProfile: !Ref ServerProfile
+      KeyName: !Ref ServerKey
+      PropagateTagsToVolumeOnCreation: true
+      MetadataOptions:
+        HttpTokens: required
+        HttpPutResponseHopLimit: 1
+        HttpProtocolIpv6: disabled
+      NetworkInterfaces:
+        - DeviceIndex: "0"
+          SubnetId: !Ref Subnet
+          PrivateIpAddress: 10.20.0.10
+          Ipv6AddressCount: 1
+          AssociatePublicIpAddress: false
+          GroupSet: [!Ref SecurityGroup]
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs: { VolumeType: gp3, VolumeSize: 20, Encrypted: true, DeleteOnTermination: true }
+      UserData:
+        Fn::Base64: |
+          #!/bin/bash
+          set -euxo pipefail
+          # Session Manager over IPv6 first, so a later failure can still be investigated.
+          echo '{"Agent":{"UseDualStackEndpoint":true}}' > /etc/amazon/ssm/amazon-ssm-agent.json
+          systemctl restart amazon-ssm-agent
+          if [ ! -f /swapfile ]; then
+            dd if=/dev/zero of=/swapfile bs=1M count=2048
+            chmod 600 /swapfile
+            mkswap /swapfile
+            swapon /swapfile
+            echo '/swapfile none swap sw 0 0' >> /etc/fstab
+          fi
+          echo 'vm.swappiness=10' > /etc/sysctl.d/90-skillmatch.conf
+          sysctl --system
+          # System logs may otherwise grow to 10% of the disk.
+          mkdir -p /etc/systemd/journald.conf.d
+          printf '[Journal]\nSystemMaxUse=200M\n' > /etc/systemd/journald.conf.d/90-skillmatch.conf
+          systemctl restart systemd-journald
+          dnf install -y docker
+          systemctl enable --now docker
+          install -d -o ec2-user -g ec2-user -m 0700 /home/ec2-user/upload
+      Tags: [{ Key: Name, Value: skillmatch }, { Key: project, Value: skillmatch }]
+
+  VpcOrigin:
+    Type: AWS::CloudFront::VpcOrigin
+    DependsOn: InternetGatewayAttachment
+    Properties:
+      VpcOriginEndpointConfig:
+        Name: skillmatch
+        Arn: !Sub arn:${AWS::Partition}:ec2:${AWS::Region}:${AWS::AccountId}:instance/${Server}
+        HTTPPort: 80
+        HTTPSPort: 443
+        OriginProtocolPolicy: http-only
+      Tags: [{ Key: project, Value: skillmatch }]
+
+  ApiRequestPolicy:
+    Type: AWS::CloudFront::OriginRequestPolicy
+    Properties:
+      OriginRequestPolicyConfig:
+        Name: skillmatch-api
+        CookiesConfig: { CookieBehavior: none }
+        HeadersConfig:
+          HeaderBehavior: whitelist
+          Headers: [Accept, Content-Type, CloudFront-Viewer-Address]
+        QueryStringsConfig:
+          QueryStringBehavior: whitelist
+          QueryStrings: [q, availability, skillId, status, page, pageSize]
+
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Comment: SkillMatch AI online demo
+        Enabled: true
+        HttpVersion: http2and3
+        IPV6Enabled: true
+        PriceClass: PriceClass_100
+        Origins:
+          - Id: server
+            DomainName: !GetAtt Server.PrivateDnsName
+            ConnectionAttempts: 1
+            ConnectionTimeout: 5
+            VpcOriginConfig:
+              VpcOriginId: !Ref VpcOrigin
+              OriginReadTimeout: 30
+              OriginKeepaliveTimeout: 5
+        # Managed policies: 4135ea2d… = CachingDisabled, 658327ea… = CachingOptimized.
+        DefaultCacheBehavior:
+          TargetOriginId: server
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD]
+          CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+        CacheBehaviors:
+          - PathPattern: /api/matches
+            TargetOriginId: server
+            ViewerProtocolPolicy: https-only
+            # CloudFront can't allow POST alone. Caddy refuses every other method.
+            AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+            CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+            OriginRequestPolicyId: !Ref ApiRequestPolicy
+          - PathPattern: /api/*
+            TargetOriginId: server
+            ViewerProtocolPolicy: https-only
+            AllowedMethods: [GET, HEAD]
+            CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+            OriginRequestPolicyId: !Ref ApiRequestPolicy
+          - PathPattern: /assets/*
+            TargetOriginId: server
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD]
+            Compress: true
+            CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+        # Pass errors through unchanged and never cache them.
+        CustomErrorResponses:
+          - { ErrorCode: 404, ErrorCachingMinTTL: 0 }
+          - { ErrorCode: 500, ErrorCachingMinTTL: 0 }
+          - { ErrorCode: 502, ErrorCachingMinTTL: 0 }
+          - { ErrorCode: 503, ErrorCachingMinTTL: 0 }
+          - { ErrorCode: 504, ErrorCachingMinTTL: 0 }
+      Tags: [{ Key: project, Value: skillmatch }]
+
+Outputs:
+  Url:
+    Value: !Sub https://${Distribution.DomainName}
+  ServerId:
+    Value: !Ref Server
+  DistributionId:
+    Value: !Ref Distribution

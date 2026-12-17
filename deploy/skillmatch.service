@@ -1,0 +1,19 @@
+[Unit]
+Description=SkillMatch AI online demo
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+# Stay closed after 10 failed starts in an hour instead of retrying forever.
+StartLimitIntervalSec=3600
+StartLimitBurst=10
+
+[Service]
+ExecStart=/opt/skillmatch/run.sh
+ExecStopPost=/opt/skillmatch/run.sh stop
+Restart=always
+RestartSec=30
+TimeoutStopSec=120
+
+[Install]
+# Also start whenever Docker starts, because stopping Docker stops the demo.
+WantedBy=multi-user.target docker.service

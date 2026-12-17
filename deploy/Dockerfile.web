@@ -1,0 +1,20 @@
+# Demo frontend and Caddy. The same image also runs the private Ollama gateway (gate.Caddyfile).
+FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS frontend
+WORKDIR /frontend
+COPY src/frontend/package.json src/frontend/package-lock.json ./
+RUN npm ci --ignore-scripts --no-audit --no-fund
+COPY src/frontend/ ./
+ENV VITE_DEMO_MODE=true
+RUN npm run build
+
+FROM caddy:2.11.9-builder-alpine@sha256:9b3b78b3c3217d80a9c3b1ed0bef225f88a08b13b6ab49d2acb9c25236ce2d8b AS caddy
+# No file capability: Caddy listens on 8080 and the container drops all capabilities.
+RUN XCADDY_SETCAP=0 xcaddy build v2.11.9 --with github.com/mholt/caddy-ratelimit@5625512f24f6f59d6f64fb3aafe5eecff0b286db --output /out/caddy
+
+FROM caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+COPY --from=caddy /out/caddy /usr/bin/caddy
+COPY --from=frontend /frontend/dist/ /srv/
+COPY deploy/Caddyfile deploy/gate.Caddyfile /etc/caddy/
+ENV XDG_CONFIG_HOME=/tmp XDG_DATA_HOME=/tmp
+USER 65532:65532
+CMD ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]
